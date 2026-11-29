@@ -8,6 +8,13 @@
 [ext_resource type="Script" uid="uid://njkt7vw4anmx" path="res://scripts/gui/input_processing/ScrollInputProcessor.gd" id="7_1wiy7"]
 [ext_resource type="Texture2D" uid="uid://do7edxsf16q7g" path="res://themes/sprites/BootSplash.png" id="7_u1u68"]
 [ext_resource type="Script" uid="uid://7yl4lvik5wkx" path="res://scripts/gui/input_processing/ScrollContainerScroller.gd" id="8_u1u68"]
+[ext_resource type="PackedScene" uid="uid://c5tppr3vbw2uq" path="res://scenes/DitheredMonochromeCRT.tscn" id="9_x537r"]
+[ext_resource type="PackedScene" uid="uid://js5togu8kgd" path="res://scenes/Dithered.tscn" id="10_08o8g"]
+[ext_resource type="PackedScene" uid="uid://rgsh6xm1axml" path="res://scenes/DitheredCRT.tscn" id="10_o3jky"]
+[ext_resource type="PackedScene" uid="uid://cctyd11gu7djy" path="res://scenes/CRT.tscn" id="11_kp0ql"]
+[ext_resource type="PackedScene" uid="uid://bt4oa4186w40v" path="res://scenes/MonochromeCRT.tscn" id="12_0cxu4"]
+[ext_resource type="PackedScene" uid="uid://na14i5pj8v8l" path="res://scenes/DitheredMonochrome.tscn" id="12_08o8g"]
+[ext_resource type="PackedScene" uid="uid://dejcra784wli2" path="res://scenes/Monochrome.tscn" id="13_kp0ql"]
 
 [sub_resource type="Curve" id="Curve_k24pf"]
 _data = [Vector2(0, 1), inf_neg, -1.0, 1, 0, Vector2(1, 0), 0.0, inf_neg, 0, 1]
@@ -150,3 +157,41 @@ metadata/_custom_type_script = "uid://njkt7vw4anmx"
 script = ExtResource("8_u1u68")
 scroll_processor = NodePath("../ScrollInputProcessor")
 scroll_container = NodePath("..")
+
+[node name="ScreenPostProcessingEffects" type="Control" parent="." unique_id=2051210623]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="CRT" parent="ScreenPostProcessingEffects" unique_id=1752841419 instance=ExtResource("11_kp0ql")]
+visible = false
+layout_mode = 1
+
+[node name="Dithered" parent="ScreenPostProcessingEffects" unique_id=1634615060 instance=ExtResource("10_08o8g")]
+visible = false
+layout_mode = 1
+
+[node name="Monochrome" parent="ScreenPostProcessingEffects" unique_id=74813384 instance=ExtResource("13_kp0ql")]
+visible = false
+layout_mode = 1
+
+[node name="MonochromeCRT" parent="ScreenPostProcessingEffects" unique_id=1405730197 instance=ExtResource("12_0cxu4")]
+visible = false
+layout_mode = 1
+
+[node name="DitheredCRT" parent="ScreenPostProcessingEffects" unique_id=1886885255 instance=ExtResource("10_o3jky")]
+visible = false
+layout_mode = 1
+
+[node name="DitheredMonochrome" parent="ScreenPostProcessingEffects" unique_id=1810059978 instance=ExtResource("12_08o8g")]
+visible = false
+layout_mode = 1
+
+[node name="DitheredMonochromeCRT" parent="ScreenPostProcessingEffects" unique_id=174286885 instance=ExtResource("9_x537r")]
+visible = false
+layout_mode = 1

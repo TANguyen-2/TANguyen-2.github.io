@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://js5togu8kgd"]
+
+[ext_resource type="Material" uid="uid://bbaaestg7vn80" path="res://materials/GeneralScreenHSVDithering.tres" id="1_1ng82"]
+
+[node name="Dithered" type="ColorRect" unique_id=1634615060]
+material = ExtResource("1_1ng82")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true

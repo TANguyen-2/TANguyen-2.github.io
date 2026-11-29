@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cvdrk72k1s5n6"]
+
+[ext_resource type="Shader" uid="uid://g323bdauav1q" path="res://themes/shaders/screen_post_processing_effects/ColorRampCRT.gdshader" id="1_vmoix"]
+
+[sub_resource type="Gradient" id="Gradient_vmoix"]
+offsets = PackedFloat32Array(0, 0.333, 1)
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 1, 0.48000002, 0.48000002, 0.6, 1, 0.9019608, 0.8117647, 0.36078432, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flqkc"]
+gradient = SubResource("Gradient_vmoix")
+
+[sub_resource type="Gradient" id="Gradient_tq6uv"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pmci3"]
+gradient = SubResource("Gradient_tq6uv")
+
+[sub_resource type="Gradient" id="Gradient_5uqhi"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.9, 0.81, 0.35999995, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7h3vx"]
+gradient = SubResource("Gradient_5uqhi")
+
+[resource]
+shader = ExtResource("1_vmoix")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_flqkc")
+shader_parameter/scanline_transition_gradient = SubResource("GradientTexture1D_7h3vx")
+shader_parameter/scanline_move_speed = 0.2
+shader_parameter/scanline_width = 4.0
+shader_parameter/blackline_width = 0.0
+shader_parameter/transition_width = 1.0
+shader_parameter/curve_angle_span = 0.52400002489
+shader_parameter/cutoff_transition_gradient = SubResource("GradientTexture1D_pmci3")
+shader_parameter/uv_cutoff_start = Vector2(0.8, 0.8)
+shader_parameter/uv_cutoff_end = Vector2(1, 1)

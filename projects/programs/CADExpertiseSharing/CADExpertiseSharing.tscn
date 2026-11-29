@@ -75,7 +75,7 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1787422856]
-custom_minimum_size = Vector2(0, 705)
+custom_minimum_size = Vector2(0, 696)
 layout_mode = 2
 
 [node name="DynamicCustomSizeLimiter" type="Node" parent="MarginContainer" unique_id=220223937 node_paths=PackedStringArray("target", "reference")]

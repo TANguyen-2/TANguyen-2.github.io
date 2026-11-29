@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dc4k5g6q7lc1"]
+
+[ext_resource type="Shader" uid="uid://4kttr0f4t285" path="res://themes/shaders/screen_post_processing_effects/DitheredColorRamp.gdshader" id="1_ke8s8"]
+
+[sub_resource type="Gradient" id="Gradient_qqnf8"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.333, 0.667)
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 1, 0.48000002, 0.48000002, 0.6, 1, 0.9019608, 0.8117647, 0.36078432, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dqkwm"]
+gradient = SubResource("Gradient_qqnf8")
+
+[resource]
+shader = ExtResource("1_ke8s8")
+shader_parameter/filter_scale = Vector2(1, 1)
+shader_parameter/filter_offset = Vector2(0, 0)
+shader_parameter/filter_level = 5
+shader_parameter/color_space_division = Vector4i(0, 1, 2, 3)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_dqkwm")

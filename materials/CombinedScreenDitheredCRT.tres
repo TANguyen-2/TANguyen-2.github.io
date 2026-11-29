@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b2i1ecf7shdgr"]
+
+[ext_resource type="Shader" uid="uid://cqxcabqyqrv7u" path="res://themes/shaders/screen_post_processing_effects/DitheredCRT.gdshader" id="1_pmci3"]
+
+[sub_resource type="Gradient" id="Gradient_tq6uv"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pmci3"]
+gradient = SubResource("Gradient_tq6uv")
+
+[sub_resource type="Gradient" id="Gradient_5uqhi"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.9, 0.81, 0.35999995, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7h3vx"]
+gradient = SubResource("Gradient_5uqhi")
+
+[resource]
+shader = ExtResource("1_pmci3")
+shader_parameter/filter_scale = Vector2(1, 1)
+shader_parameter/filter_offset = Vector2(0, 0)
+shader_parameter/filter_level = 5
+shader_parameter/color_space_division = Vector4i(4, 2, 3, 3)
+shader_parameter/scanline_transition_gradient = SubResource("GradientTexture1D_7h3vx")
+shader_parameter/scanline_move_speed = 0.4
+shader_parameter/scanline_width = 4.0
+shader_parameter/blackline_width = 1.0
+shader_parameter/transition_width = 0.5
+shader_parameter/curve_angle_span = 0.52400002489
+shader_parameter/cutoff_transition_gradient = SubResource("GradientTexture1D_pmci3")
+shader_parameter/uv_cutoff_start = Vector2(0.8, 0.8)
+shader_parameter/uv_cutoff_end = Vector2(1, 1)

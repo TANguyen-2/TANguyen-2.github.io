@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://mqt170idnd53"]
+
+[ext_resource type="Shader" uid="uid://bcycw2xhmg25d" path="res://themes/shaders/screen_post_processing_effects/ScreenCRT.gdshader" id="1_1xqvv"]
+
+[sub_resource type="Gradient" id="Gradient_tq6uv"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_12c36"]
+gradient = SubResource("Gradient_tq6uv")
+
+[sub_resource type="Gradient" id="Gradient_5uqhi"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.9, 0.81, 0.35999995, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tq6uv"]
+gradient = SubResource("Gradient_5uqhi")
+
+[resource]
+shader = ExtResource("1_1xqvv")
+shader_parameter/scanline_transition_gradient = SubResource("GradientTexture1D_tq6uv")
+shader_parameter/scanline_move_speed = 0.2
+shader_parameter/scanline_width = 4.0
+shader_parameter/blackline_width = 0.0
+shader_parameter/transition_width = 1.0
+shader_parameter/curve_angle_span = 0.52400002489
+shader_parameter/cutoff_transition_gradient = SubResource("GradientTexture1D_12c36")
+shader_parameter/uv_cutoff_start = Vector2(0.8, 0.8)
+shader_parameter/uv_cutoff_end = Vector2(1, 1)

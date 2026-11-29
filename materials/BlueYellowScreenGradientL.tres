@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cl3isw60rfb0v"]
+
+[ext_resource type="Shader" uid="uid://cp33facs1gw58" path="res://themes/shaders/screen_post_processing_effects/ScreenColorRampL.gdshader" id="1_mnh08"]
+
+[sub_resource type="Gradient" id="Gradient_12c36"]
+offsets = PackedFloat32Array(0, 0.333, 1)
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 1, 0.48000002, 0.48000002, 0.6, 1, 0.9019608, 0.8117647, 0.36078432, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sreuk"]
+gradient = SubResource("Gradient_12c36")
+
+[resource]
+shader = ExtResource("1_mnh08")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_sreuk")

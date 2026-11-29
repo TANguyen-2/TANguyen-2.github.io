@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b7gjwxt1y7wxm"]
+
+[ext_resource type="Shader" uid="uid://cg7i3nr7jurnt" path="res://themes/shaders/screen_post_processing_effects/DitheredColorRampCRT.gdshader" id="1_qqnf8"]
+
+[sub_resource type="Gradient" id="Gradient_qqnf8"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.333, 0.667)
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 1, 0.48000002, 0.48000002, 0.6, 1, 0.9019608, 0.8117647, 0.36078432, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jnh4s"]
+gradient = SubResource("Gradient_qqnf8")
+
+[sub_resource type="Gradient" id="Gradient_tq6uv"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_njm57"]
+gradient = SubResource("Gradient_tq6uv")
+
+[sub_resource type="Gradient" id="Gradient_5uqhi"]
+colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.9, 0.81, 0.35999995, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rgbrp"]
+gradient = SubResource("Gradient_5uqhi")
+
+[resource]
+shader = ExtResource("1_qqnf8")
+shader_parameter/filter_scale = Vector2(1, 1)
+shader_parameter/filter_offset = Vector2(0, 0)
+shader_parameter/filter_level = 5
+shader_parameter/color_space_division = Vector4i(0, 2, 3, 3)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_jnh4s")
+shader_parameter/scanline_transition_gradient = SubResource("GradientTexture1D_rgbrp")
+shader_parameter/scanline_move_speed = 0.4
+shader_parameter/scanline_width = 10.0
+shader_parameter/blackline_width = 0.0
+shader_parameter/transition_width = 1.0
+shader_parameter/curve_angle_span = 0.52400002489
+shader_parameter/cutoff_transition_gradient = SubResource("GradientTexture1D_njm57")
+shader_parameter/uv_cutoff_start = Vector2(0.8, 0.8)
+shader_parameter/uv_cutoff_end = Vector2(1, 1)
