@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bbaaestg7vn80"]
 
-[ext_resource type="Shader" uid="uid://by0fnk6tvhud6" path="res://themes/shaders/screen_post_processing_effects/ScreenDitherHSV.gdshader" id="1_aur08"]
+[ext_resource type="Shader" uid="uid://by0fnk6tvhud6" path="res://themes/shaders/post_processing_effects/DitherHSV.gdshader" id="1_aur08"]
 
 [resource]
 shader = ExtResource("1_aur08")

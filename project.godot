@@ -26,7 +26,7 @@ window/stretch/aspect="ignore"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/PaletteTools/plugin.cfg")
+enabled=PackedStringArray()
 
 [physics]
 

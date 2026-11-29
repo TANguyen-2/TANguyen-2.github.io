@@ -22,7 +22,7 @@ vec3 RGBtoHSV(vec3 rgb)
     
     // No saturation. --> Set hue and saturation to 0.
     // Luminance = min_val = max_val.
-    if (min_val == max_val)
+    if (abs(min_val - max_val) <= 0.00001f)
     {
         return vec3(0.f, 0.f, min_val);
     }
@@ -63,7 +63,7 @@ vec3 RGBtoHSV(vec3 rgb)
 // https://www.rapidtables.com/convert/color/hsv-to-rgb.html
 vec3 HSVtoRGB(vec3 hsv)
 {
-    if (hsv.y == 0.f || hsv.z == 0.f)
+    if (hsv.y <= 0.00001f || hsv.z <= 0.00001f)
     {
         return vec3(hsv.z);
     }

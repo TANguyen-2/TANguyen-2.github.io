@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://cctyd11gu7djy"]
 
+[ext_resource type="Script" uid="uid://dbg82tsro0xbh" path="res://scripts/gui/WarpedViewportDisplay.gd" id="2_4acyo"]
 [ext_resource type="Material" uid="uid://mqt170idnd53" path="res://materials/BlueYellowScreenCRT.tres" id="3_fre3g"]
 
-[node name="CRT" type="ColorRect" unique_id=174286885]
+[node name="TextureRect" type="TextureRect" unique_id=769636098]
 material = ExtResource("3_fre3g")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+script = ExtResource("2_4acyo")
 metadata/_edit_lock_ = true

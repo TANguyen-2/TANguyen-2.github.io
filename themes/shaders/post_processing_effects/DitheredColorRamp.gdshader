@@ -1,9 +1,6 @@
 shader_type canvas_item;
-#include "res://themes/shaders/screen_post_processing_effects/HSV_OrderedDithering.gdshaderinc"
+#include "res://themes/shaders/post_processing_effects/HSV_OrderedDithering.gdshaderinc"
 #include "res://themes/shaders/conversions/RGB_HSL_Conversion.gdshaderinc"
-
-
-uniform sampler2D screen_texture: hint_screen_texture;
 
 
 // Dithering Helper.
@@ -14,10 +11,12 @@ uniform uint filter_level = 5;
 
 uniform uvec4 color_space_division = uvec4(0, 0, 1, 3);
 
-vec4 get_dithered_color(vec2 screen_pixel_size, vec2 screen_uv)
+vec4 get_dithered_color(
+    sampler2D sample_texture, vec2 texture_pixel_size, vec2 texture_uv
+)
 {
     return get_hsv_dithered_color(
-        screen_texture, screen_pixel_size, screen_uv,
+        sample_texture, texture_pixel_size, texture_uv,
         filter_scale, filter_offset, filter_level, color_space_division
     );
 }
@@ -40,9 +39,20 @@ vec4 ramp_color_hsL(vec4 color)
 
 
 
+vec4 get_ramped_dithered_color(
+    sampler2D sample_texture, vec2 texture_pixel_size, vec2 texture_uv
+)
+{
+    return ramp_color_hsL(
+        get_dithered_color(sample_texture, texture_pixel_size, texture_uv)
+    );
+}
+
+
+
 void fragment()
 {
-    COLOR = ramp_color_hsL(
-        get_dithered_color(SCREEN_PIXEL_SIZE, SCREEN_UV)
+    COLOR = get_ramped_dithered_color(
+        TEXTURE, TEXTURE_PIXEL_SIZE, UV
     );
 }

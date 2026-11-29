@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://mqt170idnd53"]
 
-[ext_resource type="Shader" uid="uid://bcycw2xhmg25d" path="res://themes/shaders/screen_post_processing_effects/ScreenCRT.gdshader" id="1_1xqvv"]
+[ext_resource type="Shader" uid="uid://bcycw2xhmg25d" path="res://themes/shaders/post_processing_effects/CRT.gdshader" id="1_1xqvv"]
 
 [sub_resource type="Gradient" id="Gradient_tq6uv"]
 colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)

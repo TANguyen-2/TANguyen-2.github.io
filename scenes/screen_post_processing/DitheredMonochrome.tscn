@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://na14i5pj8v8l"]
 
 [ext_resource type="Material" uid="uid://dc4k5g6q7lc1" path="res://materials/CombinedScreenDitheredColorRamp.tres" id="1_6cxn3"]
+[ext_resource type="Script" uid="uid://dbg82tsro0xbh" path="res://scripts/gui/WarpedViewportDisplay.gd" id="2_hoty3"]
 
-[node name="DitheredMonochrome" type="ColorRect" unique_id=1405730197]
+[node name="DitheredMonochrome" type="TextureRect" unique_id=1843130990]
 material = ExtResource("1_6cxn3")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+script = ExtResource("2_hoty3")
+curve_angle_span = 0.0
 metadata/_edit_lock_ = true

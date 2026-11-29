@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://rgsh6xm1axml"]
 
 [ext_resource type="Material" uid="uid://b2i1ecf7shdgr" path="res://materials/CombinedScreenDitheredCRT.tres" id="1_hcx2a"]
+[ext_resource type="Script" uid="uid://dbg82tsro0xbh" path="res://scripts/gui/WarpedViewportDisplay.gd" id="2_e6pht"]
 
-[node name="DitheredCRT" type="ColorRect" unique_id=1634615060]
+[node name="DitheredCRT" type="TextureRect" unique_id=115848691]
 material = ExtResource("1_hcx2a")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+script = ExtResource("2_e6pht")
 metadata/_edit_lock_ = true

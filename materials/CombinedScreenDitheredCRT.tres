@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b2i1ecf7shdgr"]
 
-[ext_resource type="Shader" uid="uid://cqxcabqyqrv7u" path="res://themes/shaders/screen_post_processing_effects/DitheredCRT.gdshader" id="1_pmci3"]
+[ext_resource type="Shader" uid="uid://cqxcabqyqrv7u" path="res://themes/shaders/post_processing_effects/DitheredCRT.gdshader" id="1_pmci3"]
 
 [sub_resource type="Gradient" id="Gradient_tq6uv"]
 colors = PackedColorArray(0.16078432, 0.16078432, 0.4, 0.6862745, 0.16, 0.16, 0.4, 0)

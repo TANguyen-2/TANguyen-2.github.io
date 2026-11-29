@@ -5,7 +5,6 @@ shader_type canvas_item;
 
 
 uniform sampler2D snap_palette;
-uniform sampler2D screen_texture: hint_screen_texture;
 
 
 
@@ -43,7 +42,7 @@ vec4 get_nearest_color_in_palette(sampler2D palette, vec4 color)
 void fragment()
 {
     vec4 snapped_color = get_nearest_color_in_palette(
-        snap_palette, texture(screen_texture, SCREEN_UV)
+        snap_palette, texture(TEXTURE, UV)
     );
     COLOR.rgb = snapped_color.rgb;
     COLOR.a *= snapped_color.a;

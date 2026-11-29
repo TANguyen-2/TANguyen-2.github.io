@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cl3isw60rfb0v"]
 
-[ext_resource type="Shader" uid="uid://cp33facs1gw58" path="res://themes/shaders/screen_post_processing_effects/ScreenColorRampL.gdshader" id="1_mnh08"]
+[ext_resource type="Shader" uid="uid://cp33facs1gw58" path="res://themes/shaders/post_processing_effects/ColorRampL.gdshader" id="1_mnh08"]
 
 [sub_resource type="Gradient" id="Gradient_12c36"]
 offsets = PackedFloat32Array(0, 0.333, 1)

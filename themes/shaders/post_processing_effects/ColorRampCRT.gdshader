@@ -1,7 +1,21 @@
 shader_type canvas_item;
+#include "res://themes/shaders/conversions/RGB_HSL_Conversion.gdshaderinc"
 
 
-uniform sampler2D screen_texture: hint_screen_texture;
+// Color Ramp Helper.
+
+uniform sampler2D color_ramp;
+
+vec4 ramp_color_hsL(vec4 color)
+{
+	color.rgb = texture(color_ramp, vec2(RGBtoHSL(color.rgb).z, 0.f)).rgb;
+    return color;
+}
+
+// ----------------------------------------------------------------------------
+
+
+// CRT + Fragment Section.
 uniform sampler2D scanline_transition_gradient;
 uniform float scanline_move_speed = 0.2f;
 uniform float scanline_width = 2.f;
@@ -18,20 +32,24 @@ void fragment()
     vec4 color;
 
     vec2 curved_uv;
-    if (curve_angle_span <= 0.f)
+    if (curve_angle_span <= 0.00001f)
     {
-        curved_uv = SCREEN_UV;
+        curved_uv = UV;
     }
     else
     {
-        curved_uv = (SCREEN_UV - 0.5f) * 2.f;
-        curved_uv = (
-            normalize(curved_uv) *
-            asin(
-                length(curved_uv) *
-                sin(curve_angle_span)
-            ) / curve_angle_span
-        ) * 0.5f + 0.5f;
+        curved_uv = (UV - 0.5f) * 2.f;
+        if (any(greaterThan(abs(curved_uv), vec2(0.00001f))))
+        {
+            curved_uv = (
+                normalize(curved_uv) *
+                asin(
+                    length(curved_uv) *
+                    sin(curve_angle_span)
+                ) / curve_angle_span
+            ) * 0.5f + 0.5f;
+        }
+        else curved_uv = UV;
     }
     
     float start_to_blackline = scanline_width + transition_width;
@@ -40,14 +58,16 @@ void fragment()
     
     float scanline_position = mod(
         // Make the scanline move a bit.
-        curved_uv.y / SCREEN_PIXEL_SIZE.y + (TIME * scanline_move_speed),
+        curved_uv.y / TEXTURE_PIXEL_SIZE.y + (TIME * scanline_move_speed),
         pattern_width
     );
     if (scanline_position < 0.f) scanline_position += pattern_width;
     
     if (scanline_position < scanline_width)
     {
-        color = texture(screen_texture, curved_uv);
+        // Get the pixel colour from
+        // the color ramped screen texture.
+        color = ramp_color_hsL(texture(TEXTURE, curved_uv));
     }
     else if (scanline_position < start_to_blackline)
     {
@@ -58,7 +78,9 @@ void fragment()
                 transition_width, 0.f
             )
         );
-        vec4 screen_color = texture(screen_texture, curved_uv);
+        // Get the pixel colour from
+        // the color ramped screen texture.
+        vec4 screen_color = ramp_color_hsL(texture(TEXTURE, curved_uv));
         color = vec4(mix(
             screen_color.rgb, transition_color.rgb,
             transition_color.a
@@ -67,7 +89,7 @@ void fragment()
     else if (scanline_position < start_to_end_transition)
     {
         color.rgb = texture(scanline_transition_gradient, vec2(0.f)).rgb;
-        color.a = texture(screen_texture, curved_uv).a;
+        color.a = ramp_color_hsL(texture(TEXTURE, curved_uv)).a;
     }
     else
     {
@@ -77,7 +99,9 @@ void fragment()
                 transition_width, 0.f
             )
         );
-        vec4 screen_color = texture(screen_texture, curved_uv);
+        // Get the pixel colour from
+        // the color ramped screen texture.
+        vec4 screen_color = ramp_color_hsL(texture(TEXTURE, curved_uv));
         color = vec4(mix(
             screen_color.rgb, transition_color.rgb,
             transition_color.a

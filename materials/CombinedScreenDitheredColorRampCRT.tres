@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b7gjwxt1y7wxm"]
 
-[ext_resource type="Shader" uid="uid://cg7i3nr7jurnt" path="res://themes/shaders/screen_post_processing_effects/DitheredColorRampCRT.gdshader" id="1_qqnf8"]
+[ext_resource type="Shader" uid="uid://cg7i3nr7jurnt" path="res://themes/shaders/post_processing_effects/DitheredColorRampCRT.gdshader" id="1_qqnf8"]
 
 [sub_resource type="Gradient" id="Gradient_qqnf8"]
 interpolation_mode = 1
