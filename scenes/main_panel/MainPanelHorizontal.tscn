@@ -29,6 +29,7 @@
 
 [node name="MainPanel" type="PanelContainer" unique_id=2038782253]
 texture_filter = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 50.0
@@ -130,6 +131,15 @@ custom_minimum_size = Vector2(440, 210)
 layout_mode = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
+text = "Hi!
+
+I'm the Disembodied and Recorded Voice of the Author (or well, their Text Comments)!
+
+
+You can Explore my work by Pressing Any Button.
+(Yes! Any Button! Sort Of!)
+
+And get my unsolicited opinions, too, of course~"
 script = ExtResource("5_1n2bh")
 
 [node name="ToolsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer" unique_id=1302640734]
@@ -442,7 +452,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=789454066]
-custom_maximum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(841, 108)
 layout_mode = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
@@ -584,7 +594,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="ProjectListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=721217656]
-custom_maximum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(814, 324)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -688,7 +698,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=368167479]
-custom_maximum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(822, 108)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"DecorationPanel_HBox"
