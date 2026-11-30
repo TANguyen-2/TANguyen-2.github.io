@@ -27,9 +27,9 @@ curve = SubResource("Curve_k24pf")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k24pf"]
 particle_flag_disable_z = true
-emission_shape_offset = Vector3(960, 555.5, 0)
+emission_shape_offset = Vector3(960, 500, 0)
 emission_shape = 3
-emission_box_extents = Vector3(960, 555.5, 1)
+emission_box_extents = Vector3(960, 500, 1)
 angle_min = -179.99998
 angle_max = 180.00002
 direction = Vector3(0, 0, 0)
@@ -82,7 +82,7 @@ canvas_item_default_texture_filter = 0
 physics_object_picking = true
 physics_object_picking_sort = true
 oversampling = false
-size = Vector2i(1920, 1111)
+size = Vector2i(1920, 1000)
 render_target_update_mode = 4
 script = ExtResource("2_8wjpf")
 
@@ -110,13 +110,13 @@ mouse_filter = 2
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewport/ScrollContainer/MarginContainer/BackgroundContainer" unique_id=1745167865 node_paths=PackedStringArray("background_rect")]
 texture_filter = 1
-amount = 53
+amount = 48
 texture = ExtResource("2_k24pf")
 lifetime = 5.0
 explosiveness = 0.25
 randomness = 0.5
 interpolate = false
-visibility_rect = Rect2(0, 0, 1920, 1111)
+visibility_rect = Rect2(0, 0, 1920, 1000)
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_k24pf")
 script = ExtResource("2_c6dvc")
