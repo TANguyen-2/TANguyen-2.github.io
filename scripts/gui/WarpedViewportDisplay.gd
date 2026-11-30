@@ -44,8 +44,8 @@ func warp_position(input_viewport_position: Vector2) -> Vector2:
     )
 
     if (
-        is_equal_approx(viewport_norm_position.x, 0) or
-        is_equal_approx(viewport_norm_position.y, 0)
+        !is_equal_approx(viewport_norm_position.x, 0) or
+        !is_equal_approx(viewport_norm_position.y, 0)
     ):
         viewport_norm_position = (
             viewport_norm_position.normalized() *

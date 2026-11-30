@@ -86,9 +86,7 @@ func _ready() -> void:
         get_tree().
         get_nodes_in_group(screen_effect_group)
     ):
-        var effect_canvas_item: = effect as CanvasItem
-        effect_canvas_item.modulate.a = 1
-        effect_canvas_item.hide()
+        (effect as CanvasItem).hide()
         pass
     # Enable the correct one.
     update_screen_effect()
