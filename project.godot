@@ -14,6 +14,7 @@ config/name="Tuan Anh Nguyen - Portfolio"
 run/main_scene="uid://p0i4ufbdnnup"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.12, 0.12, 0.12, 1)
+boot_splash/show_image=false
 boot_splash/use_filter=false
 boot_splash/image="uid://do7edxsf16q7g"
 config/icon="uid://bc3vk8u68hljd"
