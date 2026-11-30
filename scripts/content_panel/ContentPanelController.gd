@@ -1,7 +1,5 @@
 extends Node
 class_name ContentPanelController
-signal project_selected(project: ProjectItemInfo)
-signal category_selected(category: ProjectCategoryInfo)
 
 
 ## This variable should only be set once,
@@ -75,15 +73,10 @@ signal category_selected(category: ProjectCategoryInfo)
 
 @export var selected_category: ProjectCategoryInfo = null:
     set(value):
-        selected_category = value
-        load_category_projects()
-        category_selected.emit(selected_category)
-        pass
-
-@export var selected_project: ProjectItemInfo = null:
-    set(value):
-        selected_project = value
-        project_selected.emit(selected_project)
+        if selected_category != value:
+            selected_category = value
+            load_category_projects()
+            pass
         pass
 
 
@@ -119,20 +112,38 @@ func on_tracked_project_changed() -> void:
     var tracked_page: int = projects_paged_scroller.get_tracked_page()
     pages_paged_scroller.tracked_visible_item = (tracked_page)
     (
-        pages_paged_container.get_child(tracked_page) as Button
+        pages_paged_container.
+        get_visible_child_controls()
+        [tracked_page]
+        as Button
     ).button_pressed = true
     pass
 
 
-
-var page_selected_callback_map: Dictionary[Button, Callable] = {}
-func set_project_page(page_index: int) -> void:
-    projects_paged_scroller.tracked_visible_item = (
-        projects_paged_container.get_page_visible_item_index_range(
-            page_index
-        )[0]
-    )
+func on_category_pressed(
+    _category_button: ProjectCategoryButton,
+    category_info: ProjectCategoryInfo
+) -> void:
+    selected_category = category_info
     pass
+
+
+func on_page_pressed(
+    page_button: ProjectPageButton
+) -> void:
+    if (
+        page_button.visible and
+        page_button.get_parent() == projects_paged_container
+    ):
+        projects_paged_scroller.tracked_visible_item = (
+            projects_paged_container.get_page_visible_item_index_range(
+                pages_paged_container.
+                get_visible_child_controls().find(page_button)
+            )[0]
+        )
+        pass
+    pass
+
 
 func on_projects_container_resorted() -> void:
     var page_count: = projects_paged_container.get_page_count()
@@ -149,8 +160,6 @@ func on_projects_container_resorted() -> void:
     if page_count < page_buttons.size():
         for i in range(page_buttons.size() - 1, page_count - 1, -1):
             var button: Button = page_buttons.pop_back()
-            button.pressed.disconnect(page_selected_callback_map[button])
-            page_selected_callback_map.erase(button)
             button.button_group = null
             remove_page_button(button)
             pass
@@ -158,9 +167,6 @@ func on_projects_container_resorted() -> void:
     elif page_count > pages_paged_container.get_child_count():
         for i in range(page_buttons.size(), page_count):
             var button: Button = new_page_button()
-            var page_selected_callback: Callable = set_project_page.bind(i)
-            page_selected_callback_map[button] = page_selected_callback
-            button.pressed.connect(page_selected_callback)
             button.text = str(i + 1)
             button.button_group = page_button_group
             pages_paged_container.add_child(button)
@@ -187,13 +193,6 @@ func on_projects_container_resorted() -> void:
         pass
     pass
 
-
-var project_selected_callback_map: Dictionary[ProjectItemButton, Callable] = {}
-func set_selected_project(project_button: ProjectItemButton) -> void:
-    selected_project = project_button.info_res
-    projects_paged_scroller.tracked_visible_item = project_button.get_index()
-    pass
-
 func load_category_projects() -> void:
     var project_count: = 0
     if selected_category:
@@ -217,8 +216,6 @@ func load_category_projects() -> void:
         for i in range(project_buttons.size() - 1, project_count - 1, -1):
             var button: ProjectItemButton = project_buttons.pop_back()
             button.bind(null)
-            button.pressed.disconnect(project_selected_callback_map[button])
-            project_selected_callback_map.erase(button)
             remove_project_button(button)
             pass
         pass
@@ -226,13 +223,6 @@ func load_category_projects() -> void:
         unupdated_button_count = project_buttons.size()
         for i in range(project_buttons.size(), project_count):
             var button: ProjectItemButton = new_project_button()
-            var project_selected_callback: Callable = (
-                set_selected_project.bind(button)
-            )
-            project_selected_callback_map[button] = (
-                project_selected_callback
-            )
-            button.pressed.connect(project_selected_callback)
             button.bind(selected_category.projects[i])
             projects_paged_container.add_child(button)
             project_buttons.append(button)
@@ -258,6 +248,5 @@ func load_category_projects() -> void:
         button.bind(selected_category.projects[i])
         pass
 
-    selected_project = null
     projects_paged_scroller.tracked_visible_item = 0
     pass

@@ -172,8 +172,17 @@ func prev_page() -> void:
     pass
 
 
-func on_page_item_focused(focused_item_index: int) -> void:
-    if tracked_visible_item != focused_item_index:
+func on_page_item_focused(focused_item: Control) -> void:
+    var focused_item_index = (
+        paged_container.
+        get_visible_child_controls().
+        find(focused_item)
+    )
+
+    if (
+        focused_item_index >= 0 and
+        tracked_visible_item != focused_item_index
+    ):
         var old_page: = get_tracked_page()
         tracked_visible_item = focused_item_index
         var current_page: = get_tracked_page()
@@ -221,8 +230,8 @@ func snap_to_target_page_scroll() -> void:
 
 var focus_reaction_map: Dictionary[Control, Callable] = {}
 func track_page_item_focus_entered(item: Control) -> void:
-    var focus_reaction: Callable = on_page_item_focused.bind(
-        item.get_index()
+    var focus_reaction: Callable = (
+        on_page_item_focused.bind(item)
     )
     item.focus_entered.connect(focus_reaction)
     focus_reaction_map[item] = focus_reaction

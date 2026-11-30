@@ -8,7 +8,13 @@
 script = ExtResource("3_rvfsx")
 category_name = &"Crochet"
 projects = Array[ExtResource("1_df3kn")]([ExtResource("2_ugyw2")])
-tooltip = "These are my original crochet patterns.
+tooltip = "These are my original crochet patterns."
+comment = "[u]You are currently viewing:[/u]
+My Original Crochet Patterns. :D
 
-(Hopefully, I will be able to include knitting patterns, too.)"
+There's not much here, but
+this is my favourite category <3
+
+Hopefully, I will add
+Knitting Patterns here one day."
 metadata/_custom_type_script = "uid://cne3j2n4nqw54"

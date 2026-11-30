@@ -6,7 +6,10 @@
 script = ExtResource("1_rnkgs")
 item_displayed_name = "Press the Animal"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "My first big group project...
+tooltip = "A Simon-Says game with only 3 Buttons.
+
+Contains [u]Cute Animals[/u] inside ;)"
+comment = "My first big group project...
 Well, in a long while, anyways.
 
 I spent so much time making the art assets and features, my teammates had to rush so much to submit a working prototype on time.

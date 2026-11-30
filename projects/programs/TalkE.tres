@@ -6,8 +6,21 @@
 script = ExtResource("1_bdah7")
 item_displayed_name = "Talk-E"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "I will never forget the screams of agony that machine made...
+tooltip = "A Physical Speech Moderation device.
 
-It brought me great joy in a time of desperation and anxiety."
+
+It listens for profanities and political topics
+(At the dinner table.)
+
+And verbally warns/ridicules the offender.
+(In a silly manner.)"
+comment = "I will never forget the screams of agony
+made by that machine...
+
+Its pain brought me great joy in a time of desperation and anxiety.
+
+
+(Pictures included are not of the real product.)
+(I just made them based on Elijah's sketches.)"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

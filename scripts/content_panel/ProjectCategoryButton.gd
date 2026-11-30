@@ -4,9 +4,30 @@ class_name ProjectCategoryButton
 
 @export var info_res: ProjectCategoryInfo
 
-@export var content_panel_controller: ContentPanelController
+## The group name to report pressed, focused, and hovered events to.
+@export var report_group: StringName = &"ProjectCategoryListeners"
 
 
 func _pressed() -> void:
-    content_panel_controller.selected_category = info_res
+    get_tree().call_group(
+        report_group, &"on_category_pressed", self, info_res
+    )
+    pass
+
+
+func _notification(what: int) -> void:
+    match what:
+        NOTIFICATION_MOUSE_ENTER_SELF:
+            get_tree().call_group(
+                report_group, &"on_category_hovered", self, info_res
+            )
+            pass
+        NOTIFICATION_FOCUS_ENTER:
+            get_tree().call_group(
+                report_group, &"on_category_focused", self, info_res
+            )
+            # Force render the focus stylebox.
+            grab_focus()
+            pass
+        pass
     pass

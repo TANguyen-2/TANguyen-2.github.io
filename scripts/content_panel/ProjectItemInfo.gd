@@ -19,13 +19,22 @@ class_name ProjectItemInfo
             pass
         pass
 
+## Text displayed when the item is hovered, focused,
+## or pressed down on (but not selected).
 @export_multiline(&"monospace") var tooltip: String = &"":
     set(value):
         if tooltip != value:
             tooltip = value
             emit_changed()
             pass
-        pass
+
+## Text displayed when the item is selected.
+@export_multiline(&"monospace") var comment: String = &"":
+    set(value):
+        if comment != value:
+            comment = value
+            emit_changed()
+            pass
 
 @export var content_scene_path: StringName = &"":
     set(value):

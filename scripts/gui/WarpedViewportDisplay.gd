@@ -87,7 +87,7 @@ func _notification(what: int) -> void:
 
 ## Warp the input position and
 ## propagate the input to the [member target_viewport].
-func _gui_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
     # Only perform warping if the curve angle span is non-zero.
     if curve_angle_span != 0:
         if event is InputEventScreenDrag:

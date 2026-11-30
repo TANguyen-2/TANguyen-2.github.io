@@ -3,8 +3,11 @@
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_h77er"]
 [ext_resource type="StyleBox" uid="uid://dj24es6u3qk4p" path="res://themes/styleboxes/panels/MainPanelStylebox.tres" id="2_l5o7a"]
 [ext_resource type="Texture2D" uid="uid://d4hu3rg26xf1r" path="res://themes/sprites/GodotIcon.png" id="3_2arck"]
+[ext_resource type="Script" uid="uid://bl5b7q4i14nm6" path="res://scripts/content_panel/TooltipCommentDisplayer.gd" id="3_pyy6a"]
 [ext_resource type="Script" uid="uid://bdbw4mn2xnjdw" path="res://scripts/content_panel/ContentPanelController.gd" id="4_xj12u"]
+[ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="5_1n2bh"]
 [ext_resource type="PackedScene" uid="uid://ulanih05wjey" path="res://scenes/main_panel/templates/ProjectButton.tscn" id="5_h77er"]
+[ext_resource type="Script" uid="uid://dkqr8l12eg3c6" path="res://scripts/gui/ScreenEffectController.gd" id="6_8ldo2"]
 [ext_resource type="Resource" uid="uid://ssefvejkdat0" path="res://scenes/main_panel/templates/ProjectButtonPool.tres" id="6_l5o7a"]
 [ext_resource type="PackedScene" uid="uid://rmjeydtbpnu6" path="res://scenes/main_panel/templates/PageButton.tscn" id="7_2arck"]
 [ext_resource type="Resource" uid="uid://dqnay23ws3hcw" path="res://scenes/main_panel/templates/PageButtonPool.tres" id="8_xj12u"]
@@ -18,7 +21,7 @@
 [ext_resource type="Resource" uid="uid://56mk8qn8uuf" path="res://projects/programs/ProgramsCategory.tres" id="16_c4fna"]
 [ext_resource type="Resource" uid="uid://c5babciaulrqh" path="res://projects/crochet/CrochetCategory.tres" id="17_718ap"]
 [ext_resource type="Resource" uid="uid://dyrhfhf3g78h2" path="res://projects/3d_models/3DModelsCategory.tres" id="18_tdwqf"]
-[ext_resource type="Script" uid="uid://6dt2j2r04ici" path="res://scripts/ProjectContentDisplayer.gd" id="19_i5t1e"]
+[ext_resource type="Script" uid="uid://6dt2j2r04ici" path="res://scripts/content_panel/ProjectContentDisplayer.gd" id="19_i5t1e"]
 [ext_resource type="Script" uid="uid://njkt7vw4anmx" path="res://scripts/gui/input_processing/ScrollInputProcessor.gd" id="20_kvenx"]
 [ext_resource type="Script" uid="uid://7yl4lvik5wkx" path="res://scripts/gui/input_processing/ScrollContainerScroller.gd" id="21_pyy6a"]
 
@@ -26,7 +29,6 @@
 
 [node name="MainPanel" type="PanelContainer" unique_id=2038782253]
 texture_filter = 1
-anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 50.0
@@ -49,16 +51,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "content_panel_controller", "project_content_panel", "project_content_panel_close_button", "project_content_container", "tooltip_display")]
-script = ExtResource("19_i5t1e")
-content_panel = NodePath("../GzmoSbjctsContainer/SubjectsContainer/ContentPanel")
-content_panel_controller = NodePath("../GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentPanelController")
-project_content_panel = NodePath("../GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel")
-project_content_panel_close_button = NodePath("../GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/CloseButton")
-project_content_container = NodePath("../GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller/ProjectContentContainer")
-tooltip_display = NodePath("../GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel/Label")
-transition_duration = 0.25
-
 [node name="GzmoSbjctsContainer" type="HBoxContainer" parent="GzmoSbjctsPanel" unique_id=980365263]
 layout_mode = 2
 mouse_filter = 2
@@ -79,6 +71,12 @@ alignment = 1
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_VBox"
+
+[node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["ProjectCategoryListeners", "ProjectItemListeners"]]
+script = ExtResource("3_pyy6a")
+label = NodePath("../CommentsContainer/CommentPanel/RichTextLabel")
+portrait = NodePath("../CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel/ProfilePicture")
+metadata/_custom_type_script = "uid://bl5b7q4i14nm6"
 
 [node name="CommentsContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=2121882544]
 layout_mode = 2
@@ -127,21 +125,12 @@ text = "Unbiased(?) Commenter"
 layout_mode = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="Label" type="Label" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=214492189]
+[node name="RichTextLabel" type="RichTextLabel" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=2106459020]
 custom_minimum_size = Vector2(440, 210)
 layout_mode = 2
-size_flags_vertical = 1
-theme_type_variation = &"TextNormal"
-text = "Hi!
-
-I'm the Disembodied and Recorded Voice of the Author (or well, their Text Comments)!
-
-You can Explore my work in the Other Panel.
-
-Select something to Read More!
-(And view my thoughts on them, of course~)"
-autowrap_mode = 2
-text_overrun_behavior = 5
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+script = ExtResource("5_1n2bh")
 
 [node name="ToolsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer" unique_id=1302640734]
 layout_mode = 2
@@ -154,19 +143,28 @@ layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="ChangeCursorButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=874510246]
+[node name="ScreenEffectController" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=729353039 node_paths=PackedStringArray("dithering_toggle", "monochrome_toggle", "crt_toggle")]
+script = ExtResource("6_8ldo2")
+dithering_toggle = NodePath("../ToggleDitheringButton")
+monochrome_toggle = NodePath("../ToggleMonochromeButton")
+crt_toggle = NodePath("../ToggleCRTButton")
+
+[node name="ToggleDitheringButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=874510246]
 layout_mode = 2
 theme_type_variation = &"IconButton"
+toggle_mode = true
 icon = ExtResource("3_2arck")
 
-[node name="ChangeMusicButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=1608900078]
+[node name="ToggleMonochromeButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=1608900078]
 layout_mode = 2
 theme_type_variation = &"IconButton"
+toggle_mode = true
 icon = ExtResource("3_2arck")
 
-[node name="IdleChatButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=2079563775]
+[node name="ToggleCRTButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=2079563775]
 layout_mode = 2
 theme_type_variation = &"IconButton"
+toggle_mode = true
 icon = ExtResource("3_2arck")
 
 [node name="SubjectsContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer" unique_id=1134316306]
@@ -179,7 +177,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="ContentPanelController" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel" unique_id=344250400 node_paths=PackedStringArray("projects_paged_container", "projects_paged_scroller", "pages_paged_container", "pages_paged_scroller")]
+[node name="ContentPanelController" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel" unique_id=344250400 node_paths=PackedStringArray("projects_paged_container", "projects_paged_scroller", "pages_paged_container", "pages_paged_scroller") groups=["ProjectCategoryListeners", "ProjectPageListeners"]]
 script = ExtResource("4_xj12u")
 projects_paged_container = NodePath("../ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer/PagedContainer")
 projects_paged_scroller = NodePath("../ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer/PagedContainerScroller")
@@ -444,7 +442,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=789454066]
-custom_maximum_size = Vector2(841, 108)
+custom_maximum_size = Vector2(0, 0)
 layout_mode = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
@@ -492,7 +490,7 @@ page_ref = NodePath("../CategoriesPageRef")
 dummy_pool = ExtResource("13_jasug")
 metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
-[node name="AboutPageButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1548412193 node_paths=PackedStringArray("content_panel_controller")]
+[node name="AboutPageButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1548412193]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 focus_previous = NodePath("../3DModelsButton")
@@ -502,9 +500,8 @@ button_group = SubResource("ButtonGroup_w5k0v")
 text = "About Page"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("15_kko3m")
-content_panel_controller = NodePath("../../../../../../../../ContentPanelController")
 
-[node name="ProgramsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=935909962 node_paths=PackedStringArray("content_panel_controller")]
+[node name="ProgramsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=935909962]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 theme_type_variation = &"SelectCategoryButton"
@@ -513,9 +510,8 @@ button_group = SubResource("ButtonGroup_w5k0v")
 text = "Programs"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("16_c4fna")
-content_panel_controller = NodePath("../../../../../../../../ContentPanelController")
 
-[node name="CrochetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=655976396 node_paths=PackedStringArray("content_panel_controller")]
+[node name="CrochetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=655976396]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 theme_type_variation = &"SelectCategoryButton"
@@ -524,9 +520,8 @@ button_group = SubResource("ButtonGroup_w5k0v")
 text = "Crochet"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("17_718ap")
-content_panel_controller = NodePath("../../../../../../../../ContentPanelController")
 
-[node name="3DModelsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1842651779 node_paths=PackedStringArray("content_panel_controller")]
+[node name="3DModelsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1842651779]
 custom_minimum_size = Vector2(146, 64)
 custom_maximum_size = Vector2(146, 64)
 layout_mode = 2
@@ -537,7 +532,6 @@ button_group = SubResource("ButtonGroup_w5k0v")
 text = "3D Models"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("18_tdwqf")
-content_panel_controller = NodePath("../../../../../../../../ContentPanelController")
 
 [node name="NextCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=2037437894]
 custom_minimum_size = Vector2(32, 64)
@@ -590,7 +584,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="ProjectListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=721217656]
-custom_maximum_size = Vector2(814, 324)
+custom_maximum_size = Vector2(0, 0)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -694,7 +688,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=368167479]
-custom_maximum_size = Vector2(822, 108)
+custom_maximum_size = Vector2(0, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"DecorationPanel_HBox"
@@ -768,6 +762,14 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_type_variation = &"DecorationPanel"
 
+[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
+script = ExtResource("19_i5t1e")
+content_panel = NodePath("../../ContentPanel/ContentControlArea")
+project_content_panel = NodePath("..")
+project_content_panel_close_button = NodePath("../ProjectContentContainer/CloseButton")
+project_content_container = NodePath("../ProjectContentContainer/ProjectContentScroller/ProjectContentContainer")
+transition_duration = 0.25
+
 [node name="ProjectContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1581511772]
 layout_mode = 2
 
@@ -802,3 +804,5 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_type_variation = &"SelectCategoryButton"
 text = "Back"
+
+[connection signal="pressed" from="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/CloseButton" to="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/TooltipCommentDisplayer" method="clear_selected_project"]

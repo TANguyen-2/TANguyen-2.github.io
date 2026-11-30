@@ -45,25 +45,25 @@ alpha_curve = ExtResource("2_611at")
 [sub_resource type="ViewportTexture" id="ViewportTexture_mnh08"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_25dfr"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_o3jky"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_kjvyo"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_kp0ql"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_2phbr"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_xnxdc"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_mkg2b"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_pjux3"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1ns3k"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_0cxu4"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_a7pbh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_08o8g"]
 viewport_path = NodePath("../../SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_m0jbt"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_0ehpd"]
 viewport_path = NodePath("../../SubViewport")
 
 [node name="SceneController" type="Node" unique_id=1694758525 node_paths=PackedStringArray("custom_boot_screen", "boot_progress_bar", "main_panel_container")]
@@ -75,6 +75,7 @@ main_panel_container = NodePath("SubViewport/ScrollContainer/MarginContainer/VSp
 metadata/_custom_type_script = "uid://xhjlf0w71g1t"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=534669466]
+handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 snap_2d_vertices_to_pixel = true
 canvas_item_default_texture_filter = 0
@@ -85,7 +86,7 @@ size = Vector2i(1920, 1000)
 render_target_update_mode = 4
 script = ExtResource("2_8wjpf")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="SubViewport" unique_id=73470371]
+[node name="ScrollContainer" type="ScrollContainer" parent="SubViewport" unique_id=2064012259]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,19 +96,19 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_1wiy7")
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewport/ScrollContainer" unique_id=1838920734]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/ScrollContainer" unique_id=1907740807]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 0
 
-[node name="BackgroundContainer" type="Control" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=27236939]
+[node name="BackgroundContainer" type="Control" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=362968380]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewport/ScrollContainer/MarginContainer/BackgroundContainer" unique_id=713579654 node_paths=PackedStringArray("background_rect")]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewport/ScrollContainer/MarginContainer/BackgroundContainer" unique_id=1745167865 node_paths=PackedStringArray("background_rect")]
 texture_filter = 1
 amount = 48
 texture = ExtResource("2_k24pf")
@@ -121,41 +122,41 @@ process_material = SubResource("ParticleProcessMaterial_k24pf")
 script = ExtResource("2_c6dvc")
 background_rect = NodePath("..")
 
-[node name="VSpacingContainer" type="VBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=134672497]
+[node name="VSpacingContainer" type="VBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=2146744709]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="TopSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=1961579148]
+[node name="TopSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=1474517947]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
-[node name="HSpacingContainer" type="HBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=1668368535]
+[node name="HSpacingContainer" type="HBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=1416829731]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.9
 mouse_filter = 2
 
-[node name="LeftSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=1183103805]
+[node name="LeftSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=1666900350]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
-[node name="MainPanelContainer" type="MarginContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=560514356]
+[node name="MainPanelContainer" type="MarginContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=441691755]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.9
 
-[node name="SplashScreenContainer" type="VBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer" unique_id=124405948]
+[node name="SplashScreenContainer" type="VBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer" unique_id=912958300]
 layout_mode = 2
 alignment = 1
 
-[node name="BootSplash" type="TextureRect" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=1945313053]
+[node name="BootSplash" type="TextureRect" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=1670481368]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -164,7 +165,7 @@ texture = ExtResource("7_u1u68")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ProgressBar" type="ProgressBar" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=658631187]
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=68228816]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -172,25 +173,25 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 max_value = 1.0
 
-[node name="RightSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=795813040]
+[node name="RightSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=549381164]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
-[node name="BottomSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=42523312]
+[node name="BottomSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer" unique_id=607851971]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
-[node name="ScrollInputProcessor" type="Node" parent="SubViewport/ScrollContainer" unique_id=2143699752 node_paths=PackedStringArray("input_area")]
+[node name="ScrollInputProcessor" type="Node" parent="SubViewport/ScrollContainer" unique_id=616658487 node_paths=PackedStringArray("input_area")]
 script = ExtResource("7_1wiy7")
 input_area = NodePath("../MarginContainer")
 metadata/_custom_type_script = "uid://njkt7vw4anmx"
 
-[node name="ScrollContainerScroller" type="Node" parent="SubViewport/ScrollContainer" unique_id=280950991 node_paths=PackedStringArray("scroll_processor", "scroll_container")]
+[node name="ScrollContainerScroller" type="Node" parent="SubViewport/ScrollContainer" unique_id=637669685 node_paths=PackedStringArray("scroll_processor", "scroll_container")]
 script = ExtResource("8_u1u68")
 scroll_processor = NodePath("../ScrollInputProcessor")
 scroll_container = NodePath("..")
@@ -205,54 +206,57 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="Normal" type="TextureRect" parent="ScreenDisplays" unique_id=788548169 node_paths=PackedStringArray("target_viewport")]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Normal" type="TextureRect" parent="ScreenDisplays" unique_id=788548169 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("ViewportTexture_mnh08")
 script = ExtResource("12_25dfr")
 target_viewport = NodePath("../../SubViewport")
 curve_angle_span = 0.0
 metadata/_edit_lock_ = true
 
-[node name="CRT" parent="ScreenDisplays" unique_id=1752841419 node_paths=PackedStringArray("target_viewport") instance=ExtResource("11_kp0ql")]
-visible = false
+[node name="Dithered" parent="ScreenDisplays" unique_id=1634615060 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("10_08o8g")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_25dfr")
+texture = SubResource("ViewportTexture_o3jky")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="Dithered" parent="ScreenDisplays" unique_id=1634615060 node_paths=PackedStringArray("target_viewport") instance=ExtResource("10_08o8g")]
-visible = false
+[node name="Monochrome" parent="ScreenDisplays" unique_id=74813384 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("13_kp0ql")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_kjvyo")
+texture = SubResource("ViewportTexture_kp0ql")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="Monochrome" parent="ScreenDisplays" unique_id=74813384 node_paths=PackedStringArray("target_viewport") instance=ExtResource("13_kp0ql")]
-visible = false
+[node name="DitheredMonochrome" parent="ScreenDisplays" unique_id=1810059978 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("12_08o8g")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_2phbr")
+texture = SubResource("ViewportTexture_xnxdc")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="MonochromeCRT" parent="ScreenDisplays" unique_id=1405730197 node_paths=PackedStringArray("target_viewport") instance=ExtResource("12_0cxu4")]
-visible = false
+[node name="CRT" parent="ScreenDisplays" unique_id=1752841419 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("11_kp0ql")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_mkg2b")
+texture = SubResource("ViewportTexture_pjux3")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="DitheredCRT" parent="ScreenDisplays" unique_id=1886885255 node_paths=PackedStringArray("target_viewport") instance=ExtResource("10_o3jky")]
-visible = false
+[node name="DitheredCRT" parent="ScreenDisplays" unique_id=1886885255 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("10_o3jky")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_1ns3k")
+texture = SubResource("ViewportTexture_0cxu4")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="DitheredMonochrome" parent="ScreenDisplays" unique_id=1810059978 node_paths=PackedStringArray("target_viewport") instance=ExtResource("12_08o8g")]
-visible = false
+[node name="MonochromeCRT" parent="ScreenDisplays" unique_id=1405730197 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("12_0cxu4")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_a7pbh")
+texture = SubResource("ViewportTexture_08o8g")
 target_viewport = NodePath("../../SubViewport")
 
-[node name="DitheredMonochromeCRT" parent="ScreenDisplays" unique_id=174286885 node_paths=PackedStringArray("target_viewport") instance=ExtResource("9_x537r")]
-visible = false
+[node name="DitheredMonochromeCRT" parent="ScreenDisplays" unique_id=174286885 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("9_x537r")]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-texture = SubResource("ViewportTexture_m0jbt")
+texture = SubResource("ViewportTexture_0ehpd")
 target_viewport = NodePath("../../SubViewport")

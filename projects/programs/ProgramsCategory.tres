@@ -10,8 +10,16 @@
 script = ExtResource("5_5t54f")
 category_name = &"Programs"
 projects = Array[ExtResource("1_jexo5")]([ExtResource("2_vaemy"), ExtResource("3_3pasd"), ExtResource("4_86dg0")])
-tooltip = "This is (supposed to be) a list of all the programming projects I've worked on.
+tooltip = "The list of all my programming projects.
 
-It's not complete, unfortunately.
-(Just like 80% of my projects...)"
+(Excluding the terrible ones, of course.)"
+comment = "[u]You are currently viewing:[/u]
+The list of all of my programming projects.
+
+The list is, unfortunately, incomplete.
+(Just like 80% of my projects...)
+
+This is [i]probably[/i] for the best, however...
+
+Afterall, some of the things I made genuinely should [i]never[/i] see the light of day..."
 metadata/_custom_type_script = "uid://cne3j2n4nqw54"

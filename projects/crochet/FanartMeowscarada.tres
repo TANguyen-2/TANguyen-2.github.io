@@ -7,7 +7,8 @@ script = ExtResource("1_53rq2")
 item_displayed_name = "Fanart:
 Meowscarada"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "My very first original pattern.
+tooltip = "A Mini Plush of Meowscarada (from Pokemon)."
+comment = "My very first original pattern.
 I made it from scratch as a gift :)
 
 I wonder if the person whom I made this for ever finds a good use for it."

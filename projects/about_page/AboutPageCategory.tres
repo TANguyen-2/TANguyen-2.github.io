@@ -9,7 +9,12 @@
 script = ExtResource("4_ke014")
 category_name = &"About Page"
 projects = Array[ExtResource("1_y7fgo")]([ExtResource("2_bftvg"), ExtResource("3_qenqt")])
-tooltip = "This is a list of miscellaneous topics such as:
+tooltip = "Credits for resources used.
+(Important.)
+
+And other unimportant personal topics.
+(Unimportant.)"
+comment = "[u]You are currently viewing:[/u]
 - Credits for resources used.
 - Why I made this website.
 - Uh... etc.

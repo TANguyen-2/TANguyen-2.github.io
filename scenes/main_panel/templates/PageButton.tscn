@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rmjeydtbpnu6"]
 
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_ucecq"]
+[ext_resource type="Script" uid="uid://dgs5kagw4jeyv" path="res://scripts/content_panel/ProjectPageButton.gd" id="2_15efc"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_byt2u"]
 
@@ -13,3 +14,4 @@ theme_type_variation = &"SelectCategoryButton"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_byt2u")
 text_overrun_behavior = 5
+script = ExtResource("2_15efc")

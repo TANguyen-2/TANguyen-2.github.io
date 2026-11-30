@@ -7,8 +7,16 @@ script = ExtResource("1_0d7tv")
 item_displayed_name = "Fanart:
 Zephyr"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "That stupid shark that I hate...
+tooltip = "An (Incomplete) Rigged 3D Model of Zephyr.
 
-(Shoutout to fereth_art, though; their original design is very good... in 2D anyways.)"
+Based on the 2D character created by [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url].
+
+...
+[font_size=8]Yes, I absolutely despise him (Zephyr)."
+comment = "That stupid shark that I hate...
+
+Shoutout to [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url], however.
+Their original design is very good!
+(In 2D anyways...)"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"
