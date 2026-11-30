@@ -6,7 +6,7 @@ uniform float scanline_move_speed = 0.2f;
 uniform float scanline_width = 2.f;
 uniform float blackline_width = 1.f;
 uniform float transition_width = 1.f;
-uniform float curve_angle_span: hint_range(0.f, 1.57079632679f, 0.001f) = 0.175f;
+uniform float curve_angle_span: hint_range(0.f, 90.f, 0.001f) = 30.f;
 uniform sampler2D cutoff_transition_gradient;
 uniform vec2 uv_cutoff_start = vec2(0.8f);
 uniform vec2 uv_cutoff_end = vec2(1.f);
@@ -26,12 +26,13 @@ void fragment()
         curved_uv = (UV - 0.5f) * 2.f;
         if (any(greaterThan(abs(curved_uv), vec2(0.00001f))))
         {
+            float curve_angle_rad_span = radians(curve_angle_span);
             curved_uv = (
                 normalize(curved_uv) *
                 asin(
                     length(curved_uv) *
-                    sin(curve_angle_span)
-                ) / curve_angle_span
+                    sin(curve_angle_rad_span)
+                ) / curve_angle_rad_span
             ) * 0.5f + 0.5f;
         }
         else curved_uv = UV;

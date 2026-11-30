@@ -7,7 +7,7 @@ class_name WarpedViewportDisplay
 
 @export var target_viewport: Viewport
 
-@export_range(0, 90, 0.0001, &"radians_as_degrees", &"degrees")
+@export_range(0, 90, 0.001, &"radians_as_degrees", &"degrees")
 var curve_angle_span = deg_to_rad(30)
 
 
@@ -21,6 +21,7 @@ var has_mouse: bool = false:
             else:
                 target_viewport.notify_mouse_exited()
                 pass
+            set_process_unhandled_input(has_mouse)
             pass
 
 
@@ -31,7 +32,7 @@ var has_mouse: bool = false:
 ## shares the same rect on screen.
 func warp_position(input_viewport_position: Vector2) -> Vector2:
     var viewport_rect: = get_viewport_rect()
-    
+
     # Do not warp positions not in the viewport.
     if not viewport_rect.has_point(input_viewport_position):
         return input_viewport_position
@@ -43,16 +44,13 @@ func warp_position(input_viewport_position: Vector2) -> Vector2:
     )
 
     if (
-        viewport_norm_position.x != 0 or
-        viewport_norm_position.y != 0
+        is_equal_approx(viewport_norm_position.x, 0) or
+        is_equal_approx(viewport_norm_position.y, 0)
     ):
-        var norm_dist_from_centre: float = (
-            viewport_norm_position.length()
-        )
         viewport_norm_position = (
-            viewport_norm_position / norm_dist_from_centre *
+            viewport_norm_position.normalized() *
             asin(
-                norm_dist_from_centre *
+                viewport_norm_position.length() *
                 sin(curve_angle_span)
             ) / curve_angle_span
         );
@@ -148,3 +146,8 @@ func _get_cursor_shape(_at_position: Vector2) -> int:
             )
         pass 
     return mouse_default_cursor_shape
+
+
+func _ready() -> void:
+    set_process_unhandled_input(has_mouse)
+    pass

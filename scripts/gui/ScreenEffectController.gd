@@ -68,11 +68,15 @@ func update_screen_effect() -> void:
         get_tree().get_nodes_in_group(screen_effect_group)
     )
     # Hide the old effect.
-    (effects[current_effect_id] as CanvasItem).hide()
+    if effects.size() > current_effect_id:
+        (effects[current_effect_id] as CanvasItem).hide()
+        pass
     # Save the current effect_id.
     current_effect_id = effect_id
     # Show the new effect.
-    (effects[current_effect_id] as CanvasItem).show()
+    if effects.size() > current_effect_id:
+        (effects[current_effect_id] as CanvasItem).show()
+        pass
     pass
 
 
