@@ -75,7 +75,7 @@ theme_type_variation = &"DecorationPanel_VBox"
 
 [node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["ProjectCategoryListeners", "ProjectItemListeners"]]
 script = ExtResource("3_pyy6a")
-label = NodePath("../CommentsContainer/CommentPanel/RichTextLabel")
+label = NodePath("../CommentsContainer/CommentPanel/CommentClipContainer/RichTextLabel")
 portrait = NodePath("../CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel/ProfilePicture")
 metadata/_custom_type_script = "uid://bl5b7q4i14nm6"
 
@@ -126,9 +126,14 @@ text = "Unbiased(?) Commenter"
 layout_mode = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=2106459020]
+[node name="CommentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=2003215797]
+clip_contents = true
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel/CommentClipContainer" unique_id=2106459020]
 custom_minimum_size = Vector2(440, 210)
 layout_mode = 2
+offset_transform_enabled = true
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
 text = "Hi!

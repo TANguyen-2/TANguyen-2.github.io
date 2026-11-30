@@ -79,9 +79,20 @@ var hovered_item: Resource:
 ## with the [member hovered_item].
 var hovered_item_control: Control
 
+## The number of seconds to wait before clearing the
+## [member hovered_item] once
+## the [member hovered_item_control] is no longer hovered.
+@export var hovered_item_clear_delay: float = 0.25
+var hovered_item_unhovered_time: float = 0
+
+
+@export var text_fade_start_offset_ratio: = Vector2(0, -1)
+@export var text_fade_in_duration: float = 0.25
+var text_fade_in_tween: Tween = null
 
 
 func update_display() -> void:
+    var old_text: String = label.text
     if hovered_item:
         label.text = hovered_item.tooltip
         pass
@@ -97,6 +108,21 @@ func update_display() -> void:
     else:
         label.text = default_text
         pass
+    
+    if old_text != label.text:
+        if text_fade_in_tween:
+            text_fade_in_tween.kill()
+            pass
+        label.offset_transform_position_ratio = (
+            text_fade_start_offset_ratio
+        )
+        text_fade_in_tween = create_tween()
+        text_fade_in_tween.tween_property(
+            label, "offset_transform_position_ratio",
+            Vector2.ZERO, text_fade_in_duration
+        ).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+        text_fade_in_tween.play()
+        pass
     pass
 
 
@@ -111,6 +137,7 @@ func on_category_hovered(
     ):
         hovered_item = category_info
         hovered_item_control = category_button
+        hovered_item_unhovered_time = 0
         pass
     else:
         hovered_item = null
@@ -159,9 +186,9 @@ func on_project_hovered(
     ):
         hovered_item = project_info
         hovered_item_control = project_button
+        hovered_item_unhovered_time = 0
         pass
     else:
-        print('a')
         hovered_item = null
         hovered_item_control = null
         pass
@@ -207,30 +234,34 @@ func clear_selected_category() -> void:
     pass
 
 
-func _input(event: InputEvent) -> void:
-    # Clear the hovered item if it is no longer hovered by mouse.
-    if event is InputEventMouseMotion:
-        if hovered_item:
+func _process(delta: float) -> void:
+    # Clear the focused item if it no longer has focus.
+    if focused_item and not focused_item_control.has_focus():
+        focused_item = null
+        focused_item_control = null
+        pass
+    # Clear the hovered item if it is no longer hovered by mouse
+    # for a certain period of time.
+    if hovered_item:
+        if (
+            not Rect2(
+                Vector2.ZERO, hovered_item_control.size
+            ).has_point(
+                hovered_item_control.
+                get_local_mouse_position()
+            )
+        ):
+            hovered_item_unhovered_time += delta
             if (
-                not Rect2(
-                    Vector2.ZERO, hovered_item_control.size
-                ).has_point(
-                    hovered_item_control.
-                    get_local_mouse_position()
-                )
+                hovered_item_unhovered_time >=
+                hovered_item_clear_delay
             ):
                 hovered_item = null
                 hovered_item_control = null
                 pass
             pass
-        pass
-    pass
-
-
-func _process(_delta: float) -> void:
-    # Clear the focused item if it no longer has focus.
-    if focused_item and not focused_item_control.has_focus():
-        focused_item = null
-        focused_item_control = null
+        else:
+            hovered_item_unhovered_time = 0
+            pass
         pass
     pass

@@ -76,8 +76,15 @@ class_name ContentPanelController
         if selected_category != value:
             selected_category = value
             load_category_projects()
+            # Animate the transition.
+            animate_category_changed()
             pass
         pass
+
+
+@export var category_fade_start_offset_ratio: = Vector2(0, -1)
+@export var category_fade_in_duration: float = 0.25
+var category_fade_in_tween: Tween = null
 
 
 func create_project_button() -> ProjectItemButton:
@@ -249,4 +256,28 @@ func load_category_projects() -> void:
         pass
 
     projects_paged_scroller.tracked_visible_item = 0
+    pass
+
+
+func animate_category_changed() -> void:
+    if category_fade_in_tween:
+        category_fade_in_tween.kill()
+        pass
+    projects_paged_container.offset_transform_position_ratio = (
+        category_fade_start_offset_ratio
+    )
+    pages_paged_container.offset_transform_position_ratio = (
+        category_fade_start_offset_ratio
+    )
+    category_fade_in_tween = create_tween()
+    category_fade_in_tween.tween_property(
+        projects_paged_container, "offset_transform_position_ratio",
+        Vector2.ZERO, category_fade_in_duration
+    ).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+    category_fade_in_tween.parallel()
+    category_fade_in_tween.tween_property(
+        pages_paged_container, "offset_transform_position_ratio",
+        Vector2.ZERO, category_fade_in_duration
+    ).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+    category_fade_in_tween.play()
     pass
