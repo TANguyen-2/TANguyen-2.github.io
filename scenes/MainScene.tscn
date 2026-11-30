@@ -68,8 +68,8 @@ viewport_path = NodePath("../../SubViewport")
 
 [node name="SceneController" type="Node" unique_id=1694758525 node_paths=PackedStringArray("custom_boot_screen", "boot_progress_bar", "main_panel_container")]
 script = ExtResource("1_echbf")
-custom_boot_screen = NodePath("SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer")
-boot_progress_bar = NodePath("SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer/ProgressBar")
+custom_boot_screen = NodePath("SubViewport/ScrollContainer/MarginContainer/SplashScreenContainer")
+boot_progress_bar = NodePath("SubViewport/ScrollContainer/MarginContainer/SplashScreenContainer/ProgressBarContainer/ProgressBar")
 main_panel_path = &"res://scenes/main_panel/MainPanelHorizontal.tscn"
 main_panel_container = NodePath("SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer")
 metadata/_custom_type_script = "uid://xhjlf0w71g1t"
@@ -101,6 +101,36 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 0
+
+[node name="SplashScreenContainer" type="MarginContainer" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=316605706]
+layout_mode = 2
+
+[node name="BootSplash" type="TextureRect" parent="SubViewport/ScrollContainer/MarginContainer/SplashScreenContainer" unique_id=1670481368]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+texture = ExtResource("7_u1u68")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProgressBarContainer" type="MarginContainer" parent="SubViewport/ScrollContainer/MarginContainer/SplashScreenContainer" unique_id=1999847224]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport/ScrollContainer/MarginContainer/SplashScreenContainer/ProgressBarContainer" unique_id=68228816]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.1
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 1)
+max_value = 1.0
 
 [node name="BackgroundContainer" type="Control" parent="SubViewport/ScrollContainer/MarginContainer" unique_id=362968380]
 layout_mode = 2
@@ -151,27 +181,6 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.9
-
-[node name="SplashScreenContainer" type="VBoxContainer" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer" unique_id=912958300]
-layout_mode = 2
-alignment = 1
-
-[node name="BootSplash" type="TextureRect" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=1670481368]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.9
-texture = ExtResource("7_u1u68")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ProgressBar" type="ProgressBar" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer/MainPanelContainer/SplashScreenContainer" unique_id=68228816]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.1
-max_value = 1.0
 
 [node name="RightSpacing" type="Control" parent="SubViewport/ScrollContainer/MarginContainer/VSpacingContainer/HSpacingContainer" unique_id=549381164]
 layout_mode = 2
