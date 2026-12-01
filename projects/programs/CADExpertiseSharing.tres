@@ -7,22 +7,20 @@ script = ExtResource("1_3yf08")
 item_displayed_name = "CAD Expertise
 Sharing"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "Design Document for an AR Blender Plugin.
+tooltip = "Design Document for an AR Blender Plugin
+To improve Screen-Sharing with Mobile Devices.
 
 
-The Plugin lets people:
-- Remotely connect to an instance of Blender
-    through their phones.
-
-- Navigate the Scene by moving said phones
-    like using a VR headset."
-comment = "Ah...
-
-I think we had a good idea and design.
-
-
+[b]Fellow Contributors:[/b]
+[color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah Emickelson[/url]
+[url=\"https://github.com/Stupifying\"]Rico Manalastas[/url][/color]"
+comment = "I think we had a good idea and design.
 Sadly, we never managed to implement it.
 
-Learning Blender API turned out to simply be too much to do in a single month :("
+Learning Blender API turned out to simply be too much to do in a single month :(
+
+
+Still, Special Thanks to [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah[/url][/color] and [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico[/url][/color],
+for the beautifully done Mobile GUI!"
 content_scene_path = &"res://projects/programs/CADExpertiseSharing/CADExpertiseSharing.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

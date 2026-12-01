@@ -8,10 +8,10 @@ item_displayed_name = "Credits"
 icon_path = &"res://themes/sprites/GodotIcon.png"
 tooltip = "All the resources involved in making this page."
 comment = "Font (Cascadia Mono) by:
-[url=https://fonts.google.com/specimen/Cascadia+Mono/license]Microsoft Corporation[/url]
+[color=#5ce65c][url=https://fonts.google.com/specimen/Cascadia+Mono/license]Microsoft Corporation[/url][/color]
 
 Website Made in:
-[url=https://godotengine.org/]Godot Engine[/url]
+[color=#5ce65c][url=https://godotengine.org/]Godot Engine[/url][/color]
 
 Arts and GUI by:
 Yours Truly, Me (Tuan Anh Nguyen) :D"

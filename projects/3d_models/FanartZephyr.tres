@@ -9,15 +9,19 @@ Zephyr"
 icon_path = &"res://themes/sprites/GodotIcon.png"
 tooltip = "An (Incomplete) Rigged 3D Model of Zephyr.
 
-Based on the 2D character created by [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url].
+Based on the 2D character created by [color=#5ce65c][url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url][/color].
 
 
 [font_size=12](Also, small aside, but I absolutely despise Zephyr.)[/font_size]"
 comment = "That stupid shark that I hate...
 
-Shoutout to [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url], however.
-Their original design is very good!
+
+Of course, I must say:
+
+Special Thanks to [color=#5ce65c][url=\"https://www.tiktok.com/@fereth_\"]Fereth[/url][/color].
+Their original design is very good,
+and I'm glad they shared it with me!
 [font_size=12]
-(In 2D anyways...)[/font_size]"
+(Even if the hairstyle makes no sense in 3D...)[/font_size]"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

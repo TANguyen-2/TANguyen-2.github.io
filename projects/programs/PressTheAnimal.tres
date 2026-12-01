@@ -8,13 +8,19 @@ item_displayed_name = "Press the Animal"
 icon_path = &"res://themes/sprites/GodotIcon.png"
 tooltip = "A Simon-Says game with only 3 Buttons.
 
-Contains [u]Cute Animals[/u] inside ;)"
+Contains [u]Cute Animals[/u] inside ;)
+
+
+[b]Fellow Contributors:[/b]
+[color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah Emickelson[/url]
+[url=\"https://github.com/Stupifying\"]Rico Manalastas[/url][/color]"
 comment = "My first big group project...
-Well, in a long while, anyways.
+[font_size=12](Well, in a long while, anyways.)[/font_size]
 
 I spent so much time making the art assets and features, my teammates had to rush so much to submit a working prototype on time.
 
-Shoutout to my fellow programmers and desginers:
-Elijah Emickelson and Rico Manalastas :D"
+
+Special Thanks to [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah[/url][/color] and [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico[/url][/color],
+for making most of the design and website <3"
 content_scene_path = &"res://projects/programs/PressTheAnimal/PressTheAnimal.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"
