@@ -800,6 +800,8 @@ transition_duration = 0.25
 
 [node name="ProjectContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1581511772]
 layout_mode = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
 
 [node name="ProjectContentScroller" type="ScrollContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1609145233]
 layout_mode = 2
