@@ -7,7 +7,6 @@
 
 [resource]
 script = ExtResource("4_lovlh")
-category_name = &"3D Models"
 projects = Array[ExtResource("1_w4tno")]([ExtResource("2_l57j1"), ExtResource("3_b04y1")])
 tooltip = "List of 3D Models I've worked on."
 comment = "[u]You are currently viewing:[/u]

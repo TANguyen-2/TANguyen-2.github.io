@@ -17,6 +17,9 @@ var progress_distance_shrink_factor: float = 0.0001
 @export var main_panel_fade_in_start_relative_offset = Vector2(0, 1)
 
 
+@export var main_panel_preferred_screen_area: Control
+
+
 var main_panel_load_ended: bool = false
 
 
@@ -57,6 +60,9 @@ func _process(delta: float) -> void:
                     main_panel_path
                 ).instantiate()
                 main_panel_container.add_child(main_panel)
+                main_panel.preferred_screen_area = (
+                    main_panel_preferred_screen_area
+                )
 
                 # Animate the transition.
                 main_panel.modulate.a = 0

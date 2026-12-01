@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_h77er"]
 [ext_resource type="StyleBox" uid="uid://dj24es6u3qk4p" path="res://themes/styleboxes/panels/MainPanelStylebox.tres" id="2_l5o7a"]
 [ext_resource type="Texture2D" uid="uid://d4hu3rg26xf1r" path="res://themes/sprites/GodotIcon.png" id="3_2arck"]
+[ext_resource type="Script" uid="uid://2adts4y5flax" path="res://scripts/gui/MainPanelOrientationChanger.gd" id="3_70wow"]
 [ext_resource type="Script" uid="uid://bl5b7q4i14nm6" path="res://scripts/gui/TooltipCommentDisplayer.gd" id="3_pyy6a"]
 [ext_resource type="Script" uid="uid://bdbw4mn2xnjdw" path="res://scripts/content_panel/ContentPanelController.gd" id="4_xj12u"]
 [ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="5_1n2bh"]
@@ -31,15 +32,11 @@
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_w5k0v"]
 
-[node name="MainPanel" type="PanelContainer" unique_id=2038782253]
+[node name="MainPanel" type="PanelContainer" unique_id=2038782253 node_paths=PackedStringArray("orientation_toggle_targets")]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = -50.0
-offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -50,92 +47,98 @@ offset_transform_visual_only = false
 mouse_filter = 2
 theme = ExtResource("1_h77er")
 theme_override_styles/panel = ExtResource("2_l5o7a")
+script = ExtResource("3_70wow")
+orientation_toggle_targets = [NodePath("GzmoSbjctsPanel/GizmoSubjectsContainer"), NodePath("GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer"), NodePath("GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer")]
 
 [node name="GzmoSbjctsPanel" type="PanelContainer" parent="." unique_id=2090350736]
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="GzmoSbjctsContainer" type="HBoxContainer" parent="GzmoSbjctsPanel" unique_id=980365263]
+[node name="GizmoSubjectsContainer" type="BoxContainer" parent="GzmoSbjctsPanel" unique_id=944676517]
 layout_mode = 2
-mouse_filter = 2
 theme_override_constants/separation = 40
 
-[node name="GizmoPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer" unique_id=308726339]
+[node name="GizmoPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer" unique_id=308726339]
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="GizmoContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel" unique_id=849715062]
+[node name="GizmoContainer" type="BoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel" unique_id=1958603028]
 layout_mode = 2
-mouse_filter = 2
 theme_override_constants/separation = 30
 alignment = 1
+vertical = true
 
-[node name="CommentsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer" unique_id=939388005]
+[node name="CommentsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer" unique_id=939388005]
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_VBox"
 
-[node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["GizmoListeners", "ProjectCategoryListeners", "ProjectItemListeners"]]
+[node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["GizmoListeners", "ProjectCategoryListeners", "ProjectItemListeners"]]
 script = ExtResource("3_pyy6a")
 label = NodePath("../CommentsContainer/CommentPanel/CommentClipContainer/RichTextLabel")
 portrait = NodePath("../CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel/ProfilePicture")
 metadata/_custom_type_script = "uid://bl5b7q4i14nm6"
 
-[node name="CommentsContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=2121882544]
+[node name="CommentsContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=2121882544]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="ProfilePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer" unique_id=1541061778]
+[node name="ProfilePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer" unique_id=1541061778]
 layout_mode = 2
+size_flags_horizontal = 0
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="ProfileContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel" unique_id=1758203089]
+[node name="ProfileContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel" unique_id=1758203089]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ProfilePicturePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer" unique_id=84710377]
+[node name="ProfilePicturePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer" unique_id=84710377]
 layout_mode = 2
 theme_type_variation = &"IconDecorationPanel"
 
-[node name="ProfilePicture" type="TextureRect" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel" unique_id=1199382751]
+[node name="ProfilePicture" type="TextureRect" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel" unique_id=1199382751]
 modulate = Color(0.8, 0.8, 0.8, 1)
 layout_mode = 2
 texture = ExtResource("3_2arck")
 
-[node name="NameplatePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer" unique_id=492809391]
+[node name="NameplatePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer" unique_id=492809391]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_type_variation = &"DecorationPanel_VBox"
 
-[node name="NameplateContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel" unique_id=1547610943]
+[node name="NameplateContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel" unique_id=1547610943]
 layout_mode = 2
 alignment = 1
 
-[node name="NameLabel" type="Label" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel/NameplateContainer" unique_id=792423665]
+[node name="NameLabel" type="Label" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel/NameplateContainer" unique_id=792423665]
 layout_mode = 2
 theme_type_variation = &"TextHeaderMedium"
 text = "Tuan Anh Nguyen"
 
-[node name="TitleLabel" type="Label" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel/NameplateContainer" unique_id=1885563429]
+[node name="TitleLabel" type="Label" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/NameplatePanel/NameplateContainer" unique_id=1885563429]
 layout_mode = 2
 theme_type_variation = &"TextNormal"
 text = "Unbiased(?) Commenter"
 
-[node name="CommentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer" unique_id=280555134]
+[node name="CommentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer" unique_id=280555134]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_type_variation = &"DecorationPanel"
 
-[node name="CommentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=2003215797]
+[node name="CommentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel" unique_id=2003215797]
 clip_contents = true
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel/CommentClipContainer" unique_id=2106459020]
-custom_minimum_size = Vector2(440, 210)
+[node name="RichTextLabel" type="RichTextLabel" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/CommentPanel/CommentClipContainer" unique_id=2106459020]
+custom_minimum_size = Vector2(455, 210)
+custom_maximum_size = Vector2(455, 210)
 layout_mode = 2
 offset_transform_enabled = true
 theme_type_variation = &"RichTextNormal"
@@ -151,24 +154,24 @@ You can Explore my work by Pressing Any Button.
 And get my unsolicited opinions, too, of course~"
 script = ExtResource("5_1n2bh")
 
-[node name="ToolsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer" unique_id=1302640734]
+[node name="ToolsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer" unique_id=1302640734]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_VBox"
 
-[node name="ToolsContainer" type="HFlowContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel" unique_id=1672352561]
+[node name="ToolsContainer" type="BoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel" unique_id=518871236]
 layout_mode = 2
-mouse_filter = 2
+theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ScreenEffectController" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=729353039 node_paths=PackedStringArray("dithering_toggle", "monochrome_toggle", "crt_toggle")]
+[node name="ScreenEffectController" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=729353039 node_paths=PackedStringArray("dithering_toggle", "monochrome_toggle", "crt_toggle")]
 script = ExtResource("6_8ldo2")
 dithering_toggle = NodePath("../ToggleDitheringButton")
 monochrome_toggle = NodePath("../ToggleMonochromeButton")
 crt_toggle = NodePath("../ToggleCRTButton")
 
-[node name="ToggleDitheringButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=874510246]
+[node name="ToggleDitheringButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=874510246]
 layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
@@ -176,7 +179,7 @@ icon = ExtResource("3_2arck")
 script = ExtResource("7_1sn7m")
 info_res = ExtResource("8_fcr8t")
 
-[node name="ToggleMonochromeButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=1608900078]
+[node name="ToggleMonochromeButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=1608900078]
 layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
@@ -184,7 +187,7 @@ icon = ExtResource("3_2arck")
 script = ExtResource("7_1sn7m")
 info_res = ExtResource("9_iqox8")
 
-[node name="ToggleCRTButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=2079563775]
+[node name="ToggleCRTButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=2079563775]
 layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
@@ -192,17 +195,17 @@ icon = ExtResource("3_2arck")
 script = ExtResource("7_1sn7m")
 info_res = ExtResource("8_f6sof")
 
-[node name="SubjectsContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer" unique_id=1134316306]
+[node name="SubjectsContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer" unique_id=1134316306]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer" unique_id=336170031]
+[node name="ContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer" unique_id=336170031]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="ContentPanelController" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel" unique_id=344250400 node_paths=PackedStringArray("projects_paged_container", "projects_paged_scroller", "pages_paged_container", "pages_paged_scroller") groups=["ProjectCategoryListeners", "ProjectPageListeners"]]
+[node name="ContentPanelController" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel" unique_id=344250400 node_paths=PackedStringArray("projects_paged_container", "projects_paged_scroller", "pages_paged_container", "pages_paged_scroller") groups=["ProjectCategoryListeners", "ProjectPageListeners"]]
 script = ExtResource("4_xj12u")
 projects_paged_container = NodePath("../ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer/PagedContainer")
 projects_paged_scroller = NodePath("../ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer/PagedContainerScroller")
@@ -214,7 +217,7 @@ page_button_instance = ExtResource("7_2arck")
 page_button_pool = ExtResource("8_xj12u")
 metadata/_custom_type_script = "uid://bdbw4mn2xnjdw"
 
-[node name="ContentMaxRefContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel" unique_id=1752719897]
+[node name="ContentMaxRefContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel" unique_id=1752719897]
 modulate = Color(1, 1, 1, 0.003921569)
 layout_mode = 2
 focus_behavior_recursive = 1
@@ -222,7 +225,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_override_constants/separation = 30
 
-[node name="CategorySetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=450930870]
+[node name="CategorySetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=450930870]
 layout_mode = 2
 size_flags_vertical = 4
 focus_behavior_recursive = 1
@@ -230,7 +233,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="CategorySetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel" unique_id=1420163242]
+[node name="CategorySetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel" unique_id=1420163242]
 layout_mode = 2
 focus_behavior_recursive = 1
 mouse_filter = 2
@@ -238,7 +241,7 @@ mouse_behavior_recursive = 1
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1419358356]
+[node name="PrevCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1419358356]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -248,7 +251,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1614691702]
+[node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1614691702]
 custom_maximum_size = Vector2(2000, -1)
 clip_contents = true
 layout_mode = 2
@@ -258,11 +261,11 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=473698663]
+[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=473698663]
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=1140201636]
+[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=1140201636]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -275,7 +278,7 @@ theme_type_variation = &"SelectCategoryButton"
 disabled = true
 text = "3D Modelling"
 
-[node name="NextCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1296542074]
+[node name="NextCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/CategorySetPanel/CategorySetContainer" unique_id=1296542074]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -285,7 +288,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="ContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=346187560]
+[node name="ContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=346187560]
 layout_mode = 2
 size_flags_vertical = 3
 focus_behavior_recursive = 1
@@ -293,7 +296,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="ContentContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel" unique_id=1037886178]
+[node name="ContentContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel" unique_id=1037886178]
 layout_mode = 2
 focus_behavior_recursive = 1
 mouse_filter = 2
@@ -301,7 +304,7 @@ mouse_behavior_recursive = 1
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=329218556]
+[node name="PrevPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=329218556]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -312,7 +315,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="ContentListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=1374167756]
+[node name="ContentListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=1374167756]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.9
@@ -321,11 +324,11 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer/ContentListPanel" unique_id=1844529623]
+[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer/ContentListPanel" unique_id=1844529623]
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer/ContentListPanel/ContentClipContainer" unique_id=93530641]
+[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer/ContentListPanel/ContentClipContainer" unique_id=93530641]
 custom_minimum_size = Vector2(195, 195)
 custom_maximum_size = Vector2(195, 195)
 layout_mode = 2
@@ -343,7 +346,7 @@ icon = ExtResource("3_2arck")
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="NextPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=539608118]
+[node name="NextPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/ContentPanel/ContentContainer" unique_id=539608118]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -354,7 +357,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="PageSetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=1562206603]
+[node name="PageSetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer" unique_id=1562206603]
 layout_mode = 2
 size_flags_vertical = 4
 focus_behavior_recursive = 1
@@ -362,7 +365,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="PageSetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel" unique_id=1064140826]
+[node name="PageSetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel" unique_id=1064140826]
 layout_mode = 2
 focus_behavior_recursive = 1
 mouse_filter = 2
@@ -370,7 +373,7 @@ mouse_behavior_recursive = 1
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=1287237183]
+[node name="PrevPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=1287237183]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -381,7 +384,7 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=902785058]
+[node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=902785058]
 custom_maximum_size = Vector2(2000, -1)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -390,11 +393,11 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=1003437650]
+[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=1003437650]
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=1423903837]
+[node name="LargestButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=1423903837]
 custom_minimum_size = Vector2(76, 64)
 custom_maximum_size = Vector2(76, 64)
 layout_mode = 2
@@ -409,7 +412,7 @@ disabled = true
 text = "999"
 text_overrun_behavior = 5
 
-[node name="NextPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=1134048554]
+[node name="NextPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentMaxRefContainer/PageSetPanel/PageSetContainer" unique_id=1134048554]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -420,11 +423,11 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 ratio = 0.5
 
-[node name="ContentControlArea" type="Control" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel" unique_id=1355334492]
+[node name="ContentControlArea" type="Control" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel" unique_id=1355334492]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea" unique_id=1702036886]
+[node name="ContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea" unique_id=1702036886]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -434,27 +437,27 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 30
 
-[node name="CategorySetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=796542949]
+[node name="CategorySetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=796542949]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 1
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="CategorySetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel" unique_id=844266130]
+[node name="CategorySetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel" unique_id=844266130]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=525670502]
+[node name="PrevCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=525670502]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="PrevPageSetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/PrevCategorySetButtonContainer" unique_id=1204343969]
+[node name="PrevPageSetButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/PrevCategorySetButtonContainer" unique_id=1204343969]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -466,37 +469,37 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
-[node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=789454066]
-custom_maximum_size = Vector2(841, 108)
+[node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=789454066]
+custom_maximum_size = Vector2(941, 108)
 layout_mode = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=1631070774 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=1631070774 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("10_tdwqf")
 target = NodePath("..")
 reference = NodePath("../../../../../../ContentMaxRefContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel")
 limit_set_flags = 12
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=52995696]
+[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel" unique_id=52995696]
 clip_contents = true
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=1212088560 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=1212088560 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
 script = ExtResource("11_mmrv3")
 paged_container = NodePath("../PagedContainer")
 prev_page_button = NodePath("../../../PrevCategorySetButtonContainer/PrevPageSetButton")
 next_page_button = NodePath("../../../NextCategorySetButtonContainer/NextPageSetButton")
 scroll_start_detection_area = NodePath("../..")
 
-[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=765537947]
+[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=765537947]
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="CategoriesPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=119731158]
+[node name="CategoriesPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=119731158]
 custom_minimum_size = Vector2(626, 64)
 propagate_maximum_size = false
 layout_mode = 2
@@ -504,7 +507,7 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 alignment = 1
 
-[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=15859895 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=15859895 node_paths=PackedStringArray("page_container_ref", "page_ref")]
 propagate_maximum_size = false
 layout_mode = 2
 offset_transform_enabled = true
@@ -515,7 +518,7 @@ page_ref = NodePath("../CategoriesPageRef")
 dummy_pool = ExtResource("13_jasug")
 metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
-[node name="AboutPageButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1548412193]
+[node name="AboutPageButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1548412193]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 focus_previous = NodePath("../3DModelsButton")
@@ -526,7 +529,7 @@ text = "About Page"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("15_kko3m")
 
-[node name="ProgramsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=935909962]
+[node name="ProgramsButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=935909962]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 theme_type_variation = &"SelectCategoryButton"
@@ -536,7 +539,7 @@ text = "Programs"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("16_c4fna")
 
-[node name="CrochetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=655976396]
+[node name="CrochetButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=655976396]
 custom_minimum_size = Vector2(146, 64)
 layout_mode = 2
 theme_type_variation = &"SelectCategoryButton"
@@ -546,7 +549,7 @@ text = "Crochet"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("17_718ap")
 
-[node name="3DModelsButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1842651779]
+[node name="3DModelsButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer/PagedContainer" unique_id=1842651779]
 custom_minimum_size = Vector2(146, 64)
 custom_maximum_size = Vector2(146, 64)
 layout_mode = 2
@@ -558,14 +561,14 @@ text = "3D Models"
 script = ExtResource("14_f1xpw")
 info_res = ExtResource("18_tdwqf")
 
-[node name="NextCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=2037437894]
+[node name="NextCategorySetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=2037437894]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="NextPageSetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/NextCategorySetButtonContainer" unique_id=1424569166]
+[node name="NextPageSetButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/NextCategorySetButtonContainer" unique_id=1424569166]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -576,19 +579,19 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
 point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
 
-[node name="ProjectsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=139039680]
+[node name="ProjectsPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=139039680]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="ProjectsContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel" unique_id=2038627158]
+[node name="ProjectsContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel" unique_id=2038627158]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=1713413656]
+[node name="PrevPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=1713413656]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -596,7 +599,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="PrevPageButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/PrevPageButtonContainer" unique_id=1541877762]
+[node name="PrevPageButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/PrevPageButtonContainer" unique_id=1541877762]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -608,40 +611,40 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
-[node name="ProjectListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=721217656]
-custom_maximum_size = Vector2(814, 324)
+[node name="ProjectListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=721217656]
+custom_maximum_size = Vector2(904, 424)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.9
 theme_type_variation = &"DecorationPanel"
 
-[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel" unique_id=1711567972 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel" unique_id=1711567972 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("10_tdwqf")
 target = NodePath("..")
 reference = NodePath("../../../../../../ContentMaxRefContainer/ContentPanel/ContentContainer/ContentListPanel")
 limit_set_flags = 12
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="ProjectClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel" unique_id=1940515578]
+[node name="ProjectClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel" unique_id=1940515578]
 clip_contents = true
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1170687295 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1170687295 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
 script = ExtResource("11_mmrv3")
 paged_container = NodePath("../PagedContainer")
 prev_page_button = NodePath("../../../PrevPageButtonContainer/PrevPageButton")
 next_page_button = NodePath("../../../NextPageButtonContainer/NextPageButton")
 scroll_start_detection_area = NodePath("../..")
 
-[node name="ContentPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=959904733]
+[node name="ContentPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=959904733]
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/separation = 26
 alignment = 1
 
-[node name="ContentPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1535478340]
+[node name="ContentPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1535478340]
 custom_minimum_size = Vector2(195, 195)
 propagate_maximum_size = false
 layout_mode = 2
@@ -649,7 +652,7 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 alignment = 1
 
-[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1416812882 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/ProjectListPanel/ProjectClipContainer" unique_id=1416812882 node_paths=PackedStringArray("page_container_ref", "page_ref")]
 propagate_maximum_size = false
 layout_mode = 2
 offset_transform_enabled = true
@@ -660,7 +663,7 @@ page_ref = NodePath("../ContentPageRef")
 dummy_pool = ExtResource("13_jasug")
 metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
-[node name="NextPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=554874166]
+[node name="NextPageButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=554874166]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -668,7 +671,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="NextPageButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/NextPageButtonContainer" unique_id=664736410]
+[node name="NextPageButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer/NextPageButtonContainer" unique_id=664736410]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -679,20 +682,20 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
 point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
 
-[node name="PageSetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=876029435]
+[node name="PageSetPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer" unique_id=876029435]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="PageSetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel" unique_id=925735856]
+[node name="PageSetContainer" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel" unique_id=925735856]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=1500258617]
+[node name="PrevPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=1500258617]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -700,7 +703,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="PrevPageSetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PrevPageSetButtonContainer" unique_id=1521381924]
+[node name="PrevPageSetButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PrevPageSetButtonContainer" unique_id=1521381924]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -712,38 +715,38 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
-[node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=368167479]
-custom_maximum_size = Vector2(822, 108)
+[node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=368167479]
+custom_maximum_size = Vector2(914, 108)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=1451775840 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiter" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=1451775840 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("10_tdwqf")
 target = NodePath("..")
 reference = NodePath("../../../../../../ContentMaxRefContainer/PageSetPanel/PageSetContainer/PagesPanel")
 limit_set_flags = 12
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=357093347]
+[node name="ContentClipContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel" unique_id=357093347]
 clip_contents = true
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=1125922623 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+[node name="PagedContainerScroller" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=1125922623 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
 script = ExtResource("11_mmrv3")
 paged_container = NodePath("../PagedContainer")
 prev_page_button = NodePath("../../../PrevPageSetButtonContainer/PrevPageSetButton")
 next_page_button = NodePath("../../../NextPageSetButtonContainer/NextPageSetButton")
 scroll_start_detection_area = NodePath("../..")
 
-[node name="PageSetPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=689309746]
+[node name="PageSetPageContainerRef" type="HBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=689309746]
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="PageSetPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=169432140]
+[node name="PageSetPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=169432140]
 custom_minimum_size = Vector2(76, 64)
 propagate_maximum_size = false
 layout_mode = 2
@@ -751,7 +754,7 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 alignment = 1
 
-[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=827690304 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+[node name="PagedContainer" type="Container" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/PagesPanel/ContentClipContainer" unique_id=827690304 node_paths=PackedStringArray("page_container_ref", "page_ref")]
 propagate_maximum_size = false
 layout_mode = 2
 offset_transform_enabled = true
@@ -762,7 +765,7 @@ page_ref = NodePath("../PageSetPageRef")
 dummy_pool = ExtResource("13_jasug")
 metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
-[node name="NextPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=209500380]
+[node name="NextPageSetButtonContainer" type="AspectRatioContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=209500380]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -770,7 +773,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="NextPageSetButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/NextPageSetButtonContainer" unique_id=1592945512]
+[node name="NextPageSetButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer/NextPageSetButtonContainer" unique_id=1592945512]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -781,13 +784,13 @@ script = ExtResource("9_718ap")
 point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
 point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
 
-[node name="ProjectContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer" unique_id=964453799]
+[node name="ProjectContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer" unique_id=964453799]
 visible = false
 layout_mode = 2
 offset_transform_enabled = true
 theme_type_variation = &"DecorationPanel"
 
-[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
+[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
 script = ExtResource("19_i5t1e")
 content_panel = NodePath("../../ContentPanel/ContentControlArea")
 project_content_panel = NodePath("..")
@@ -795,39 +798,39 @@ project_content_panel_close_button = NodePath("../ProjectContentContainer/CloseB
 project_content_container = NodePath("../ProjectContentContainer/ProjectContentScroller/ProjectContentContainer")
 transition_duration = 0.25
 
-[node name="ProjectContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1581511772]
+[node name="ProjectContentContainer" type="VBoxContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1581511772]
 layout_mode = 2
 
-[node name="ProjectContentScroller" type="ScrollContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1609145233]
+[node name="ProjectContentScroller" type="ScrollContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1609145233]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="ProjectContentContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=1962555118]
+[node name="ProjectContentContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=1962555118]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_right = 10
 
-[node name="ScrollInputProcessor" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=421412229 node_paths=PackedStringArray("input_area")]
+[node name="ScrollInputProcessor" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=421412229 node_paths=PackedStringArray("input_area")]
 script = ExtResource("20_kvenx")
 input_area = NodePath("../..")
 metadata/_custom_type_script = "uid://njkt7vw4anmx"
 
-[node name="ScrollContainerScroller" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=861832456 node_paths=PackedStringArray("scroll_processor", "scroll_container")]
+[node name="ScrollContainerScroller" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/ProjectContentScroller" unique_id=861832456 node_paths=PackedStringArray("scroll_processor", "scroll_container")]
 script = ExtResource("21_pyy6a")
 scroll_processor = NodePath("../ScrollInputProcessor")
 scroll_container = NodePath("..")
 metadata/_custom_type_script = "uid://7yl4lvik5wkx"
 
-[node name="CloseButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1212985095]
+[node name="CloseButton" type="Button" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1212985095]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_type_variation = &"SelectCategoryButton"
 text = "Back"
 
-[connection signal="pressed" from="GzmoSbjctsPanel/GzmoSbjctsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/CloseButton" to="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel/TooltipCommentDisplayer" method="clear_selected_project"]
+[connection signal="pressed" from="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer/CloseButton" to="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/TooltipCommentDisplayer" method="clear_selected_project"]

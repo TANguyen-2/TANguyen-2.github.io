@@ -7,7 +7,6 @@
 
 [resource]
 script = ExtResource("4_ke014")
-category_name = &"About Page"
 projects = Array[ExtResource("1_y7fgo")]([ExtResource("2_bftvg"), ExtResource("3_qenqt")])
 tooltip = "Credits for resources used.
 (Important.)

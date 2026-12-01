@@ -8,7 +8,6 @@
 
 [resource]
 script = ExtResource("5_5t54f")
-category_name = &"Programs"
 projects = Array[ExtResource("1_jexo5")]([ExtResource("2_vaemy"), ExtResource("3_3pasd"), ExtResource("4_86dg0")])
 tooltip = "The list of all my programming projects.
 

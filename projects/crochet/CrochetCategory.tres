@@ -6,7 +6,6 @@
 
 [resource]
 script = ExtResource("3_rvfsx")
-category_name = &"Crochet"
 projects = Array[ExtResource("1_df3kn")]([ExtResource("2_ugyw2")])
 tooltip = "These are my original crochet patterns."
 comment = "[u]You are currently viewing:[/u]
