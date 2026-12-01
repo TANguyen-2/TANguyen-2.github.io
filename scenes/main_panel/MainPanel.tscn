@@ -198,6 +198,7 @@ info_res = ExtResource("8_f6sof")
 [node name="SubjectsContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer" unique_id=1134316306]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="ContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer" unique_id=336170031]
 layout_mode = 2
