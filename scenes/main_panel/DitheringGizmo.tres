@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GizmoInfo" format=3 uid="uid://dqmjc23a3gvn0"]
+
+[ext_resource type="Script" uid="uid://v23ud8hi676n" path="res://scripts/gui/GizmoInfo.gd" id="1_ukvk8"]
+
+[resource]
+script = ExtResource("1_ukvk8")
+tooltip = "That's the Dithering screen effect.
+
+It reduces the number of available colours,
+then attempts to approximate more colours
+using checkered patterns.
+
+I like the retro look that it gives off,
+though I suppose it's not so useful here..."
+metadata/_custom_type_script = "uid://v23ud8hi676n"

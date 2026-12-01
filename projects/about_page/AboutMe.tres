@@ -6,9 +6,18 @@
 script = ExtResource("1_iv6ef")
 item_displayed_name = "About Me"
 icon_path = &"res://themes/sprites/GodotIcon.png"
-tooltip = "...
+tooltip = "Just a casual personal introduction.
 
-We're already talking, no?
-That should be enough information to skip this."
+I do appreciate sharing it,
+but it's not exactly professional..."
+comment = "That's all, thank you for asking :)
+
+Oh, and since we're on the topic,
+
+The character in my portrait is
+a 3D Model I'm working on right now.
+
+Hopefully, you'll see them on this page.
+Eventually~"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

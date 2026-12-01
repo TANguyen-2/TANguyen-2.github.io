@@ -26,11 +26,7 @@ var selected_category: ProjectCategoryInfo:
     set(value):
         if selected_category != value:
             selected_category = value
-            if not (
-                selected_project or
-                focused_item or hovered_item
-            ):
-                update_display()
+            update_display()
             pass
         pass
 
@@ -39,17 +35,15 @@ var selected_project: ProjectItemInfo:
     set(value):
         if selected_project != value:
             selected_project = value
-            if not (
-                focused_item or hovered_item
-            ):
-                update_display()
-                pass
+            update_display()
             pass
         pass
 
 
 ## The currently focused
-## [ProjectCategoryInfo] or [ProjectItemInfo].
+## [ProjectCategoryInfo] or
+## [ProjectItemInfo] or
+## [GizmoInfo].
 var focused_item: Resource:
     set(value):
         if focused_item != value:
@@ -66,7 +60,9 @@ var focused_item_control: Control
 
 
 ## The currently hovered
-## [ProjectCategoryInfo] or [ProjectItemInfo].
+## [ProjectCategoryInfo] or
+## [ProjectItemInfo] or
+## [GizmoInfo].
 var hovered_item: Resource:
     set(value):
         if hovered_item != value:
@@ -131,6 +127,11 @@ func on_category_hovered(
     category_button: ProjectCategoryButton,
     category_info: ProjectCategoryInfo
 ) -> void:
+    # Remove the focused gizmo if a Category button is hovered.
+    if focused_item is GizmoInfo:
+        focused_item = null
+        focused_item_control = null
+        pass
     if (
         selected_category == null or
         category_info != selected_category
@@ -150,6 +151,11 @@ func on_category_focused(
     category_button: ProjectCategoryButton,
     category_info: ProjectCategoryInfo
 ) -> void:
+    # Remove the hovered gizmo if a Category button is focused.
+    if hovered_item is GizmoInfo:
+        hovered_item = null
+        hovered_item_control = null
+        pass
     if (
         selected_category == null or
         category_info != selected_category
@@ -180,9 +186,14 @@ func on_project_hovered(
     project_button: ProjectItemButton,
     project_info: ProjectItemInfo
 ) -> void:
+    # Remove the focused gizmo if a Project button is hovered.
+    if focused_item is GizmoInfo:
+        focused_item = null
+        focused_item_control = null
+        pass
     if (
         selected_project == null or
-        focused_item != selected_project
+        project_info != selected_project
     ):
         hovered_item = project_info
         hovered_item_control = project_button
@@ -199,9 +210,14 @@ func on_project_focused(
     project_button: ProjectItemButton,
     project_info: ProjectItemInfo
 ) -> void:
+    # Remove the hovered gizmo if a Project button is focused.
+    if hovered_item is GizmoInfo:
+        hovered_item = null
+        hovered_item_control = null
+        pass
     if (
         selected_project == null or
-        focused_item != selected_project
+        project_info != selected_project
     ):
         focused_item = project_info
         focused_item_control = project_button
@@ -225,12 +241,31 @@ func on_project_pressed(
     pass
 
 
-func clear_selected_project() -> void:
-    selected_project = null
+func on_gizmo_hovered(
+    gizmo_button: GizmoButton,
+    gizmo_info: GizmoInfo
+) -> void:
+    hovered_item = gizmo_info
+    hovered_item_control = gizmo_button
+    hovered_item_unhovered_time = 0
     pass
+
+
+func on_gizmo_focused(
+    gizmo_button: GizmoButton,
+    gizmo_info: GizmoInfo
+) -> void:
+    focused_item = gizmo_info
+    focused_item_control = gizmo_button
+    pass
+
 
 func clear_selected_category() -> void:
     selected_category = null
+    pass
+
+func clear_selected_project() -> void:
+    selected_project = null
     pass
 
 

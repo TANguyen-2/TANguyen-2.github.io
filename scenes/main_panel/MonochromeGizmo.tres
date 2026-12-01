@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GizmoInfo" format=3 uid="uid://podw0fpp5rhn"]
+
+[ext_resource type="Script" uid="uid://v23ud8hi676n" path="res://scripts/gui/GizmoInfo.gd" id="1_tjs5h"]
+
+[resource]
+script = ExtResource("1_tjs5h")
+tooltip = "That's the Monochromatic screen effect.
+
+It maps colours to hues from [color=#e6cf5c]Gold[/color] to [color=#7a7a99]Blue[/color].
+
+The dreamy feel of that palette helps me relax.
+[font_size=12](Especially so when a new commit gives me 50 bugs.)
+
+
+[font_size=12]
+(P.S.: This isn't my favourite gradient.)
+       (That would be [color=#aaaaaa]Grey[/color] and [color=#99dd92]Mint[/color].)[/font_size]"
+metadata/_custom_type_script = "uid://v23ud8hi676n"

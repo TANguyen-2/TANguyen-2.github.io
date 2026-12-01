@@ -11,12 +11,13 @@ tooltip = "An (Incomplete) Rigged 3D Model of Zephyr.
 
 Based on the 2D character created by [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url].
 
-...
-[font_size=8]Yes, I absolutely despise him (Zephyr)."
+
+[font_size=12](Also, small aside, but I absolutely despise Zephyr.)[/font_size]"
 comment = "That stupid shark that I hate...
 
 Shoutout to [url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url], however.
 Their original design is very good!
-(In 2D anyways...)"
+[font_size=12]
+(In 2D anyways...)[/font_size]"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

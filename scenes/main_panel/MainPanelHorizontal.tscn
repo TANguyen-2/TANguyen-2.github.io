@@ -3,15 +3,19 @@
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_h77er"]
 [ext_resource type="StyleBox" uid="uid://dj24es6u3qk4p" path="res://themes/styleboxes/panels/MainPanelStylebox.tres" id="2_l5o7a"]
 [ext_resource type="Texture2D" uid="uid://d4hu3rg26xf1r" path="res://themes/sprites/GodotIcon.png" id="3_2arck"]
-[ext_resource type="Script" uid="uid://bl5b7q4i14nm6" path="res://scripts/content_panel/TooltipCommentDisplayer.gd" id="3_pyy6a"]
+[ext_resource type="Script" uid="uid://bl5b7q4i14nm6" path="res://scripts/gui/TooltipCommentDisplayer.gd" id="3_pyy6a"]
 [ext_resource type="Script" uid="uid://bdbw4mn2xnjdw" path="res://scripts/content_panel/ContentPanelController.gd" id="4_xj12u"]
 [ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="5_1n2bh"]
 [ext_resource type="PackedScene" uid="uid://ulanih05wjey" path="res://scenes/main_panel/templates/ProjectButton.tscn" id="5_h77er"]
 [ext_resource type="Script" uid="uid://dkqr8l12eg3c6" path="res://scripts/gui/ScreenEffectController.gd" id="6_8ldo2"]
 [ext_resource type="Resource" uid="uid://ssefvejkdat0" path="res://scenes/main_panel/templates/ProjectButtonPool.tres" id="6_l5o7a"]
+[ext_resource type="Script" uid="uid://poeqeqmcbuwe" path="res://scripts/gui/GizmoButton.gd" id="7_1sn7m"]
 [ext_resource type="PackedScene" uid="uid://rmjeydtbpnu6" path="res://scenes/main_panel/templates/PageButton.tscn" id="7_2arck"]
+[ext_resource type="Resource" uid="uid://dd60kx2ktwhx0" path="res://scenes/main_panel/CRTGizmo.tres" id="8_f6sof"]
+[ext_resource type="Resource" uid="uid://dqmjc23a3gvn0" path="res://scenes/main_panel/DitheringGizmo.tres" id="8_fcr8t"]
 [ext_resource type="Resource" uid="uid://dqnay23ws3hcw" path="res://scenes/main_panel/templates/PageButtonPool.tres" id="8_xj12u"]
 [ext_resource type="Script" uid="uid://dgduxvncq4n1e" path="res://scripts/gui/PolylineTextureButton.gd" id="9_718ap"]
+[ext_resource type="Resource" uid="uid://podw0fpp5rhn" path="res://scenes/main_panel/MonochromeGizmo.tres" id="9_iqox8"]
 [ext_resource type="Script" uid="uid://5yv0v21se6wf" path="res://scripts/gui/container_sizing/DynamicCustomSizeLimiter.gd" id="10_tdwqf"]
 [ext_resource type="Script" uid="uid://b1yi07ff0nct3" path="res://scripts/gui/paged_container/PagedContainerScroller.gd" id="11_mmrv3"]
 [ext_resource type="Script" uid="uid://c7khl8a114qjd" path="res://scripts/gui/paged_container/PagedContainer.gd" id="12_1prry"]
@@ -73,7 +77,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel_VBox"
 
-[node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["ProjectCategoryListeners", "ProjectItemListeners"]]
+[node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["GizmoListeners", "ProjectCategoryListeners", "ProjectItemListeners"]]
 script = ExtResource("3_pyy6a")
 label = NodePath("../CommentsContainer/CommentPanel/CommentClipContainer/RichTextLabel")
 portrait = NodePath("../CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel/ProfilePicture")
@@ -169,18 +173,24 @@ layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
 icon = ExtResource("3_2arck")
+script = ExtResource("7_1sn7m")
+info_res = ExtResource("8_fcr8t")
 
 [node name="ToggleMonochromeButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=1608900078]
 layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
 icon = ExtResource("3_2arck")
+script = ExtResource("7_1sn7m")
+info_res = ExtResource("9_iqox8")
 
 [node name="ToggleCRTButton" type="Button" parent="GzmoSbjctsPanel/GzmoSbjctsContainer/GizmoPanel/GizmoContainer/ToolsPanel/ToolsContainer" unique_id=2079563775]
 layout_mode = 2
 theme_type_variation = &"IconButton"
 toggle_mode = true
 icon = ExtResource("3_2arck")
+script = ExtResource("7_1sn7m")
+info_res = ExtResource("8_f6sof")
 
 [node name="SubjectsContainer" type="MarginContainer" parent="GzmoSbjctsPanel/GzmoSbjctsContainer" unique_id=1134316306]
 layout_mode = 2
