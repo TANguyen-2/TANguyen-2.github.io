@@ -3,6 +3,7 @@ extends Node
 
 @export var zoom_target: Control
 @export var zoom_scroll_scale: float = 2
+@export var move_scroll_scale: Vector2 = Vector2(-1000, 1000)
 
 @export var stop_handled_input: bool = true
 
@@ -100,14 +101,12 @@ func move_target(viewport_motion: Vector2) -> void:
         zoom_target.offset_transform_position += (
             zoom_target_parent_transform.
             get_global_transform_with_canvas().
-            basis_xform_inv(viewport_motion) *
-            get_process_delta_time()
+            basis_xform_inv(viewport_motion)
         )
         pass
     else:
         zoom_target.offset_transform_position += (
-            viewport_motion *
-            get_process_delta_time()
+            viewport_motion
         )
         pass
     clamp_zoomed_offset_position()
@@ -126,10 +125,16 @@ func to_local_position_in_zoom_target(
 
 
 var touch_viewport_positions: Dictionary[int, Vector2] = {}
+var touch_centroid: Vector2 = Vector2.ZERO
 var average_touch_centroid_distance: float = 0
+
+var accumulated_scroll_zoom: float = 0
+var accumulated_scroll_move: Vector2 = Vector2.ZERO
 
 
 func calculate_new_touch_viewport_centroid() -> Vector2:
+    if touch_viewport_positions.size() == 0:
+        return Vector2.ZERO
     var centroid: Vector2 = Vector2.ZERO
     for touch_position in touch_viewport_positions.values():
         centroid += touch_position
@@ -139,6 +144,7 @@ func calculate_new_touch_viewport_centroid() -> Vector2:
 func calculate_average_touch_viewport_distance(
     from_viewport_point: Vector2
 ) -> float:
+    if touch_viewport_positions.size() == 0: return 0
     var distance: float = 0
     for touch_position in touch_viewport_positions.values():
         distance += (
@@ -158,70 +164,115 @@ func _input(event: InputEvent) -> void:
         else:
             touch_viewport_positions.erase(event.index)
             pass
-        # Update the average distance from the touch centroid.
-        average_touch_centroid_distance = (
-            calculate_average_touch_viewport_distance(
-                calculate_new_touch_viewport_centroid()
-            )
-        )
+        # Immediately update the touch_centroid
+        # to avoid invalid centroids from being used during process calls.
+        touch_centroid = calculate_new_touch_viewport_centroid()
         pass
     if event is InputEventScreenDrag:
         # Update touched positions.
         # Since InputEventScreenDrag does not detect presses,
         # checking is_pressed() is not needed.
         touch_viewport_positions[event.index] = event.position
-        if touch_viewport_positions.size() >= 2:
-            var new_centroid: Vector2 = (
-                calculate_new_touch_viewport_centroid()
-            )
-            var new_average_touch_centroid_distance: float = (
-                calculate_average_touch_viewport_distance(
-                    new_centroid
-                )
-            )
-
-            if average_touch_centroid_distance > 0:
-                var scale_delta: float = (
-                    new_average_touch_centroid_distance /
-                    average_touch_centroid_distance
-                )
-                if !is_equal_approx(scale_delta, 1):
-                    zoom_towards(
-                        new_centroid, scale_delta
-                    )
-                    pass
-                pass
-            average_touch_centroid_distance = (
-                new_average_touch_centroid_distance
-            )
-
-            if stop_handled_input:
-                get_viewport().set_input_as_handled()
-                pass
+        if (
+            stop_handled_input and
+            touch_viewport_positions.size() >= 2
+        ):
+            get_viewport().set_input_as_handled()
             pass
         pass
     elif event is InputEventMouseButton:
         if event.is_pressed():
+            # Accumulate zoom inputs.
             if Input.is_key_pressed(KEY_CTRL):
-                if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-                    zoom_towards(
-                        to_local_position_in_zoom_target(event.position),
-                        1 + get_process_delta_time() * zoom_scroll_scale
-                    )
-                    if stop_handled_input:
-                        get_viewport().set_input_as_handled()
+                match (event.button_index):
+                    MOUSE_BUTTON_WHEEL_UP:
+                        accumulated_scroll_zoom += zoom_scroll_scale
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
+                        pass
+                    MOUSE_BUTTON_WHEEL_DOWN:
+                        accumulated_scroll_zoom -= zoom_scroll_scale
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
                         pass
                     pass
-                elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-                    zoom_towards(
-                        to_local_position_in_zoom_target(event.position),
-                        1 - get_process_delta_time() * zoom_scroll_scale
-                    )
-                    if stop_handled_input:
-                        get_viewport().set_input_as_handled()
+                pass
+            # Accumulate scroll inputs.
+            if Input.is_key_pressed(KEY_SHIFT):
+                match (event.button_index):
+                    MOUSE_BUTTON_WHEEL_UP:
+                        accumulated_scroll_move.y -= move_scroll_scale.y
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
+                        pass
+                    MOUSE_BUTTON_WHEEL_DOWN:
+                        accumulated_scroll_move.y += move_scroll_scale.y
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
+                        pass
+                    MOUSE_BUTTON_WHEEL_LEFT:
+                        accumulated_scroll_move.x -= move_scroll_scale.x
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
+                        pass
+                    MOUSE_BUTTON_WHEEL_RIGHT:
+                        accumulated_scroll_move.x += move_scroll_scale.x
+                        if stop_handled_input:
+                            get_viewport().set_input_as_handled()
+                            pass
                         pass
                     pass
                 pass
             pass
+        pass
+    pass
+
+
+func _process(delta: float) -> void:
+    # Handle touch move and zoom.
+    var new_centroid: Vector2 = (
+        calculate_new_touch_viewport_centroid()
+    )
+    var new_average_distance: float = (
+        calculate_average_touch_viewport_distance(
+            new_centroid
+        )
+    )
+    if touch_viewport_positions.size() >= 2:
+        var motion: Vector2 = new_centroid - touch_centroid
+        if !motion.is_equal_approx(Vector2.ZERO):
+            move_target(motion)
+            pass
+        if average_touch_centroid_distance > 0:
+            var scale_delta: float = (
+                new_average_distance /
+                average_touch_centroid_distance
+            )
+            if !is_equal_approx(scale_delta, 1):
+                zoom_towards(
+                    new_centroid, scale_delta
+                )
+                pass
+            pass
+        pass
+    touch_centroid = new_centroid
+    average_touch_centroid_distance = new_average_distance
+    
+    # Handle scroll move and zoom.
+    if !accumulated_scroll_move.is_equal_approx(Vector2.ZERO):
+        move_target(accumulated_scroll_move * delta)
+        accumulated_scroll_move = Vector2.ZERO
+        pass
+    if !is_equal_approx(accumulated_scroll_zoom, 0):
+        zoom_towards(
+            zoom_target.get_local_mouse_position(),
+            1 + accumulated_scroll_zoom * delta
+        )
+        accumulated_scroll_zoom = 0
         pass
     pass
