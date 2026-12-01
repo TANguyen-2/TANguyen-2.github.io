@@ -28,6 +28,10 @@ window/stretch/aspect="ignore"
 
 enabled=PackedStringArray()
 
+[input_devices]
+
+pointing/android/enable_pan_and_scale_gestures=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

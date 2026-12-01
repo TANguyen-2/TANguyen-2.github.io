@@ -2,7 +2,7 @@ extends PanelContainer
 
 
 @export var orientation_toggle_targets: Array[BoxContainer] = []
-@export var preferred_width: float = 1238
+@export var preferred_width: float = 1450
 @export var preferred_screen_area: Control:
     set(value):
         if preferred_screen_area != value:

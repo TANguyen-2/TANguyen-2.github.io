@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://7yl4lvik5wkx" path="res://scripts/gui/input_processing/ScrollContainerScroller.gd" id="8_u1u68"]
 [ext_resource type="PackedScene" uid="uid://c5tppr3vbw2uq" path="res://scenes/screen_post_processing/DitheredMonochromeCRT.tscn" id="9_x537r"]
 [ext_resource type="PackedScene" uid="uid://js5togu8kgd" path="res://scenes/screen_post_processing/Dithered.tscn" id="10_08o8g"]
+[ext_resource type="Script" uid="uid://c5e2w8ee2x7sy" path="res://scripts/gui/OffsetZoomController.gd" id="10_8wjpf"]
 [ext_resource type="PackedScene" uid="uid://rgsh6xm1axml" path="res://scenes/screen_post_processing/DitheredCRT.tscn" id="10_o3jky"]
 [ext_resource type="PackedScene" uid="uid://cctyd11gu7djy" path="res://scenes/screen_post_processing/CRT.tscn" id="11_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://bt4oa4186w40v" path="res://scenes/screen_post_processing/MonochromeCRT.tscn" id="12_0cxu4"]
@@ -45,9 +46,6 @@ alpha_curve = ExtResource("2_611at")
 [sub_resource type="ViewportTexture" id="ViewportTexture_mnh08"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_0ehpd"]
-viewport_path = NodePath("../../SubViewport")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_8wjpf"]
 viewport_path = NodePath("../../SubViewport")
 
@@ -66,6 +64,9 @@ viewport_path = NodePath("../../SubViewport")
 [sub_resource type="ViewportTexture" id="ViewportTexture_1ns3k"]
 viewport_path = NodePath("../../SubViewport")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_a7pbh"]
+viewport_path = NodePath("../../SubViewport")
+
 [node name="SceneController" type="Node" unique_id=1694758525 node_paths=PackedStringArray("custom_boot_screen", "boot_progress_bar", "main_panel_container", "main_panel_preferred_screen_area")]
 script = ExtResource("1_echbf")
 custom_boot_screen = NodePath("SubViewport/SplashScreenContainer")
@@ -77,8 +78,6 @@ metadata/_custom_type_script = "uid://xhjlf0w71g1t"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=534669466]
 handle_input_locally = false
-snap_2d_transforms_to_pixel = true
-snap_2d_vertices_to_pixel = true
 canvas_item_default_texture_filter = 0
 physics_object_picking = true
 physics_object_picking_sort = true
@@ -129,6 +128,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
 mouse_filter = 2
 theme = ExtResource("2_1wiy7")
 
@@ -211,6 +212,10 @@ script = ExtResource("8_u1u68")
 scroll_processor = NodePath("../ScrollInputProcessor")
 scroll_container = NodePath("..")
 
+[node name="OffsetZoomController" type="Node" parent="SubViewport" unique_id=1095768871 node_paths=PackedStringArray("zoom_target")]
+script = ExtResource("10_8wjpf")
+zoom_target = NodePath("../ScrollContainer")
+
 [node name="ScreenDisplays" type="Control" parent="." unique_id=2051210623]
 layout_mode = 3
 anchors_preset = 15
@@ -236,41 +241,41 @@ metadata/_edit_lock_ = true
 [node name="Dithered" parent="ScreenDisplays" unique_id=1634615060 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("10_08o8g")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_0ehpd")
+texture = SubResource("ViewportTexture_8wjpf")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="Monochrome" parent="ScreenDisplays" unique_id=74813384 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("13_kp0ql")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_8wjpf")
+texture = SubResource("ViewportTexture_25dfr")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="DitheredMonochrome" parent="ScreenDisplays" unique_id=1810059978 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("12_08o8g")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_25dfr")
+texture = SubResource("ViewportTexture_kjvyo")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="CRT" parent="ScreenDisplays" unique_id=1752841419 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("11_kp0ql")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_kjvyo")
+texture = SubResource("ViewportTexture_2phbr")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="DitheredCRT" parent="ScreenDisplays" unique_id=1886885255 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("10_o3jky")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_2phbr")
+texture = SubResource("ViewportTexture_mkg2b")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="MonochromeCRT" parent="ScreenDisplays" unique_id=1405730197 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("12_0cxu4")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_mkg2b")
+texture = SubResource("ViewportTexture_1ns3k")
 target_viewport = NodePath("../../SubViewport")
 
 [node name="DitheredMonochromeCRT" parent="ScreenDisplays" unique_id=174286885 node_paths=PackedStringArray("target_viewport") groups=["ScreenPostProcessingEffects"] instance=ExtResource("9_x537r")]
 visible = false
 layout_mode = 1
-texture = SubResource("ViewportTexture_1ns3k")
+texture = SubResource("ViewportTexture_a7pbh")
 target_viewport = NodePath("../../SubViewport")
