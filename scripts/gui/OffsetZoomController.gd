@@ -3,7 +3,6 @@ extends Node
 
 @export var zoom_target: Control
 @export var zoom_scroll_scale: float = 2
-@export var zoom_move_scale: Vector2 = Vector2(1000, 1000)
 
 @export var stop_handled_input: bool = true
 
@@ -93,6 +92,28 @@ func zoom_towards(scale_pivot: Vector2, scale_delta: float) -> void:
     pass
 
 
+func move_target(viewport_motion: Vector2) -> void:
+    var zoom_target_parent_transform: = (
+            zoom_target.get_parent() as CanvasItem
+    )
+    if zoom_target_parent_transform:
+        zoom_target.offset_transform_position += (
+            zoom_target_parent_transform.
+            get_global_transform_with_canvas().
+            basis_xform_inv(viewport_motion) *
+            get_process_delta_time()
+        )
+        pass
+    else:
+        zoom_target.offset_transform_position += (
+            viewport_motion *
+            get_process_delta_time()
+        )
+        pass
+    clamp_zoomed_offset_position()
+    pass
+
+
 
 func to_local_position_in_zoom_target(
     viewport_position: Vector2
@@ -104,35 +125,79 @@ func to_local_position_in_zoom_target(
     )
 
 
-func _input(event: InputEvent) -> void:
-    if event is InputEventPanGesture:
-        var zoom_target_parent_transform: = (
-            zoom_target.get_parent() as CanvasItem
+var touch_viewport_positions: Dictionary[int, Vector2] = {}
+var average_touch_centroid_distance: float = 0
+
+
+func calculate_new_touch_viewport_centroid() -> Vector2:
+    var centroid: Vector2 = Vector2.ZERO
+    for touch_position in touch_viewport_positions.values():
+        centroid += touch_position
+        pass
+    return centroid / touch_viewport_positions.size()
+
+func calculate_average_touch_viewport_distance(
+    from_viewport_point: Vector2
+) -> float:
+    var distance: float = 0
+    for touch_position in touch_viewport_positions.values():
+        distance += (
+            from_viewport_point.distance_to(touch_position)
         )
-        if zoom_target_parent_transform:
-            zoom_target.offset_transform_position += (
-                zoom_target_parent_transform.
-                get_global_transform_with_canvas().
-                basis_xform_inv(event.delta)
-            )
+        pass
+    return distance / touch_viewport_positions.size()
+
+
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        # Record touched positions.
+        if event.is_pressed():
+            touch_viewport_positions[event.index] = event.position
             pass
         else:
-            zoom_target.offset_transform_position += (
-                event.delta
+            touch_viewport_positions.erase(event.index)
+            pass
+        # Update the average distance from the touch centroid.
+        average_touch_centroid_distance = (
+            calculate_average_touch_viewport_distance(
+                calculate_new_touch_viewport_centroid()
             )
-            pass
-        clamp_zoomed_offset_position()
-        if stop_handled_input:
-            get_viewport().set_input_as_handled()
-            pass
-        pass
-    elif event is InputEventMagnifyGesture:
-        zoom_towards(
-            to_local_position_in_zoom_target(event.position),
-            event.factor
         )
-        if stop_handled_input:
-            get_viewport().set_input_as_handled()
+        pass
+    if event is InputEventScreenDrag:
+        # Update touched positions.
+        # Since InputEventScreenDrag does not detect presses,
+        # checking is_pressed() is not needed.
+        touch_viewport_positions[event.index] = event.position
+        if touch_viewport_positions.size() >= 2:
+            var new_centroid: Vector2 = (
+                calculate_new_touch_viewport_centroid()
+            )
+            var new_average_touch_centroid_distance: float = (
+                calculate_average_touch_viewport_distance(
+                    new_centroid
+                )
+            )
+
+            if average_touch_centroid_distance > 0:
+                var scale_delta: float = (
+                    new_average_touch_centroid_distance /
+                    average_touch_centroid_distance
+                )
+                if !is_equal_approx(scale_delta, 1):
+                    zoom_towards(
+                        new_centroid, scale_delta
+                    )
+                    pass
+                pass
+            average_touch_centroid_distance = (
+                new_average_touch_centroid_distance
+            )
+
+            if stop_handled_input:
+                get_viewport().set_input_as_handled()
+                pass
             pass
         pass
     elif event is InputEventMouseButton:
@@ -152,47 +217,6 @@ func _input(event: InputEvent) -> void:
                         to_local_position_in_zoom_target(event.position),
                         1 - get_process_delta_time() * zoom_scroll_scale
                     )
-                    if stop_handled_input:
-                        get_viewport().set_input_as_handled()
-                        pass
-                    pass
-                pass
-            elif Input.is_key_pressed(KEY_SHIFT):
-                var motion: Vector2 = Vector2.ZERO
-                match event.button_index:
-                    MOUSE_BUTTON_WHEEL_LEFT:
-                        motion.x -= 1
-                        pass
-                    MOUSE_BUTTON_WHEEL_RIGHT:
-                        motion.x += 1
-                        pass
-                    MOUSE_BUTTON_WHEEL_UP:
-                        motion.y -= 1
-                        pass
-                    MOUSE_BUTTON_WHEEL_DOWN:
-                        motion.y += 1
-                        pass
-                    pass
-                if !motion.is_equal_approx(Vector2.ZERO):
-                    var zoom_target_parent_transform: = (
-                        zoom_target.get_parent() as CanvasItem
-                    )
-                    if zoom_target_parent_transform:
-                        zoom_target.offset_transform_position += (
-                            zoom_target_parent_transform.
-                            get_global_transform_with_canvas().
-                            basis_xform_inv(motion) *
-                            get_process_delta_time() *
-                            zoom_move_scale
-                        )
-                        pass
-                    else:
-                        zoom_target.offset_transform_position += (
-                            motion * zoom_move_scale *
-                            get_process_delta_time()
-                        )
-                        pass
-                    clamp_zoomed_offset_position()
                     if stop_handled_input:
                         get_viewport().set_input_as_handled()
                         pass
