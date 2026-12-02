@@ -71,7 +71,7 @@ body {
 }
 
 #status-progress {
-	bottom: 10%;
+	bottom: 5%;
 	width: 45%;
 	margin: 0 auto;
 }
@@ -90,12 +90,12 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="blob:http://[::1]:8060/b1719817-1a33-4aeb-9652-594df5ca175e">
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 	</head>
 	<body>
-		<canvas id="canvas" tabindex="0" style="position: absolute; top: 0px; left: 0px; width: 1536px; height: 457px;" width="1920" height="572">
+		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
 
@@ -103,7 +103,7 @@ body {
 			Your browser does not support JavaScript.
 		</noscript>
 
-		<div id="status" style="visibility: visible;">
+		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--false" src="index.png" alt="">
 			<div id="status-progress" style="border: 1px solid rgb(230, 230, 230); height: 30px; display: block;">
                 <div id="status-progress-fill-margin" style="padding: 5px 5px 5px 5px; height: 100%; box-sizing: border-box">
@@ -115,7 +115,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5062536,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5062552,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -233,7 +233,6 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	
+	</body>
+</html>
 
-
-</div></div><div class="ime" style="background: none; opacity: 0; position: fixed; text-align: left; font-size: 1px; left: 0px; top: 0px; width: 100%; height: 40px; pointer-events: none; display: none;" contenteditable="true"></div></body></html>
