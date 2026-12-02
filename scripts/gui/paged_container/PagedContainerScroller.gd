@@ -78,7 +78,10 @@ var manual_scroll_mouse_mask: int = MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_M
 ## since the last detected scroll input.
 var manually_scrolling: bool = false
 
-var previous_mouse_scroll_global_position: Vector2
+## The amount of scrolling done
+## by the mouse's relative movement,
+## in viewport space.
+var mouse_viewport_scroll_delta: Vector2
 
 
 ## The index of the tracked visible [Control] child
@@ -321,14 +324,19 @@ func setup_paged_container() -> void:
 
 
 func on_scroll_start_detection_area_input(input: InputEvent) -> void:
-    if (
-        input is InputEventMouse and input.is_pressed() and
-        input.button_mask & manual_scroll_mouse_mask != 0
-    ):
-        manually_scrolling = true
-        previous_mouse_scroll_global_position = (
-            scroll_start_detection_area.get_global_mouse_position()
-        )
+    if input is InputEventMouseButton:
+        if (
+            input.is_pressed() and
+            input.button_mask & manual_scroll_mouse_mask != 0
+        ):
+            manually_scrolling = true
+            mouse_viewport_scroll_delta = Vector2.ZERO
+            pass
+        pass
+    elif input is InputEventMouseMotion:
+        if manually_scrolling:
+            mouse_viewport_scroll_delta = input.relative
+            pass
         pass
     pass
 
@@ -337,16 +345,36 @@ func process_manual_scrolling(_delta: float) -> void:
         manually_scrolling = false
         return
     
-    var current_mouse_scroll_global_position: Vector2 = (
-        scroll_start_detection_area.get_global_mouse_position()
-    )
-    var scroll: = (
-        current_mouse_scroll_global_position -
-        previous_mouse_scroll_global_position
-    ) * manual_scroll_input_scale_factor
 
-    previous_mouse_scroll_global_position = current_mouse_scroll_global_position
-    
+    var scroll: = (
+        mouse_viewport_scroll_delta * manual_scroll_input_scale_factor
+    )
+
+    mouse_viewport_scroll_delta = Vector2.ZERO
+
+    # Ignore when there are no scrolls.
+    if scroll.is_equal_approx(Vector2.ZERO): return
+
+    # Convert scroll to local space of
+    # the paged_container's parent (if applicable).
+    var parent_canvas_item: = (
+        paged_container.get_parent() as CanvasItem
+    )
+    if parent_canvas_item:
+        scroll = (
+            parent_canvas_item.
+            get_global_transform_with_canvas().
+            basis_xform_inv(scroll)
+        )
+        pass
+    else:
+        scroll = (
+            paged_container.
+            get_canvas_transform().
+            basis_xform_inv(scroll)
+        )
+        pass
+
     paged_container.offset_transform_position = clamp_offset_position(
         paged_container.offset_transform_position - scroll
     )

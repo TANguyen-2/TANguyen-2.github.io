@@ -1,8 +1,5 @@
 extends Control
 
 
-func _ready() -> void:
-    print((-1) % 1)
-    print((-1) % 4)
-    print((-3) % 4)
-    pass
+func _input(_event: InputEvent) -> void:
+    get_viewport().set_input_as_handled()

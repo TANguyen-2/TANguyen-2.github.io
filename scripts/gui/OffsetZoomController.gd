@@ -277,6 +277,25 @@ func _input(event: InputEvent) -> void:
                         pass
                     pass
                 pass
+            
+            # Prevent propagation caused by
+            # touch inputs being re-interpreted as mouse.
+            if (
+                stop_handled_input and
+                touch_viewport_positions.size() >= 2
+            ):
+                get_viewport().set_input_as_handled()
+                pass
+            pass
+        pass
+    elif event is InputEventMouseMotion:
+        # Prevent propagation caused by
+        # touch inputs being re-interpreted as mouse.
+        if (
+            stop_handled_input and
+            touch_viewport_positions.size() >= 2
+        ):
+            get_viewport().set_input_as_handled()
             pass
         pass
     pass
