@@ -18,9 +18,12 @@ func _pressed() -> void:
 func _notification(what: int) -> void:
     match what:
         NOTIFICATION_MOUSE_ENTER_SELF:
-            get_tree().call_group(
-                report_group, &"on_category_hovered", self, info_res
-            )
+            # Ignore hover that is tied to other buttons.
+            if Input.get_mouse_button_mask() == 0:
+                get_tree().call_group(
+                    report_group, &"on_category_hovered", self, info_res
+                )
+                pass
             pass
         NOTIFICATION_FOCUS_ENTER:
             get_tree().call_group(
