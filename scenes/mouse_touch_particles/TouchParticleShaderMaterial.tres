@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c0c3p5tmwm7r7"]
+
+[ext_resource type="Shader" uid="uid://cut8wq63uxmti" path="res://themes/shaders/ModulateRing.gdshader" id="1_3aja5"]
+
+[sub_resource type="Gradient" id="Gradient_k3m8h"]
+offsets = PackedFloat32Array(0.5, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k3m8h"]
+gradient = SubResource("Gradient_k3m8h")
+
+[resource]
+shader = ExtResource("1_3aja5")
+shader_parameter/modulate_gradient = SubResource("GradientTexture1D_k3m8h")
+shader_parameter/distance_from_centre_scale = 1.0

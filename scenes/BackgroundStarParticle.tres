@@ -1,0 +1,27 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://drt1cfwwssp73"]
+
+[ext_resource type="Texture2D" uid="uid://byo1qoojm5v5k" path="res://themes/sprites/StarSizeAndAlphaCurve.tres" id="1_k1d32"]
+
+[sub_resource type="Curve" id="Curve_k24pf"]
+_data = [Vector2(0, 1), inf_neg, -1.0, 1, 0, Vector2(1, 0), 0.0, inf_neg, 0, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_k24pf"]
+curve = SubResource("Curve_k24pf")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(960, 500, 0)
+emission_shape = 3
+emission_box_extents = Vector3(960, 500, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0, 0)
+angular_velocity_min = 1.9999839
+angular_velocity_max = 4.999984
+angular_velocity_curve = SubResource("CurveTexture_k24pf")
+gravity = Vector3(0, 0, 0)
+attractor_interaction_enabled = false
+scale_min = 0.5
+scale_curve = ExtResource("1_k1d32")
+alpha_curve = ExtResource("1_k1d32")

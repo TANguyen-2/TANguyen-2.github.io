@@ -3,6 +3,10 @@
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_xpysu"]
 [ext_resource type="Script" uid="uid://trg0lr3xrb42" path="res://scripts/TestSketch.gd" id="2_rlkm5"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rlkm5"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
 [node name="TestScene" type="Control" unique_id=696233239]
 texture_filter = 1
 layout_mode = 3
@@ -20,3 +24,7 @@ custom_minimum_size = Vector2(10, 10)
 layout_mode = 0
 offset_right = 10.0
 offset_bottom = 10.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=987690238]
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_rlkm5")

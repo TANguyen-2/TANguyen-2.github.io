@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://xhjlf0w71g1t" path="res://scripts/MainController.gd" id="1_echbf"]
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="2_1wiy7"]
 [ext_resource type="Script" uid="uid://bmq28pwq86or4" path="res://scripts/FitViewportToScreen.gd" id="2_8wjpf"]
-[ext_resource type="Texture2D" uid="uid://byo1qoojm5v5k" path="res://themes/sprites/StarSizeAndAlphaCurve.tres" id="2_611at"]
 [ext_resource type="Script" uid="uid://c83q5d2ndymeh" path="res://scripts/BackgroundParticleSpawner.gd" id="2_c6dvc"]
 [ext_resource type="Texture2D" uid="uid://bc3vk8u68hljd" path="res://themes/sprites/Star.png" id="2_k24pf"]
+[ext_resource type="Material" uid="uid://drt1cfwwssp73" path="res://scenes/BackgroundStarParticle.tres" id="6_8wjpf"]
 [ext_resource type="Script" uid="uid://njkt7vw4anmx" path="res://scripts/gui/input_processing/ScrollInputProcessor.gd" id="7_1wiy7"]
 [ext_resource type="Texture2D" uid="uid://do7edxsf16q7g" path="res://themes/sprites/BootSplash.png" id="7_u1u68"]
 [ext_resource type="Script" uid="uid://7yl4lvik5wkx" path="res://scripts/gui/input_processing/ScrollContainerScroller.gd" id="8_u1u68"]
@@ -13,35 +13,16 @@
 [ext_resource type="PackedScene" uid="uid://js5togu8kgd" path="res://scenes/screen_post_processing/Dithered.tscn" id="10_08o8g"]
 [ext_resource type="Script" uid="uid://c5e2w8ee2x7sy" path="res://scripts/gui/OffsetZoomController.gd" id="10_8wjpf"]
 [ext_resource type="PackedScene" uid="uid://rgsh6xm1axml" path="res://scenes/screen_post_processing/DitheredCRT.tscn" id="10_o3jky"]
+[ext_resource type="Script" uid="uid://dekfqd2kvgkrv" path="res://scripts/MouseTouchParticleSpawner.gd" id="11_2phbr"]
 [ext_resource type="PackedScene" uid="uid://cctyd11gu7djy" path="res://scenes/screen_post_processing/CRT.tscn" id="11_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://bt4oa4186w40v" path="res://scenes/screen_post_processing/MonochromeCRT.tscn" id="12_0cxu4"]
 [ext_resource type="PackedScene" uid="uid://na14i5pj8v8l" path="res://scenes/screen_post_processing/DitheredMonochrome.tscn" id="12_08o8g"]
 [ext_resource type="Script" uid="uid://dbg82tsro0xbh" path="res://scripts/gui/WarpedViewportDisplay.gd" id="12_25dfr"]
+[ext_resource type="PackedScene" uid="uid://dwurdnik28db3" path="res://scenes/mouse_touch_particles/MouseTrail.tscn" id="12_mkg2b"]
+[ext_resource type="PackedScene" uid="uid://b1bwm7y8vrxte" path="res://scenes/mouse_touch_particles/TouchEffect.tscn" id="13_1ns3k"]
+[ext_resource type="Resource" uid="uid://jvotrwok0q5i" path="res://scenes/mouse_touch_particles/MouseTrailPool.tres" id="13_a7pbh"]
 [ext_resource type="PackedScene" uid="uid://dejcra784wli2" path="res://scenes/screen_post_processing/Monochrome.tscn" id="13_kp0ql"]
-
-[sub_resource type="Curve" id="Curve_k24pf"]
-_data = [Vector2(0, 1), inf_neg, -1.0, 1, 0, Vector2(1, 0), 0.0, inf_neg, 0, 1]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_k24pf"]
-curve = SubResource("Curve_k24pf")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k24pf"]
-particle_flag_disable_z = true
-emission_shape_offset = Vector3(960, 500, 0)
-emission_shape = 3
-emission_box_extents = Vector3(960, 500, 1)
-angle_min = -179.99998
-angle_max = 180.00002
-direction = Vector3(0, 0, 0)
-angular_velocity_min = 1.9999839
-angular_velocity_max = 4.999984
-angular_velocity_curve = SubResource("CurveTexture_k24pf")
-gravity = Vector3(0, 0, 0)
-attractor_interaction_enabled = false
-scale_min = 0.5
-scale_curve = ExtResource("2_611at")
-alpha_curve = ExtResource("2_611at")
+[ext_resource type="Resource" uid="uid://cf6nuokdrp703" path="res://scenes/mouse_touch_particles/TouchEffectPool.tres" id="15_ye0jt"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_mnh08"]
 viewport_path = NodePath("SubViewport")
@@ -155,7 +136,7 @@ randomness = 0.5
 interpolate = false
 visibility_rect = Rect2(0, 0, 1920, 1000)
 local_coords = true
-process_material = SubResource("ParticleProcessMaterial_k24pf")
+process_material = ExtResource("6_8wjpf")
 script = ExtResource("2_c6dvc")
 background_rect = NodePath("..")
 
@@ -215,6 +196,20 @@ scroll_container = NodePath("..")
 [node name="OffsetZoomController" type="Node" parent="SubViewport" unique_id=1095768871 node_paths=PackedStringArray("zoom_target")]
 script = ExtResource("10_8wjpf")
 zoom_target = NodePath("../ScrollContainer")
+
+[node name="MouseTouchParticleSpawner" type="Control" parent="SubViewport" unique_id=584826515]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_2phbr")
+mouse_trail = ExtResource("12_mkg2b")
+mouse_trail_pool = ExtResource("13_a7pbh")
+touch_effect = ExtResource("13_1ns3k")
+touch_effect_pool = ExtResource("15_ye0jt")
 
 [node name="ScreenDisplays" type="Control" parent="." unique_id=2051210623]
 layout_mode = 3
