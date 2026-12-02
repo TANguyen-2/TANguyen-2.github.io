@@ -1,6 +1,14 @@
 extends Node
 
 
+class ScreenDragTouchData:
+    extends RefCounted
+    var viewport_position: Vector2 = Vector2.ZERO
+    var time_since_last_drag: float = 0
+    
+    pass
+
+
 @export var zoom_target: Control
 @export var zoom_scroll_scale: float = 2
 @export var move_scroll_scale: Vector2 = Vector2(-1000, 1000)
@@ -124,7 +132,7 @@ func to_local_position_in_zoom_target(
     )
 
 
-var touch_viewport_positions: Dictionary[int, Vector2] = {}
+var touch_viewport_positions: Dictionary[int, ScreenDragTouchData] = {}
 var touch_centroid: Vector2 = Vector2.ZERO
 var average_touch_centroid_distance: float = 0
 
@@ -136,8 +144,8 @@ func calculate_new_touch_viewport_centroid() -> Vector2:
     if touch_viewport_positions.size() == 0:
         return Vector2.ZERO
     var centroid: Vector2 = Vector2.ZERO
-    for touch_position in touch_viewport_positions.values():
-        centroid += touch_position
+    for touch_data in touch_viewport_positions.values():
+        centroid += touch_data.viewport_position
         pass
     return centroid / touch_viewport_positions.size()
 
@@ -146,20 +154,55 @@ func calculate_average_touch_viewport_distance(
 ) -> float:
     if touch_viewport_positions.size() == 0: return 0
     var distance: float = 0
-    for touch_position in touch_viewport_positions.values():
+    for touch_data in touch_viewport_positions.values():
         distance += (
-            from_viewport_point.distance_to(touch_position)
+            from_viewport_point.distance_to(
+                touch_data.viewport_position
+            )
         )
         pass
     return distance / touch_viewport_positions.size()
 
+
+func update_touch_data(touch_index: int, viewport_position) -> void:
+    if touch_viewport_positions.has(touch_index):
+        var touch_data: = touch_viewport_positions[touch_index]
+        touch_data.time_since_last_drag = 0
+        touch_data.viewport_position = viewport_position
+        pass
+    else:
+        # Always ensure that there are only
+        # at most 2 drags detected at all times.
+        if touch_viewport_positions.size() >= 2:
+            var touch_indices: = touch_viewport_positions.keys()
+            # Attempt to remove the index that
+            # has not been moved for the longest time,
+            # since that may have been lifted without detection
+            # (or kept there by mistake on the user's behalf).
+            if (
+                touch_viewport_positions[touch_indices[0]].
+                time_since_last_drag >
+                touch_viewport_positions[touch_indices[1]].
+                time_since_last_drag
+            ):
+                touch_viewport_positions.erase(touch_indices[0])
+                pass
+            else:
+                touch_viewport_positions.erase(touch_indices[1])
+                pass
+            pass
+        var touch_data: = ScreenDragTouchData.new()
+        touch_data.viewport_position = viewport_position
+        touch_viewport_positions[touch_index] = touch_data
+        pass
+    pass
 
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         # Record touched positions.
         if event.is_pressed():
-            touch_viewport_positions[event.index] = event.position
+            update_touch_data(event.index, event.position)
             pass
         else:
             touch_viewport_positions.erase(event.index)
@@ -167,12 +210,18 @@ func _input(event: InputEvent) -> void:
         # Immediately update the touch_centroid
         # to avoid invalid centroids from being used during process calls.
         touch_centroid = calculate_new_touch_viewport_centroid()
+        if (
+            stop_handled_input and
+            touch_viewport_positions.size() >= 2
+        ):
+            get_viewport().set_input_as_handled()
+            pass
         pass
     if event is InputEventScreenDrag:
         # Update touched positions.
         # Since InputEventScreenDrag does not detect presses,
         # checking is_pressed() is not needed.
-        touch_viewport_positions[event.index] = event.position
+        update_touch_data(event.index, event.position)
         if (
             stop_handled_input and
             touch_viewport_positions.size() >= 2
@@ -274,5 +323,9 @@ func _process(delta: float) -> void:
             1 + accumulated_scroll_zoom * delta
         )
         accumulated_scroll_zoom = 0
+        pass
+
+    for touch_data in touch_viewport_positions.values():
+        touch_data.time_since_last_drag += delta
         pass
     pass
