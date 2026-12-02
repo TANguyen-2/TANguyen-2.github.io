@@ -16,6 +16,15 @@ class ScreenDragTouchData:
 @export var stop_handled_input: bool = true
 
 
+## Minimum change in the average distance
+## from the touch gesture centroid required
+## to be registered as a zoom gesture.
+@export var min_drag_zoom_distance: float = 1
+## Minimum change in the touch gesture centroid
+## required to be registered as a move gesture.
+@export var min_drag_move_distance: float = 2
+
+
 ## Clamp the position offset so that the zoomed rect
 ## caused by the offset transform values
 ## fully contain the original non-offsetted rect.
@@ -188,7 +197,9 @@ func update_touch_data(touch_index: int, viewport_position) -> void:
                 touch_viewport_positions.erase(touch_indices[0])
                 pass
             else:
-                touch_viewport_positions.erase(touch_indices[1])
+                touch_viewport_positions.erase(
+                    min(touch_indices[0], touch_indices[1])
+                )
                 pass
             pass
         var touch_data: = ScreenDragTouchData.new()
@@ -313,18 +324,25 @@ func _process(delta: float) -> void:
     )
     if touch_viewport_positions.size() >= 2:
         var motion: Vector2 = new_centroid - touch_centroid
-        if !motion.is_equal_approx(Vector2.ZERO):
+        if motion.length_squared() >= (
+            min_drag_move_distance * min_drag_move_distance
+        ):
             move_target(motion)
             pass
         if average_touch_centroid_distance > 0:
-            var scale_delta: float = (
-                new_average_distance /
-                average_touch_centroid_distance
+            var distance_delta: float = abs(
+                new_average_distance - average_touch_centroid_distance
             )
-            if !is_equal_approx(scale_delta, 1):
-                zoom_towards(
-                    new_centroid, scale_delta
+            if distance_delta >= min_drag_zoom_distance:
+                var scale_delta: float = (
+                    new_average_distance /
+                    average_touch_centroid_distance
                 )
+                if !is_equal_approx(scale_delta, 1):
+                    zoom_towards(
+                        new_centroid, scale_delta
+                    )
+                    pass
                 pass
             pass
         pass
