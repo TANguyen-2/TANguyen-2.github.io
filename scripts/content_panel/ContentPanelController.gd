@@ -140,7 +140,7 @@ func on_page_pressed(
 ) -> void:
     if (
         page_button.visible and
-        page_button.get_parent() == projects_paged_container
+        page_button.get_parent() == pages_paged_container
     ):
         projects_paged_scroller.tracked_visible_item = (
             projects_paged_container.get_page_visible_item_index_range(
