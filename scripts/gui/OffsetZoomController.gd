@@ -149,7 +149,7 @@ var accumulated_scroll_zoom: float = 0
 var accumulated_scroll_move: Vector2 = Vector2.ZERO
 
 
-func calculate_new_touch_viewport_centroid() -> Vector2:
+func calculate_touch_viewport_centroid() -> Vector2:
     if touch_viewport_positions.size() == 0:
         return Vector2.ZERO
     var centroid: Vector2 = Vector2.ZERO
@@ -205,6 +205,21 @@ func update_touch_data(touch_index: int, viewport_position) -> void:
         var touch_data: = ScreenDragTouchData.new()
         touch_data.viewport_position = viewport_position
         touch_viewport_positions[touch_index] = touch_data
+        # Immediately update
+        # the touch_centroid and average_touch_centroid_distance
+        # to avoid invalid values from being used during process calls.
+        touch_centroid = calculate_touch_viewport_centroid()
+        if (
+            stop_handled_input and
+            touch_viewport_positions.size() >= 2
+        ):
+            get_viewport().set_input_as_handled()
+            pass
+        average_touch_centroid_distance = (
+            calculate_average_touch_viewport_distance(
+                touch_centroid
+            )
+        )
         pass
     pass
 
@@ -217,15 +232,21 @@ func _input(event: InputEvent) -> void:
             pass
         else:
             touch_viewport_positions.erase(event.index)
-            pass
-        # Immediately update the touch_centroid
-        # to avoid invalid centroids from being used during process calls.
-        touch_centroid = calculate_new_touch_viewport_centroid()
-        if (
-            stop_handled_input and
-            touch_viewport_positions.size() >= 2
-        ):
-            get_viewport().set_input_as_handled()
+            # Immediately update
+            # the touch_centroid and average_touch_centroid_distance
+            # to avoid invalid values from being used during process calls.
+            touch_centroid = calculate_touch_viewport_centroid()
+            if (
+                stop_handled_input and
+                touch_viewport_positions.size() >= 2
+            ):
+                get_viewport().set_input_as_handled()
+                pass
+            average_touch_centroid_distance = (
+                calculate_average_touch_viewport_distance(
+                    touch_centroid
+                )
+            )
             pass
         pass
     if event is InputEventScreenDrag:
@@ -315,7 +336,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
     # Handle touch move and zoom.
     var new_centroid: Vector2 = (
-        calculate_new_touch_viewport_centroid()
+        calculate_touch_viewport_centroid()
     )
     var new_average_distance: float = (
         calculate_average_touch_viewport_distance(
@@ -362,6 +383,8 @@ func _process(delta: float) -> void:
         accumulated_scroll_zoom = 0
         pass
 
+    # Update the amount of time that has elapsed since
+    # each touch point has been dragged.
     for touch_data in touch_viewport_positions.values():
         touch_data.time_since_last_drag += delta
         pass
