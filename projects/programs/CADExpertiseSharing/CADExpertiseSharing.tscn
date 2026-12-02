@@ -343,7 +343,6 @@ autowrap_mode = 2
 
 [node name="LinkToDesign" type="RichTextLabel" parent="." unique_id=1553525546]
 layout_mode = 2
-focus_mode = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
 text = "
@@ -355,6 +354,4 @@ Link to Full Design:
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
-selection_enabled = true
-drag_and_drop_selection_enabled = false
 script = ExtResource("8_so86m")
