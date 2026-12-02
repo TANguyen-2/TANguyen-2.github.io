@@ -130,17 +130,6 @@ func move_target(viewport_motion: Vector2) -> void:
     pass
 
 
-
-func to_local_position_in_zoom_target(
-    viewport_position: Vector2
-) -> Vector2:
-    return (
-        zoom_target.
-        get_global_transform_with_canvas().
-        affine_inverse() * viewport_position
-    )
-
-
 var touch_viewport_positions: Dictionary[int, ScreenDragTouchData] = {}
 var touch_centroid: Vector2 = Vector2.ZERO
 var average_touch_centroid_distance: float = 0
@@ -361,7 +350,12 @@ func _process(delta: float) -> void:
                 )
                 if !is_equal_approx(scale_delta, 1):
                     zoom_towards(
-                        new_centroid, scale_delta
+                        # Convert centroid position
+                        # from viewport to local space.
+                        zoom_target.
+                        get_global_transform_with_canvas().
+                        affine_inverse() * new_centroid,
+                        scale_delta
                     )
                     pass
                 pass
