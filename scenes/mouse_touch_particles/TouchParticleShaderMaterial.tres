@@ -3,8 +3,8 @@
 [ext_resource type="Shader" uid="uid://cut8wq63uxmti" path="res://themes/shaders/ModulateRing.gdshader" id="1_3aja5"]
 
 [sub_resource type="Gradient" id="Gradient_k3m8h"]
-offsets = PackedFloat32Array(0.5, 0.9, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0.5, 0.75, 0.9, 0.95, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.5411765, 0.65882355, 0.9019608, 0.39215687, 1, 1, 1, 1, 0.5411765, 0.65882355, 0.9019608, 0.39215687, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_k3m8h"]
 gradient = SubResource("Gradient_k3m8h")
