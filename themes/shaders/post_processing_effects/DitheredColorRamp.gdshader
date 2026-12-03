@@ -3,6 +3,15 @@ shader_type canvas_item;
 #include "res://themes/shaders/conversions/RGB_HSL_Conversion.gdshaderinc"
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
+
+
 // Dithering Helper.
 
 uniform vec2 filter_scale = vec2(1, 1);
@@ -54,5 +63,5 @@ void fragment()
 {
     COLOR = get_ramped_dithered_color(
         TEXTURE, TEXTURE_PIXEL_SIZE, UV
-    );
+    ) * modulate_color;
 }

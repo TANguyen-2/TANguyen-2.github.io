@@ -10,6 +10,14 @@ uniform float min_star_value: hint_range(0, 1, 0.01) = 0.75;
 uniform float max_star_value: hint_range(0, 1, 0.01) = 1;
 
 
+varying float modulate_alpha;
+
+void vertex()
+{
+    modulate_alpha = COLOR.a;
+}
+
+
 void fragment()
 {
     float star_value = texture(star_map, UV).x;
@@ -30,7 +38,7 @@ void fragment()
                 )
             ) * amplitude_scale + amplitude_offset,
             0, 1
-        );
+        ) * modulate_alpha;
     }
     else
     {

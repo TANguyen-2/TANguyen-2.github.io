@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://c3ytv8ecpl8pr"]
 
-[ext_resource type="Texture2D" uid="uid://cy3yjhlxlmy1n" path="res://themes/sprites/VBraces.png" id="1_8048r"]
+[ext_resource type="Texture2D" uid="uid://cy3yjhlxlmy1n" path="res://themes/art/VBraces.png" id="1_8048r"]
 
 [resource]
 content_margin_left = 5.0

@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://i4ikltct4fdh"]
 
-[ext_resource type="Texture2D" uid="uid://db0frj72nxlpk" path="res://themes/sprites/DoubleBraces.png" id="1_sjnwv"]
+[ext_resource type="Texture2D" uid="uid://db0frj72nxlpk" path="res://themes/art/DoubleBraces.png" id="1_sjnwv"]
 
 [resource]
 content_margin_left = 30.0

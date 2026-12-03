@@ -7,6 +7,13 @@ shader_type canvas_item;
 uniform sampler2D snap_palette;
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
 
 float color_distance(vec4 a, vec4 b)
 {
@@ -46,4 +53,5 @@ void fragment()
     );
     COLOR.rgb = snapped_color.rgb;
     COLOR.a *= snapped_color.a;
+    COLOR *= modulate_color;
 }

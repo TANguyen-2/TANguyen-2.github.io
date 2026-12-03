@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dq5isbeg6vnu1"]
+
+[ext_resource type="Texture2D" uid="uid://485rwto0edcq" path="res://themes/art/character/MyoGleeful_1.png" id="1_1o3yj"]
+[ext_resource type="Texture2D" uid="uid://cq6ykmoy3px7y" path="res://themes/art/character/MyoGleeful_2.png" id="2_rd2gq"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_1o3yj")
+frame_0/duration = 0.5
+frame_1/texture = ExtResource("2_rd2gq")
+frame_1/duration = 0.5

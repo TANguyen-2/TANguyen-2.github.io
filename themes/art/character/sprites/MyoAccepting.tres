@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://55a8ujsd38nb"]
+
+[ext_resource type="Texture2D" uid="uid://4oci3i6mx5n1" path="res://themes/art/character/MyoAccepting_1.png" id="1_pcwcu"]
+[ext_resource type="Texture2D" uid="uid://c02oj5fft0nk7" path="res://themes/art/character/MyoShake_2.png" id="2_hn756"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_pcwcu")
+frame_0/duration = 0.5
+frame_1/texture = ExtResource("2_hn756")
+frame_1/duration = 0.5

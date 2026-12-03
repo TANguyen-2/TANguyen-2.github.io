@@ -12,6 +12,14 @@ uniform vec2 uv_cutoff_start = vec2(0.8f);
 uniform vec2 uv_cutoff_end = vec2(1.f);
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
+
 void fragment()
 {
     vec4 color;
@@ -132,5 +140,5 @@ void fragment()
         );
     }
     
-    COLOR = color;
+    COLOR = color * modulate_color;
 }

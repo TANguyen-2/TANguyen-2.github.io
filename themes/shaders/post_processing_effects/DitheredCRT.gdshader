@@ -2,6 +2,14 @@ shader_type canvas_item;
 #include "res://themes/shaders/post_processing_effects/HSV_OrderedDithering.gdshaderinc"
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
+
 // Dithering Helper.
 
 uniform vec2 filter_scale = vec2(1, 1);
@@ -170,5 +178,5 @@ void fragment()
         );
     }
     
-    COLOR = color;
+    COLOR = color * modulate_color;
 }

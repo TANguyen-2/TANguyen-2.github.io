@@ -5,6 +5,14 @@ uniform sampler2D modulate_gradient;
 uniform float distance_from_centre_scale = 0.7071067811865475f;
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
+
 void fragment()
 {
     float distance_from_centre = length((UV - 0.5f) * 2.f);
@@ -13,7 +21,7 @@ void fragment()
             distance_from_centre * distance_from_centre_scale,
             0.f
         )
-    );
+    ) * modulate_color;
 }
 
 //void light() {

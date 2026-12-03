@@ -1,6 +1,6 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://drt1cfwwssp73"]
 
-[ext_resource type="Texture2D" uid="uid://byo1qoojm5v5k" path="res://themes/sprites/StarSizeAndAlphaCurve.tres" id="1_k1d32"]
+[ext_resource type="Texture2D" uid="uid://byo1qoojm5v5k" path="res://themes/art/StarSizeAndAlphaCurve.tres" id="1_k1d32"]
 
 [sub_resource type="Curve" id="Curve_k24pf"]
 _data = [Vector2(0, 1), inf_neg, -1.0, 1, 0, Vector2(1, 0), 0.0, inf_neg, 0, 1]

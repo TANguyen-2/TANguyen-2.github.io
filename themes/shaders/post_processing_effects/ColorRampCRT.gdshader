@@ -2,6 +2,14 @@ shader_type canvas_item;
 #include "res://themes/shaders/conversions/RGB_HSL_Conversion.gdshaderinc"
 
 
+varying vec4 modulate_color;
+
+void vertex()
+{
+    modulate_color = COLOR;
+}
+
+
 // Color Ramp Helper.
 
 uniform sampler2D color_ramp;
@@ -153,5 +161,5 @@ void fragment()
         );
     }
     
-    COLOR = color;
+    COLOR = color * modulate_color;
 }

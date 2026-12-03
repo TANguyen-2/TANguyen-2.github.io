@@ -7,11 +7,12 @@
 [ext_resource type="StyleBox" uid="uid://cjmwlnps2ckxp" path="res://themes/styleboxes/bars/ScrollbarGrabberStylebox.tres" id="4_fb1sk"]
 [ext_resource type="StyleBox" uid="uid://btctkfar6du7o" path="res://themes/styleboxes/bars/ScrollbarGrabberHighlightedStylebox.tres" id="5_q2op3"]
 [ext_resource type="StyleBox" uid="uid://dec44rp3ixcug" path="res://themes/styleboxes/bars/HScrollbarStylebox.tres" id="6_5uc6m"]
-[ext_resource type="StyleBox" uid="uid://bh7nnolmplbtk" path="res://themes/styleboxes/buttons/icon/IconButtonStylebox.tres" id="6_mso7w"]
+[ext_resource type="StyleBox" uid="uid://cl3rda7t7dy14" path="res://themes/styleboxes/buttons/icon/IconButtonStylebox.tres" id="6_mso7w"]
 [ext_resource type="StyleBox" uid="uid://bgnt875poofg5" path="res://themes/styleboxes/buttons/icon/IconButtonHighlightedStylebox.tres" id="7_fb1sk"]
 [ext_resource type="StyleBox" uid="uid://c348oq2akr51y" path="res://themes/styleboxes/bars/ScrollbarFocusStylebox.tres" id="7_lbt73"]
 [ext_resource type="StyleBox" uid="uid://bkpxxw24mue8y" path="res://themes/styleboxes/buttons/icon/IconButtonPressedStylebox.tres" id="8_q2op3"]
 [ext_resource type="StyleBox" uid="uid://smjoxemrfpk3" path="res://themes/styleboxes/panels/IconPanelStylebox.tres" id="9_5uc6m"]
+[ext_resource type="StyleBox" uid="uid://bh7nnolmplbtk" path="res://themes/styleboxes/buttons/icon/IconButtonDisabledStylebox.tres" id="9_ubuj5"]
 [ext_resource type="StyleBox" uid="uid://000pp56qw16f" path="res://themes/styleboxes/buttons/project/ProjectButtonDisabledStylebox.tres" id="10_lbt73"]
 [ext_resource type="StyleBox" uid="uid://k3nww0an3eg3" path="res://themes/styleboxes/buttons/project/ProjectButtonHighlightedStylebox.tres" id="11_ubuj5"]
 [ext_resource type="StyleBox" uid="uid://c7085cvl0mjwv" path="res://themes/styleboxes/buttons/project/ProjectButtonPressedStylebox.tres" id="12_0a7wf"]
@@ -47,16 +48,16 @@ HScrollBar/styles/grabber_pressed = ExtResource("5_q2op3")
 HScrollBar/styles/scroll = ExtResource("6_5uc6m")
 HScrollBar/styles/scroll_focus = ExtResource("7_lbt73")
 IconButton/base_type = &"Button"
-IconButton/colors/icon_disabled_color = Color(0.8, 0.8, 0.8, 0.78431374)
+IconButton/colors/icon_disabled_color = Color(0.9, 0.9, 0.9, 0.39215687)
 IconButton/colors/icon_focus_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
 IconButton/colors/icon_hover_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
-IconButton/colors/icon_hover_pressed_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+IconButton/colors/icon_hover_pressed_color = Color(0.5, 0.5, 0.5, 1)
 IconButton/colors/icon_normal_color = Color(0.8, 0.8, 0.8, 1)
-IconButton/colors/icon_pressed_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+IconButton/colors/icon_pressed_color = Color(0.5, 0.5, 0.5, 1)
 IconButton/font_sizes/font_size = 16
 IconButton/fonts/font = ExtResource("1_ou2w3")
-IconButton/styles/disabled = ExtResource("6_mso7w")
-IconButton/styles/disabled_mirrored = ExtResource("6_mso7w")
+IconButton/styles/disabled = ExtResource("9_ubuj5")
+IconButton/styles/disabled_mirrored = ExtResource("9_ubuj5")
 IconButton/styles/focus = ExtResource("7_fb1sk")
 IconButton/styles/hover = ExtResource("7_fb1sk")
 IconButton/styles/hover_mirrored = ExtResource("7_fb1sk")
