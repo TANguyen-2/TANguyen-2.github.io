@@ -7,10 +7,10 @@
 [ext_resource type="Script" uid="uid://bl5b7q4i14nm6" path="res://scripts/gui/TooltipCommentDisplayer.gd" id="3_pyy6a"]
 [ext_resource type="Script" uid="uid://bdbw4mn2xnjdw" path="res://scripts/content_panel/ContentPanelController.gd" id="4_xj12u"]
 [ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="5_1n2bh"]
-[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/sprites/MyoHappy.tres" id="5_fbkve"]
 [ext_resource type="PackedScene" uid="uid://ulanih05wjey" path="res://scenes/main_panel/templates/ProjectButton.tscn" id="5_h77er"]
 [ext_resource type="Script" uid="uid://dkqr8l12eg3c6" path="res://scripts/gui/ScreenEffectController.gd" id="6_8ldo2"]
 [ext_resource type="Resource" uid="uid://ssefvejkdat0" path="res://scenes/main_panel/templates/ProjectButtonPool.tres" id="6_l5o7a"]
+[ext_resource type="Texture2D" uid="uid://dv1ory4cycn3j" path="res://themes/art/character/animated/MyoNeutral.tres" id="6_te82e"]
 [ext_resource type="Script" uid="uid://poeqeqmcbuwe" path="res://scripts/gui/GizmoButton.gd" id="7_1sn7m"]
 [ext_resource type="PackedScene" uid="uid://rmjeydtbpnu6" path="res://scenes/main_panel/templates/PageButton.tscn" id="7_2arck"]
 [ext_resource type="Shader" uid="uid://by0fnk6tvhud6" path="res://themes/shaders/post_processing_effects/DitherHSV.gdshader" id="8_83fhu"]
@@ -149,6 +149,7 @@ theme_type_variation = &"DecorationPanel_VBox"
 
 [node name="TooltipCommentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel" unique_id=1020390261 node_paths=PackedStringArray("label", "portrait") groups=["GizmoListeners", "ProjectCategoryListeners", "ProjectItemListeners"]]
 script = ExtResource("3_pyy6a")
+default_portrait = ExtResource("6_te82e")
 label = NodePath("../CommentsContainer/CommentPanel/CommentClipContainer/RichTextLabel")
 portrait = NodePath("../CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel/ProfilePicture")
 metadata/_custom_type_script = "uid://bl5b7q4i14nm6"
@@ -173,8 +174,9 @@ layout_mode = 2
 theme_type_variation = &"IconDecorationPanel"
 
 [node name="ProfilePicture" type="TextureRect" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer/ProfilePicturePanel" unique_id=1199382751]
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
-texture = ExtResource("5_fbkve")
+texture = ExtResource("6_te82e")
 
 [node name="NameplatePanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/GizmoPanel/GizmoContainer/CommentsPanel/CommentsContainer/ProfilePanel/ProfileContainer" unique_id=492809391]
 layout_mode = 2

@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://c6ouhcywa3o4p"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_53rq2"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_lxji1"]
+[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="3_6hvpu"]
 
 [resource]
 script = ExtResource("1_53rq2")
@@ -13,4 +15,6 @@ I made it from scratch as a gift :)
 
 I wonder if the person whom I made this for ever finds a good use for it."
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+tooltip_texture = ExtResource("3_6hvpu")
+comment_texture = ExtResource("1_lxji1")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

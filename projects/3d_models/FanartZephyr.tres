@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://d15hyjvflgnif"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_0d7tv"]
+[ext_resource type="Texture2D" uid="uid://m3t40orlvrr3" path="res://themes/art/character/animated/MyoDisapprove.tres" id="1_5jd0x"]
+[ext_resource type="Texture2D" uid="uid://cppa4elyedkhj" path="res://themes/art/character/animated/MyoShake.tres" id="3_ic15s"]
 
 [resource]
 script = ExtResource("1_0d7tv")
@@ -24,4 +26,6 @@ and I'm glad they shared it with me!
 [font_size=12]
 (Even if the hairstyle makes no sense in 3D...)[/font_size]"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+tooltip_texture = ExtResource("3_ic15s")
+comment_texture = ExtResource("1_5jd0x")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

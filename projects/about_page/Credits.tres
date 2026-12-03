@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://bj8nyqgq1id82"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_0i2f5"]
+[ext_resource type="Texture2D" uid="uid://dv38pgviuso5v" path="res://themes/art/character/animated/MyoTalk.tres" id="1_kbodx"]
 
 [resource]
 script = ExtResource("1_0i2f5")
@@ -16,4 +17,6 @@ Website Made in:
 Arts and GUI by:
 Yours Truly, Me (Tuan Anh Nguyen) :D"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+tooltip_texture = ExtResource("1_kbodx")
+comment_texture = ExtResource("1_kbodx")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

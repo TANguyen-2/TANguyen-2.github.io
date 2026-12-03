@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="ProjectCategoryInfo" format=3 uid="uid://c5babciaulrqh"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_df3kn"]
+[ext_resource type="Texture2D" uid="uid://dv1ory4cycn3j" path="res://themes/art/character/animated/MyoNeutral.tres" id="1_ugyw2"]
 [ext_resource type="Resource" uid="uid://c6ouhcywa3o4p" path="res://projects/crochet/FanartMeowscarada.tres" id="2_ugyw2"]
 [ext_resource type="Script" uid="uid://cne3j2n4nqw54" path="res://scripts/content_panel/ProjectCategoryInfo.gd" id="3_rvfsx"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="5_rvfsx"]
 
 [resource]
 script = ExtResource("3_rvfsx")
@@ -16,4 +18,6 @@ this is my favourite category <3
 
 Hopefully, I will add
 Knitting Patterns here one day."
+tooltip_texture = ExtResource("5_rvfsx")
+comment_texture = ExtResource("1_ugyw2")
 metadata/_custom_type_script = "uid://cne3j2n4nqw54"

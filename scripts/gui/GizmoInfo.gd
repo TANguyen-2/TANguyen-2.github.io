@@ -10,3 +10,10 @@ class_name GizmoInfo
             tooltip = value
             emit_changed()
             pass
+
+@export var tooltip_texture: Texture:
+    set(value):
+        if tooltip_texture != value:
+            tooltip_texture = value
+            emit_changed()
+            pass

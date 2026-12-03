@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GizmoInfo" format=3 uid="uid://dqmjc23a3gvn0"]
 
 [ext_resource type="Script" uid="uid://v23ud8hi676n" path="res://scripts/gui/GizmoInfo.gd" id="1_ukvk8"]
+[ext_resource type="Texture2D" uid="uid://55a8ujsd38nb" path="res://themes/art/character/animated/MyoAccepting.tres" id="2_elaor"]
 
 [resource]
 script = ExtResource("1_ukvk8")
@@ -12,4 +13,5 @@ using checkered patterns.
 
 I like the retro look that it gives off,
 though I suppose it's not so useful here..."
+tooltip_texture = ExtResource("2_elaor")
 metadata/_custom_type_script = "uid://v23ud8hi676n"

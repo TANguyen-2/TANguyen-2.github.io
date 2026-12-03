@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://dj1sak0mkjwbk"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_bdah7"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_bpquf"]
+[ext_resource type="Texture2D" uid="uid://dv38pgviuso5v" path="res://themes/art/character/animated/MyoTalk.tres" id="2_h3oib"]
 
 [resource]
 script = ExtResource("1_bdah7")
@@ -27,4 +29,6 @@ Special Thanks to:
 - [color=#5ce65c][url=\"https://github.com/DanielTangtakoune\"]Daniel[/url][/color] and [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico[/url][/color] for the physical prototype.
 - [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah[/url][/color] for the speech recognition behaviours."
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+tooltip_texture = ExtResource("2_h3oib")
+comment_texture = ExtResource("1_bpquf")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

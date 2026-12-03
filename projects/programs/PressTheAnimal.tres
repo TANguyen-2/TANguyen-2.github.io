@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://bxfmwx58eqcbs"]
 
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_rnkgs"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_xc6rr"]
+[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="2_3s7fi"]
 
 [resource]
 script = ExtResource("1_rnkgs")
@@ -23,4 +25,6 @@ I spent so much time making the art assets and features, my teammates had to rus
 Special Thanks to [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah[/url][/color] and [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico[/url][/color],
 for making most of the design and website <3"
 content_scene_path = &"res://projects/programs/PressTheAnimal/PressTheAnimal.tscn"
+tooltip_texture = ExtResource("2_3s7fi")
+comment_texture = ExtResource("1_xc6rr")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

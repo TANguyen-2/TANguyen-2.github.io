@@ -26,3 +26,18 @@ class_name ProjectCategoryInfo
             comment = value
             emit_changed()
             pass
+
+
+@export var tooltip_texture: Texture:
+    set(value):
+        if tooltip_texture != value:
+            tooltip_texture = value
+            emit_changed()
+            pass
+
+@export var comment_texture: Texture:
+    set(value):
+        if comment_texture != value:
+            comment_texture = value
+            emit_changed()
+            pass

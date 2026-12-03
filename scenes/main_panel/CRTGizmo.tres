@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GizmoInfo" format=3 uid="uid://dd60kx2ktwhx0"]
 
 [ext_resource type="Script" uid="uid://v23ud8hi676n" path="res://scripts/gui/GizmoInfo.gd" id="1_jhg43"]
+[ext_resource type="Texture2D" uid="uid://dv38pgviuso5v" path="res://themes/art/character/animated/MyoTalk.tres" id="2_43hxe"]
 
 [resource]
 script = ExtResource("1_jhg43")
@@ -12,4 +13,5 @@ It overlays scanlines, then curves the screen.
 
 And yes, of course I need to make sure that
 it handles inputs in a curved coordinate space."
+tooltip_texture = ExtResource("2_43hxe")
 metadata/_custom_type_script = "uid://v23ud8hi676n"

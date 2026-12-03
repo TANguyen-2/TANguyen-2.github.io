@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GizmoInfo" format=3 uid="uid://podw0fpp5rhn"]
 
 [ext_resource type="Script" uid="uid://v23ud8hi676n" path="res://scripts/gui/GizmoInfo.gd" id="1_tjs5h"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="2_6k0rh"]
 
 [resource]
 script = ExtResource("1_tjs5h")
@@ -15,4 +16,5 @@ The dreamy feel of that palette helps me relax.
 [font_size=12]
 (P.S.: This isn't my favourite gradient.)
        (That would be [color=#aaaaaa]Grey[/color] and [color=#99dd92]Mint[/color].)[/font_size]"
+tooltip_texture = ExtResource("2_6k0rh")
 metadata/_custom_type_script = "uid://v23ud8hi676n"

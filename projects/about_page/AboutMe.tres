@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://ul2b4fkd1vlb"]
 
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_dv88o"]
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_iv6ef"]
+[ext_resource type="Texture2D" uid="uid://dkgc0a03qqgfy" path="res://themes/art/character/animated/MyoDread.tres" id="3_dv88o"]
 
 [resource]
 script = ExtResource("1_iv6ef")
@@ -10,14 +12,17 @@ tooltip = "Just a casual personal introduction.
 
 I do appreciate sharing it,
 but it's not exactly professional..."
-comment = "That's all, thank you for asking :)
+comment = "Aw shucks... you don't have to read this one.
+(But, thank you for opening it, though!)
 
 Oh, and since we're on the topic,
 
 The character in my portrait is
 a 3D Model I'm working on right now.
 
-Hopefully, you'll see them on this page.
-Eventually~"
+Hopefully, you'll see them
+in the 3D Models category soon!"
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+tooltip_texture = ExtResource("3_dv88o")
+comment_texture = ExtResource("1_dv88o")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

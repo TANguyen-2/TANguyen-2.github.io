@@ -13,6 +13,9 @@ And receive my unsolicited opinions on them, too, of course~"""
 )
 
 
+@export var default_portrait: Texture2D
+
+
 ## The label to display the tooltip/text
 ## associated with the relevant item.
 @export var label: RichTextLabel
@@ -91,18 +94,23 @@ func update_display() -> void:
     var old_text: String = label.text
     if hovered_item:
         label.text = hovered_item.tooltip
+        portrait.texture = hovered_item.tooltip_texture
         pass
     elif focused_item:
         label.text = focused_item.tooltip
+        portrait.texture = focused_item.tooltip_texture
         pass
     elif selected_project:
         label.text = selected_project.comment
+        portrait.texture = selected_project.comment_texture
         pass
     elif selected_category:
         label.text = selected_category.comment
+        portrait.texture = selected_category.comment_texture
         pass
     else:
         label.text = default_text
+        portrait.texture = default_portrait
         pass
     
     if old_text != label.text:
