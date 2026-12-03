@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dv1ory4cycn3j"]
+
+[ext_resource type="Texture2D" uid="uid://crmqr3qrub35q" path="res://themes/art/character/MyoNeutral_1.png" id="1_scm2v"]
+[ext_resource type="Texture2D" uid="uid://dvg6esmwqes0h" path="res://themes/art/character/MyoNeutral_2.png" id="2_g2sug"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_scm2v")
+frame_0/duration = 2.75
+frame_1/texture = ExtResource("2_g2sug")
+frame_1/duration = 0.25

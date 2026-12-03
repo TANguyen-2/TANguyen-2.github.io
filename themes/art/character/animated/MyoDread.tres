@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dkgc0a03qqgfy"]
+
+[ext_resource type="Texture2D" uid="uid://bkjowpstjkiic" path="res://themes/art/character/MyoDread_1.png" id="1_vs5ro"]
+[ext_resource type="Texture2D" uid="uid://q5k8hyvxo7k" path="res://themes/art/character/MyoDread_2.png" id="2_5qt58"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_vs5ro")
+frame_0/duration = 0.75
+frame_1/texture = ExtResource("2_5qt58")
+frame_1/duration = 0.25

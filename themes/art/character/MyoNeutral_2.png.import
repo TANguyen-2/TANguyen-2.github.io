@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkjowpstjkiic"
-path="res://.godot/imported/MyoDread.png-be20b15ddc88475ab16d02bdf1599a7b.ctex"
+uid="uid://dvg6esmwqes0h"
+path="res://.godot/imported/MyoNeutral_2.png-e01d2751e2165b45a7e87689f716e585.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://themes/art/character/MyoDread.png"
-dest_files=["res://.godot/imported/MyoDread.png-be20b15ddc88475ab16d02bdf1599a7b.ctex"]
+source_file="res://themes/art/character/MyoNeutral_2.png"
+dest_files=["res://.godot/imported/MyoNeutral_2.png-e01d2751e2165b45a7e87689f716e585.ctex"]
 
 [params]
 
