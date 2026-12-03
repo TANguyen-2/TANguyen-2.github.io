@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dcxv6adbbtpl4"]
+
+[ext_resource type="Texture2D" uid="uid://ccpcdaee7w5r5" path="res://themes/sprites/character/MyoAnxious_1.png" id="1_tcrxv"]
+[ext_resource type="Texture2D" uid="uid://qmx264n3ty1j" path="res://themes/sprites/character/MyoAnxious_2.png" id="2_ps8yv"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_tcrxv")
+frame_0/duration = 0.25
+frame_1/texture = ExtResource("2_ps8yv")
+frame_1/duration = 0.25
