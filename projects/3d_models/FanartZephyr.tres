@@ -25,7 +25,7 @@ Their original design is very good,
 and I'm glad they shared it with me!
 [font_size=12]
 (Even if the hairstyle makes no sense in 3D...)[/font_size]"
-content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+content_scene_path = &"res://projects/3d_models/FanartZephyr/FanartZephyr.tscn"
 tooltip_texture = ExtResource("3_ic15s")
 comment_texture = ExtResource("1_5jd0x")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

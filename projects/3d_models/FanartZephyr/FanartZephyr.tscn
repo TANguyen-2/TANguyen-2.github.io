@@ -1,0 +1,706 @@
+[gd_scene format=3 uid="uid://cwxmtstrudggt"]
+
+[ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_b8wr6"]
+[ext_resource type="Script" uid="uid://5yv0v21se6wf" path="res://scripts/gui/container_sizing/DynamicCustomSizeLimiter.gd" id="2_b8wr6"]
+[ext_resource type="VideoStream" uid="uid://c6xvpvexphxmo" path="res://projects/3d_models/FanartZephyr/ZephyrExpressions.ogv" id="3_bas0o"]
+[ext_resource type="Script" uid="uid://dgduxvncq4n1e" path="res://scripts/gui/PolylineTextureButton.gd" id="5_hfwwp"]
+[ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="6_27v6k"]
+[ext_resource type="Script" uid="uid://b1yi07ff0nct3" path="res://scripts/gui/paged_container/PagedContainerScroller.gd" id="6_ck7q5"]
+[ext_resource type="Script" uid="uid://c7khl8a114qjd" path="res://scripts/gui/paged_container/PagedContainer.gd" id="7_r7i2p"]
+[ext_resource type="Resource" uid="uid://c4xu64ocur3m0" path="res://scenes/main_panel/templates/DummyContainerChildPool.tres" id="8_1r6wf"]
+[ext_resource type="Texture2D" uid="uid://dbnsmhopp22i0" path="res://projects/3d_models/FanartZephyr/Drafts/HeadBlockout2.png" id="10_pn80t"]
+[ext_resource type="Texture2D" uid="uid://byy5b4g2oq8m0" path="res://projects/3d_models/FanartZephyr/Drafts/HeadDraft1.png" id="11_hfwwp"]
+[ext_resource type="Texture2D" uid="uid://bf3eaf31uktst" path="res://projects/3d_models/FanartZephyr/Drafts/HeadDraft2.png" id="12_ck7q5"]
+[ext_resource type="Texture2D" uid="uid://cb4wlq4so6i24" path="res://projects/3d_models/FanartZephyr/Drafts/HeadDraft3.png" id="13_r7i2p"]
+[ext_resource type="Texture2D" uid="uid://bn4rww7cldxmn" path="res://projects/3d_models/FanartZephyr/Drafts/HeadDraft4.png" id="14_1r6wf"]
+[ext_resource type="Texture2D" uid="uid://b5t3fo6gy22p4" path="res://projects/3d_models/FanartZephyr/Drafts/HeadBlockout1.png" id="14_06u4r"]
+[ext_resource type="Texture2D" uid="uid://dqordtbvh7ysa" path="res://projects/3d_models/FanartZephyr/Drafts/EndImage.png" id="15_ck7q5"]
+
+[node name="ContentContainer" type="VBoxContainer" unique_id=1085138230]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_b8wr6")
+theme_override_constants/separation = 10
+metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
+
+[node name="Title" type="Label" parent="." unique_id=2049346465]
+layout_mode = 2
+theme_type_variation = &"TextHeaderMedium"
+text = "Press the Animal"
+horizontal_alignment = 1
+
+[node name="TitlescreenContainer" type="HBoxContainer" parent="." unique_id=529692968]
+layout_mode = 2
+alignment = 1
+
+[node name="TitlescreenFrame" type="PanelContainer" parent="TitlescreenContainer" unique_id=2013224416]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TitlescreenContainer/TitlescreenFrame" unique_id=1976416498]
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+ratio = 1.5
+stretch_mode = 0
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="TitlescreenContainer/TitlescreenFrame/AspectRatioContainer" unique_id=1995127398 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../VideoStreamPlayer")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="TitlescreenContainer/TitlescreenFrame/AspectRatioContainer" unique_id=1076989206]
+layout_mode = 2
+stream = ExtResource("3_bas0o")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Blurb" type="Label" parent="." unique_id=1168806302]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"TextSmall"
+text = "An animated list of expressions the 3D model can make."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacing1" type="Control" parent="." unique_id=965769927]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Descriptions" type="RichTextLabel" parent="." unique_id=1793251013]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "This model was made based on
+2D character sheets and art references
+created and provided by
+
+[color=#5ce65c][url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url][/color]
+
+
+It is designed as a Virtual Avatar for apps such as
+VRChat and VTubing facetracking softwares.
+
+As of now, the model source file is incomplete
+and not authorised for public sharing."
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("6_27v6k")
+
+[node name="Spacing2" type="Control" parent="." unique_id=2094721418]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator1" type="HSeparator" parent="." unique_id=74806671]
+layout_mode = 2
+
+[node name="Spacing3" type="Control" parent="." unique_id=1179147715]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="PictureContainerSizeRef" type="PanelContainer" parent="Spacing3" unique_id=1191914004]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel_HBox"
+
+[node name="MarginContainer" type="MarginContainer" parent="Spacing3/PictureContainerSizeRef" unique_id=993201614]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="PictureSizeRef" type="TextureRect" parent="Spacing3/PictureContainerSizeRef/MarginContainer" unique_id=1037657898]
+custom_maximum_size = Vector2(340, -1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("14_06u4r")
+expand_mode = 5
+
+[node name="DesignProcessTitle" type="RichTextLabel" parent="." unique_id=1025245600]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=22]Design Process:[/font_size][/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="BlockoutGalleryAreaContainer" type="HBoxContainer" parent="." unique_id=815223158]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacing1" type="Control" parent="BlockoutGalleryAreaContainer" unique_id=2133640648]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="GalleryContainer" type="MarginContainer" parent="BlockoutGalleryAreaContainer" unique_id=2146611]
+custom_minimum_size = Vector2(0, 384)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer" unique_id=656203366 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../VoiceCommandsGalleryArea/GalleryContainer")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="GalleryMaxRefContainer" type="HBoxContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer" unique_id=1362970922]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=693501998]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+ratio = 0.5
+
+[node name="PicturesPanelMaxRef" type="Control" parent="BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=478692182]
+custom_maximum_size = Vector2(960, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1460963152]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+ratio = 0.5
+
+[node name="VoiceCommandsGalleryArea" type="Control" parent="BlockoutGalleryAreaContainer/GalleryContainer" unique_id=170573352]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GalleryContainer" type="HBoxContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea" unique_id=1117681117]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -192.0
+offset_bottom = 192.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer" unique_id=209181315]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
+
+[node name="PrevPictureSetButton" type="Button" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PrevPictureSetButtonContainer" unique_id=1488394319]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+offset_transform_enabled = true
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_hfwwp")
+point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
+point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
+
+[node name="PicturesPanel" type="PanelContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer" unique_id=646530089]
+custom_maximum_size = Vector2(896, 384)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DecorationPanel_HBox"
+
+[node name="DynamicCustomSizeLimiterX" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel" unique_id=969267611 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../GalleryMaxRefContainer/PicturesPanelMaxRef")
+limit_set_flags = 4
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel" unique_id=1721283396 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../Spacing3/PictureContainerSizeRef")
+limit_set_flags = 8
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="ContentClipContainer" type="MarginContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel" unique_id=2097131623]
+clip_contents = true
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="PagedContainerScroller" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1123461631 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+script = ExtResource("6_ck7q5")
+paged_container = NodePath("../PagedContainer")
+prev_page_button = NodePath("../../../PrevPictureSetButtonContainer/PrevPictureSetButton")
+next_page_button = NodePath("../../../NextPictureSetButtonContainer/NextPictureSetButton")
+scroll_start_detection_area = NodePath("../..")
+
+[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1152919517]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CategoriesPageRef" type="FlowContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1180750711]
+custom_minimum_size = Vector2(690, 340)
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+alignment = 1
+
+[node name="PagedContainer" type="Container" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1406778442 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+script = ExtResource("7_r7i2p")
+page_container_ref = NodePath("../CategoriesPageContainerRef")
+page_ref = NodePath("../CategoriesPageRef")
+dummy_pool = ExtResource("8_1r6wf")
+metadata/_custom_type_script = "uid://c7khl8a114qjd"
+
+[node name="Draft1" type="TextureRect" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1237053510]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("14_06u4r")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft1" unique_id=1396047446 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Draft2" type="TextureRect" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1385555681]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("10_pn80t")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft2" unique_id=572177879 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer" unique_id=220825327]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
+
+[node name="NextPictureSetButton" type="Button" parent="BlockoutGalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/GalleryContainer/NextPictureSetButtonContainer" unique_id=1970561993]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_hfwwp")
+point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
+point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
+
+[node name="Spacing2" type="Control" parent="BlockoutGalleryAreaContainer" unique_id=78114501]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="BlockoutDescription" type="RichTextLabel" parent="." unique_id=1025886259]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]BLOCKING OUT:[/font_size][/b]
+The first stage of the design was translating various 2D references into a rough 3D silhouette.
+
+
+This involved a mix of:
+- Tracing 2D references in 3D
+- Spacing details with resized cubes
+- Sketching additional POVs of the character
+  and
+- Getting feedback for each alternative design."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing4" type="Control" parent="." unique_id=1709575904]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="DraftGalleryAreaContainer" type="HBoxContainer" parent="." unique_id=1319755401]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacing1" type="Control" parent="DraftGalleryAreaContainer" unique_id=547678243]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="GalleryContainer" type="MarginContainer" parent="DraftGalleryAreaContainer" unique_id=958670701]
+custom_minimum_size = Vector2(0, 384)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer" unique_id=699964481 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../GalleryArea/VoiceCommandsGalleryContainer")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="GalleryMaxRefContainer" type="HBoxContainer" parent="DraftGalleryAreaContainer/GalleryContainer" unique_id=1776200089]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1442422183]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+ratio = 0.5
+
+[node name="PicturesPanelMaxRef" type="Control" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1132835108]
+custom_maximum_size = Vector2(960, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1691729891]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+ratio = 0.5
+
+[node name="GalleryArea" type="Control" parent="DraftGalleryAreaContainer/GalleryContainer" unique_id=1713178583]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="VoiceCommandsGalleryContainer" type="HBoxContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea" unique_id=1661440235]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -192.0
+offset_bottom = 192.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer" unique_id=74494784]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
+
+[node name="PrevPictureSetButton" type="Button" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PrevPictureSetButtonContainer" unique_id=1812591414]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+offset_transform_enabled = true
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_hfwwp")
+point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
+point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
+
+[node name="PicturesPanel" type="PanelContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer" unique_id=1454429221]
+custom_maximum_size = Vector2(896, 384)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DecorationPanel_HBox"
+
+[node name="DynamicCustomSizeLimiterX" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=1131381667 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../GalleryMaxRefContainer/PicturesPanelMaxRef")
+limit_set_flags = 4
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=983760276 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../Spacing3/PictureContainerSizeRef")
+limit_set_flags = 8
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="ContentClipContainer" type="MarginContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=528012444]
+clip_contents = true
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="PagedContainerScroller" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=84958791 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+script = ExtResource("6_ck7q5")
+paged_container = NodePath("../PagedContainer")
+prev_page_button = NodePath("../../../PrevPictureSetButtonContainer/PrevPictureSetButton")
+next_page_button = NodePath("../../../NextPictureSetButtonContainer/NextPictureSetButton")
+scroll_start_detection_area = NodePath("../..")
+
+[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=5741820]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CategoriesPageRef" type="FlowContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=502715114]
+custom_minimum_size = Vector2(852, 340)
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+alignment = 1
+
+[node name="PagedContainer" type="Container" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1231894211 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+script = ExtResource("7_r7i2p")
+page_container_ref = NodePath("../CategoriesPageContainerRef")
+page_ref = NodePath("../CategoriesPageRef")
+dummy_pool = ExtResource("8_1r6wf")
+metadata/_custom_type_script = "uid://c7khl8a114qjd"
+
+[node name="Draft1" type="TextureRect" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=74267198]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("11_hfwwp")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft1" unique_id=1233447410 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Draft2" type="TextureRect" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=295721505]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("12_ck7q5")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft2" unique_id=1586186332 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Draft3" type="TextureRect" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1298472313]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("13_r7i2p")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft3" unique_id=221434237 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Draft4" type="TextureRect" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=82875817]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+texture = ExtResource("14_1r6wf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Draft4" unique_id=536039522 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("2_b8wr6")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Spacing3/PictureContainerSizeRef/MarginContainer/PictureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer" unique_id=1969809021]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
+
+[node name="NextPictureSetButton" type="Button" parent="DraftGalleryAreaContainer/GalleryContainer/GalleryArea/VoiceCommandsGalleryContainer/NextPictureSetButtonContainer" unique_id=18962535]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_hfwwp")
+point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
+point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
+
+[node name="Spacing2" type="Control" parent="DraftGalleryAreaContainer" unique_id=1882031983]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="DraftDescription" type="RichTextLabel" parent="." unique_id=1600051397]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]FIRST DRAFT:[/font_size][/b]
+To ensure that I am on the right track,
+I prioritised the most prominent features
+while ignoring small details such as teeth, eyelashes, eyeballs, etc.
+
+This is to quickly create a draft for feedback.
+
+
+At this stage, the strategy involved:
+
+- Sculpting
+
+- Exploiting Remesh & Subdivision modifiers
+
+To create complex organic shapes."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing5" type="Control" parent="." unique_id=743276727]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=718950710]
+layout_mode = 2
+
+[node name="Spacing6" type="Control" parent="." unique_id=1253623888]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="CurrentStatus" type="RichTextLabel" parent="." unique_id=1583164718]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]CURRENT PROJECT STATUS:[/font_size][/b]
+
+By repeatedly creating quick drafts and exchanging feedback,
+We tested out many other alternative 3D designs past the 1st draft.
+
+Currently, the geometry of the head is complete.
+
+
+To-do list includes:
+
+- Creating the geometry for the rest of the body.
+
+- Texturing the model.
+
+- Completing the Animation Rig.
+
+
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="EndImageContainer" type="HBoxContainer" parent="." unique_id=1686239156]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="EndImageContainer" unique_id=1584287809]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="EndImageFrame" type="PanelContainer" parent="EndImageContainer" unique_id=1982256975]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="EndImage" type="TextureRect" parent="EndImageContainer/EndImageFrame" unique_id=873286718]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("15_ck7q5")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Spacing2" type="Control" parent="EndImageContainer" unique_id=1338516113]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Signoff" type="RichTextLabel" parent="." unique_id=1837769499]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "That concludes this portfolio post.
+
+Thank you for reading.
+
+
+"
+fit_content = true
+horizontal_alignment = 1
