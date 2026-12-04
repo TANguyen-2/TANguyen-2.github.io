@@ -471,8 +471,9 @@ theme_type_variation = &"TextNormal"
 text = "Another thing we must consider for 3D scenes is that
 the novice's camera rarely provides a clear view of their working scene.
 
-Thus, our design must crucially allow for the expert to navigate the 3D workspace,
-independently of how the novice's camera is positioned.
+Thus, our design must crucially allow for the expert
+to independently navigate the scene,
+regardless of the novice's camera orientation.
 
 For this purpose, we opted for an interface similar to that of Blender."
 horizontal_alignment = 1
@@ -532,13 +533,14 @@ text = "Similar to existing Mobile CAD softwares,
 the navigation controls can accept touch gestures.
 
 
-Considering people's tendency to move around to get better views,
+Considering people's tendency
+to move around when searching for better views,
 
 we additionally designed the app to
 detect physical motions of the expert's phone
 and reflect that motion in the 3D view,
 
-so that the expert can examine the scene as naturally as if it were a real object."
+so that the expert can naturally examine the scene as if it were a real object."
 horizontal_alignment = 1
 autowrap_mode = 2
 
