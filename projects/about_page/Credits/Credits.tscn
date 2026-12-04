@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://cw7vjmy3n4s33"]
+
+[ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_r0fbw"]
+[ext_resource type="Script" uid="uid://c71niqps4qlig" path="res://projects/about_page/Credits/TogglableFontPreview.gd" id="2_7buuw"]
+[ext_resource type="FontFile" uid="uid://nys6p547wewk" path="res://themes/cascadia-mono/static/CascadiaMono-Bold.ttf" id="2_uecsj"]
+[ext_resource type="FontFile" uid="uid://owrcepfxclwq" path="res://themes/cascadia-mono/static/CascadiaMono-Italic.ttf" id="3_7buuw"]
+[ext_resource type="Texture2D" uid="uid://d4hu3rg26xf1r" path="res://themes/art/GodotIcon.png" id="5_8iqia"]
+[ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="6_4ey1f"]
+
+[node name="ContentContainer" type="VBoxContainer" unique_id=1085138230]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_r0fbw")
+theme_override_constants/separation = 10
+metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
+
+[node name="Title" type="Label" parent="." unique_id=2049346465]
+layout_mode = 2
+theme_type_variation = &"TextHeaderSmall"
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Spacing1" type="Control" parent="." unique_id=965769927]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="FontsTitle" type="RichTextLabel" parent="." unique_id=1239087621]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Fonts Used[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="FontPreviewContainer" type="HBoxContainer" parent="." unique_id=529692968]
+layout_mode = 2
+alignment = 1
+
+[node name="FontPreviewFrame" type="PanelContainer" parent="FontPreviewContainer" unique_id=2013224416]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="FontPreview" type="RichTextLabel" parent="FontPreviewContainer/FontPreviewFrame" unique_id=1695874544]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.
+
+[right]- [color=#5ce65c][url=\"https://www.lipsum.com/\"]https://www.lipsum.com/[/url][/color][/right]"
+fit_content = true
+script = ExtResource("2_7buuw")
+preview_text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.
+
+[right]- [color=#5ce65c][url=\"https://www.lipsum.com/\"]https://www.lipsum.com/[/url][/color][/right]"
+
+[node name="FontPreviewToggleContainer" type="HBoxContainer" parent="." unique_id=1399186548]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ToggleBold" type="Button" parent="FontPreviewToggleContainer" unique_id=629108621]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+theme_type_variation = &"SelectCategoryButton"
+theme_override_fonts/font = ExtResource("2_uecsj")
+toggle_mode = true
+text = "B"
+
+[node name="ToggleItalic" type="Button" parent="FontPreviewToggleContainer" unique_id=855029531]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+theme_type_variation = &"SelectCategoryButton"
+theme_override_fonts/font = ExtResource("3_7buuw")
+toggle_mode = true
+text = "I"
+
+[node name="Spacing2" type="Control" parent="." unique_id=2094721418]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="FontCredits" type="RichTextLabel" parent="." unique_id=1793251013]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "The Font used for this project is [u]Cascadia Mono[/u].
+
+
+It is designed by:
+
+Aaron Bell
+
+Mohamad Dakak
+
+Viktoriya Grabowska
+
+Liron Lavi Turkenich 
+
+
+And is licensed by:
+
+[color=#5ce65c][url=https://fonts.google.com/specimen/Cascadia+Mono/license]Microsoft Corporation[/url][/color]"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("6_4ey1f")
+
+[node name="Spacing3" type="Control" parent="." unique_id=23023443]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator1" type="HSeparator" parent="." unique_id=2088848154]
+layout_mode = 2
+
+[node name="Spacing4" type="Control" parent="." unique_id=1540003879]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="EngineTitle" type="RichTextLabel" parent="." unique_id=1885055983]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Tools Used[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="EngineButton" type="Button" parent="." unique_id=1252898135]
+custom_minimum_size = Vector2(195, 195)
+custom_maximum_size = Vector2(195, 195)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"ProjectButton"
+text = "made with
+Godot Engine"
+icon = ExtResource("5_8iqia")
+autowrap_mode = 2
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Spacing5" type="Control" parent="." unique_id=697197408]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="EngineCredits" type="RichTextLabel" parent="." unique_id=496682565]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "This project uses built-in features of
+[color=#5ce65c]
+[url=https://godotengine.org/]Godot Engine[/url][/color]
+
+
+To handle:
+
+- Sprite and Animation Rendering
+
+- Simple Flexbox Behaviours
+
+- Basic Tween Animations
+
+- Resource Loading
+
+- Scene Switching"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("6_4ey1f")
+
+[node name="Spacing6" type="Control" parent="." unique_id=1685826929]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=110389572]
+layout_mode = 2
+
+[node name="Spacing7" type="Control" parent="." unique_id=580312137]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="DeveloperCredits" type="RichTextLabel" parent="." unique_id=1241099072]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Design, Art & Programming[/b]
+
+
+[u]Tuan Anh Nguyen[/u]
+
+GUI Layout
+
+Paged Menu Items
+
+Zooming, Panning, and Scrolling
+
+Portfolio Content
+
+Sprite Art & Animation
+
+Particle Effects
+
+Post-Processing Effects
+
+Transition Animations"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing8" type="Control" parent="." unique_id=669058267]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="." unique_id=345449677]
+layout_mode = 2
+
+[node name="Spacing9" type="Control" parent="." unique_id=1927892221]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HostCredits" type="RichTextLabel" parent="." unique_id=1296199378]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Hosted By[/b]
+
+[color=#5ce65c][url=\"https://github.com/\"]GitHub[/url][/color]
+
+"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("6_4ey1f")
+
+[connection signal="toggled" from="FontPreviewToggleContainer/ToggleBold" to="FontPreviewContainer/FontPreviewFrame/FontPreview" method="set_bold"]
+[connection signal="toggled" from="FontPreviewToggleContainer/ToggleItalic" to="FontPreviewContainer/FontPreviewFrame/FontPreview" method="set_italics"]

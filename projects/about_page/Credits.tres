@@ -15,8 +15,11 @@ Website Made in:
 [color=#5ce65c][url=https://godotengine.org/]Godot Engine[/url][/color]
 
 Arts and GUI by:
-Yours Truly, Me (Tuan Anh Nguyen) :D"
-content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+Yours Truly, Me (Tuan Anh Nguyen) :D
+
+Website Hosted by:
+[color=#5ce65c][url=\"https://github.com/\"]GitHub[/url][/color]"
+content_scene_path = &"res://projects/about_page/Credits/Credits.tscn"
 tooltip_texture = ExtResource("1_kbodx")
 comment_texture = ExtResource("1_kbodx")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"
