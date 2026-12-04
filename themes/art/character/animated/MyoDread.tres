@@ -6,6 +6,6 @@
 [resource]
 frames = 2
 frame_0/texture = ExtResource("1_vs5ro")
-frame_0/duration = 0.75
+frame_0/duration = 2.9
 frame_1/texture = ExtResource("2_5qt58")
-frame_1/duration = 0.25
+frame_1/duration = 0.1
