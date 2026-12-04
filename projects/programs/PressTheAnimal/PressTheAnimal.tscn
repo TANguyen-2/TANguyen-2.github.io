@@ -140,13 +140,13 @@ bbcode_enabled = true
 text = "[b][font_size=20]THE PENGUIN:[/font_size][/b]
 A sleepless flightless bird.
 
-The Penguin will fall asleep if it is not
+The Penguin will fall asleep if he is not
 tapped on for a long enough period of time.
 
-When asleep, it will turn of the lights,
+When asleep, he will turn of the lights,
 making instructions and timer unreadable.
 
-It can be awoken with a tap, without Penalty."
+He can be awoken with a tap, without Penalty."
 fit_content = true
 vertical_alignment = 1
 
