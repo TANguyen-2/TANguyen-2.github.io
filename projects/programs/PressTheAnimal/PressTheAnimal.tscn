@@ -194,7 +194,7 @@ theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
 text = "
 Game Available At
-[url]https://headfirstmissilecollider.itch.io/presstheanimal[/url]
+[color=#5ce65c][url]https://headfirstmissilecollider.itch.io/presstheanimal[/url][/color]
 
 "
 fit_content = true
