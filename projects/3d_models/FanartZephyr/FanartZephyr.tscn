@@ -32,7 +32,7 @@ metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
 [node name="Title" type="Label" parent="." unique_id=2049346465]
 layout_mode = 2
 theme_type_variation = &"TextHeaderMedium"
-text = "Press the Animal"
+text = "Fanart: Zephyr"
 horizontal_alignment = 1
 
 [node name="TitlescreenContainer" type="HBoxContainer" parent="." unique_id=529692968]
