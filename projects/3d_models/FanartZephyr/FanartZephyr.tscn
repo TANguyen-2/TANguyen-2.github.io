@@ -86,8 +86,7 @@ mouse_filter = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
 text = "This model was made based on
-2D character sheets and art references
-created and provided by
+2D character sheets and art references by
 
 [color=#5ce65c][url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url][/color]
 
@@ -633,16 +632,20 @@ custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="CurrentStatus" type="RichTextLabel" parent="." unique_id=1583164718]
-custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 bbcode_enabled = true
 text = "[b][font_size=20]CURRENT PROJECT STATUS:[/font_size][/b]
 
-By repeatedly creating quick drafts and exchanging feedback,
-We tested out many other alternative 3D designs past the 1st draft.
+By creating quick drafts and exchanging feedback,
 
-Currently, the geometry of the head is complete.
+We progressively iterated through
+more alternative 3D designs past the 1st draft.
+
+
+This was how we ended up upon our current iteration,
+with the head being the closest to our references, without looking awkward in 3D.
 
 
 To-do list includes:
