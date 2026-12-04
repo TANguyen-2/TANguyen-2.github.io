@@ -8,7 +8,7 @@
 script = ExtResource("1_3yf08")
 item_displayed_name = "CAD Expertise
 Sharing"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+icon_path = &"res://projects/programs/CADExpertiseSharing/Icon.png"
 tooltip = "Design Document for an AR Blender Plugin
 To improve Screen-Sharing with Mobile Devices.
 

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://c25k68q8mbljm"]
 
-[ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_8mofl"]
-[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_faw4s"]
-[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="3_tjwo3"]
+[ext_resource type="Texture2D" uid="uid://dq5isbeg6vnu1" path="res://themes/art/character/animated/MyoGleeful.tres" id="1_xx1ux"]
+[ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="2_7rsd5"]
+[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="3_3w1un"]
 
 [resource]
-script = ExtResource("1_8mofl")
-item_displayed_name = "Animal Buttons"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+script = ExtResource("2_7rsd5")
+item_displayed_name = "Press the Aniaml"
+icon_path = &"res://projects/3d_models/PressTheAnimal/Icon.png"
 tooltip = "Models I made to represent the developers of
 the Programming project with the same name.
 
@@ -25,6 +25,6 @@ The Raccoon represents me.
 The Penguin represents [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah Emickelson[/url][/color].
 And the Dog represents [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico Manalastas[/url][/color]."
 content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
-tooltip_texture = ExtResource("3_tjwo3")
-comment_texture = ExtResource("1_faw4s")
+tooltip_texture = ExtResource("3_3w1un")
+comment_texture = ExtResource("1_xx1ux")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_rnkgs")
 item_displayed_name = "Press the Animal"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+icon_path = &"res://projects/programs/PressTheAnimal/Icon.png"
 tooltip = "A Simon-Says game with only 3 Buttons.
 
 Contains [u]Cute Animals[/u] inside ;)

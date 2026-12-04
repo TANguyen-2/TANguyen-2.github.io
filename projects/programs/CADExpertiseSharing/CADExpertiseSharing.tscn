@@ -37,11 +37,18 @@ horizontal_alignment = 1
 layout_mode = 2
 alignment = 1
 
+[node name="Spacing1" type="Control" parent="Novice3DViewContainer" unique_id=2006864422]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
 [node name="Novice3DViewFrame" type="PanelContainer" parent="Novice3DViewContainer" unique_id=1894817683]
 custom_maximum_size = Vector2(960, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
@@ -52,6 +59,12 @@ mouse_filter = 2
 texture = ExtResource("2_n1vsf")
 expand_mode = 5
 stretch_mode = 5
+
+[node name="Spacing2" type="Control" parent="Novice3DViewContainer" unique_id=614347986]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
 
 [node name="Blurb" type="Label" parent="." unique_id=1168806302]
 custom_minimum_size = Vector2(10, 0)
@@ -74,25 +87,36 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1787422856]
-custom_minimum_size = Vector2(0, 696)
+[node name="GalleryAreaContainer" type="HBoxContainer" parent="." unique_id=41212251]
 layout_mode = 2
 
-[node name="DynamicCustomSizeLimiter" type="Node" parent="MarginContainer" unique_id=220223937 node_paths=PackedStringArray("target", "reference")]
+[node name="Spacing1" type="Control" parent="GalleryAreaContainer" unique_id=2119915166]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="GalleryContainer" type="MarginContainer" parent="GalleryAreaContainer" unique_id=1787422856]
+custom_minimum_size = Vector2(0, 696)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="GalleryAreaContainer/GalleryContainer" unique_id=220223937 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
 reference = NodePath("../VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="VoiceCommandsGalleryMaxRefContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1235394326]
+[node name="VoiceCommandsGalleryMaxRefContainer" type="HBoxContainer" parent="GalleryAreaContainer/GalleryContainer" unique_id=1235394326]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="MarginContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=945921088]
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=945921088]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -100,13 +124,13 @@ size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 ratio = 0.5
 
-[node name="PicturesPanelMaxRef" type="Control" parent="MarginContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=1461895208]
+[node name="PicturesPanelMaxRef" type="Control" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=1461895208]
 custom_maximum_size = Vector2(960, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="MarginContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=951987130]
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryMaxRefContainer" unique_id=951987130]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
@@ -114,11 +138,11 @@ size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 ratio = 0.5
 
-[node name="VoiceCommandsGalleryArea" type="Control" parent="MarginContainer" unique_id=1445966774]
+[node name="VoiceCommandsGalleryArea" type="Control" parent="GalleryAreaContainer/GalleryContainer" unique_id=1445966774]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="VoiceCommandsGalleryContainer" type="HBoxContainer" parent="MarginContainer/VoiceCommandsGalleryArea" unique_id=374698056]
+[node name="VoiceCommandsGalleryContainer" type="HBoxContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea" unique_id=374698056]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -129,14 +153,14 @@ mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=375436761]
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=375436761]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="PrevPictureSetButton" type="Button" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PrevPictureSetButtonContainer" unique_id=856137776]
+[node name="PrevPictureSetButton" type="Button" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PrevPictureSetButtonContainer" unique_id=856137776]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -148,45 +172,45 @@ script = ExtResource("3_4xejo")
 point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
-[node name="PicturesPanel" type="PanelContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=1886543836]
+[node name="PicturesPanel" type="PanelContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=1886543836]
 custom_maximum_size = Vector2(960, 696)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"DecorationPanel_HBox"
 
-[node name="DynamicCustomSizeLimiterX" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=1690664365 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterX" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=1690664365 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
 reference = NodePath("../../../../VoiceCommandsGalleryMaxRefContainer/PicturesPanelMaxRef")
 limit_set_flags = 4
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=606378703 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=606378703 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../Expert3DViewContainer")
+reference = NodePath("../../../../../../Expert3DViewContainer")
 limit_set_flags = 8
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="ContentClipContainer" type="MarginContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=1405075391]
+[node name="ContentClipContainer" type="MarginContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel" unique_id=1405075391]
 clip_contents = true
 layout_mode = 2
 theme_type_variation = &"ContentClipContainer"
 
-[node name="PagedContainerScroller" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1201214232 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+[node name="PagedContainerScroller" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1201214232 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
 script = ExtResource("5_pysfq")
 paged_container = NodePath("../PagedContainer")
 prev_page_button = NodePath("../../../PrevPictureSetButtonContainer/PrevPictureSetButton")
 next_page_button = NodePath("../../../NextPictureSetButtonContainer/NextPictureSetButton")
 scroll_start_detection_area = NodePath("../..")
 
-[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=366106151]
+[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=366106151]
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="CategoriesPageRef" type="FlowContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1303661137]
+[node name="CategoriesPageRef" type="FlowContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1303661137]
 custom_minimum_size = Vector2(916, 652)
 propagate_maximum_size = false
 layout_mode = 2
@@ -194,7 +218,7 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 alignment = 1
 
-[node name="PagedContainer" type="Container" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=947293828 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+[node name="PagedContainer" type="Container" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=947293828 node_paths=PackedStringArray("page_container_ref", "page_ref")]
 propagate_maximum_size = false
 layout_mode = 2
 offset_transform_enabled = true
@@ -205,7 +229,7 @@ page_ref = NodePath("../CategoriesPageRef")
 dummy_pool = ExtResource("7_s622w")
 metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
-[node name="Begin" type="TextureRect" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1097013087]
+[node name="Begin" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1097013087]
 texture_filter = 2
 custom_minimum_size = Vector2(0, 636)
 layout_mode = 2
@@ -213,14 +237,14 @@ texture = ExtResource("8_oc7mo")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Begin" unique_id=201307756 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Begin" unique_id=201307756 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="Direction" type="TextureRect" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=2007271]
+[node name="Direction" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=2007271]
 texture_filter = 2
 custom_minimum_size = Vector2(0, 636)
 layout_mode = 2
@@ -228,14 +252,14 @@ texture = ExtResource("9_3gnsd")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Direction" unique_id=885852732 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Direction" unique_id=885852732 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="Highlighted" type="TextureRect" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1085052320]
+[node name="Highlighted" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1085052320]
 texture_filter = 2
 custom_minimum_size = Vector2(0, 636)
 layout_mode = 2
@@ -243,14 +267,14 @@ texture = ExtResource("10_als4x")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Highlighted" unique_id=1119232462 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Highlighted" unique_id=1119232462 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="Completed" type="TextureRect" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1709913068]
+[node name="Completed" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1709913068]
 texture_filter = 2
 custom_minimum_size = Vector2(0, 636)
 layout_mode = 2
@@ -258,14 +282,14 @@ texture = ExtResource("11_4xejo")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Completed" unique_id=483165877 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Completed" unique_id=483165877 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="Review" type="TextureRect" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=413683512]
+[node name="Review" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=413683512]
 texture_filter = 2
 custom_minimum_size = Vector2(0, 636)
 layout_mode = 2
@@ -273,21 +297,21 @@ texture = ExtResource("12_pysfq")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DynamicCustomSizeLimiterY" type="Node" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Review" unique_id=817598382 node_paths=PackedStringArray("target", "reference")]
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Review" unique_id=817598382 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
-[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=1256093549]
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=1256093549]
 custom_minimum_size = Vector2(32, 64)
 custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
 size_flags_stretch_ratio = 0.05
 ratio = 0.5
 
-[node name="NextPictureSetButton" type="Button" parent="MarginContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/NextPictureSetButtonContainer" unique_id=318520777]
+[node name="NextPictureSetButton" type="Button" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/NextPictureSetButtonContainer" unique_id=318520777]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
@@ -297,6 +321,12 @@ expand_icon = true
 script = ExtResource("3_4xejo")
 point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
 point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
+
+[node name="Spacing2" type="Control" parent="GalleryAreaContainer" unique_id=147513869]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
 
 [node name="VoiceCommandsBlurb" type="Label" parent="." unique_id=2128245309]
 custom_minimum_size = Vector2(10, 0)
@@ -315,11 +345,18 @@ layout_mode = 2
 layout_mode = 2
 alignment = 1
 
+[node name="Spacing1" type="Control" parent="Expert3DViewContainer" unique_id=934897900]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
 [node name="Expert3DViewFrame" type="PanelContainer" parent="Expert3DViewContainer" unique_id=1558297476]
 custom_maximum_size = Vector2(720, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
@@ -330,6 +367,12 @@ mouse_filter = 2
 texture = ExtResource("4_c6mt4")
 expand_mode = 5
 stretch_mode = 5
+
+[node name="Spacing2" type="Control" parent="Expert3DViewContainer" unique_id=466148224]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
 
 [node name="ARCameraBlurb" type="Label" parent="." unique_id=1918193157]
 custom_minimum_size = Vector2(10, 0)
