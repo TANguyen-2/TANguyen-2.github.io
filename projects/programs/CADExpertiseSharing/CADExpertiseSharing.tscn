@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c7osehcqadap2" path="res://projects/programs/CADExpertiseSharing/VoiceCommandScreenshots/Highlighted.png" id="10_als4x"]
 [ext_resource type="Texture2D" uid="uid://b2lmldk141sjt" path="res://projects/programs/CADExpertiseSharing/VoiceCommandScreenshots/Completed.png" id="11_4xejo"]
 [ext_resource type="Texture2D" uid="uid://daxpb7t3uyt7k" path="res://projects/programs/CADExpertiseSharing/VoiceCommandScreenshots/Review.png" id="12_pysfq"]
+[ext_resource type="Texture2D" uid="uid://dfsd2ujuxt6q1" path="res://projects/programs/CADExpertiseSharing/VoiceCommandScreenshots/Fullscreen.png" id="13_pysfq"]
 
 [node name="ContentContainer" type="VBoxContainer" unique_id=1085138230]
 texture_filter = 1
@@ -29,7 +30,7 @@ theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="." unique_id=2049346465]
 layout_mode = 2
-theme_type_variation = &"TextHeaderSmall"
+theme_type_variation = &"TextHeaderMedium"
 text = "CAD Expertise Sharing"
 horizontal_alignment = 1
 
@@ -78,13 +79,70 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme_type_variation = &"TextNormal"
-text = "This project is a list of designs and features to help experts better guide and observe a novice's work remotely.
-"
+text = "This project is a Blender addon
+to help experts better guide novices remotely.
+
+Our core design philosphy is that
+every feature on the expert's side must be designed for spontaneous usage.
+
+Even when the expert is walking outside,
+they should still be able to easily guide the novice as they want
+without struggling with the UI.
+
+
+Note:
+Due to lack of Resources,
+the project has been indefinitely cancelled.
+
+Documented here are
+designs of its GUI layout and Features."
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Spacing1" type="Control" parent="." unique_id=525959766]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator1" type="HSeparator" parent="." unique_id=793005976]
+layout_mode = 2
+
+[node name="Spacing2" type="Control" parent="." unique_id=916412602]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="VoiceInterfaceTitle" type="RichTextLabel" parent="." unique_id=1669089768]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=22]Voice Interface[/font_size][/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VoiceCommandsJustification" type="Label" parent="." unique_id=1173089987]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_type_variation = &"TextNormal"
+text = "Our goal was effectively to solve the issue of
+giving instructions through a Mobile device.
+
+Since Blender has too many buttons,
+it was clear that we could not expect an expert
+to manually point to the correct one on for novice.
+
+On the other hand,
+reorganising the buttons into a Mobile-friendly list
+would force experts to learn the new button layout of our app
+before they can help novices.
+
+Thus, we decided to enable hands-free instructions,
+letting experts use Voice Commands to Highlight where the novices should Click."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacing3" type="Control" parent="." unique_id=88885085]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="GalleryAreaContainer" type="HBoxContainer" parent="." unique_id=41212251]
@@ -97,7 +155,7 @@ size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
 [node name="GalleryContainer" type="MarginContainer" parent="GalleryAreaContainer" unique_id=1787422856]
-custom_minimum_size = Vector2(0, 696)
+custom_minimum_size = Vector2(0, 485)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.9
@@ -173,7 +231,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="PicturesPanel" type="PanelContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer" unique_id=1886543836]
-custom_maximum_size = Vector2(960, 696)
+custom_maximum_size = Vector2(960, 485)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"DecorationPanel_HBox"
@@ -211,7 +269,7 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="CategoriesPageRef" type="FlowContainer" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer" unique_id=1303661137]
-custom_minimum_size = Vector2(916, 652)
+custom_minimum_size = Vector2(916, 441)
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/h_separation = 10
@@ -231,7 +289,7 @@ metadata/_custom_type_script = "uid://c7khl8a114qjd"
 
 [node name="Begin" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1097013087]
 texture_filter = 2
-custom_minimum_size = Vector2(0, 636)
+custom_minimum_size = Vector2(0, 420.14545)
 layout_mode = 2
 texture = ExtResource("8_oc7mo")
 expand_mode = 3
@@ -240,13 +298,13 @@ stretch_mode = 5
 [node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Begin" unique_id=201307756 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
 [node name="Direction" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=2007271]
 texture_filter = 2
-custom_minimum_size = Vector2(0, 636)
+custom_minimum_size = Vector2(0, 420.14545)
 layout_mode = 2
 texture = ExtResource("9_3gnsd")
 expand_mode = 3
@@ -255,13 +313,13 @@ stretch_mode = 5
 [node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Direction" unique_id=885852732 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
 [node name="Highlighted" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1085052320]
 texture_filter = 2
-custom_minimum_size = Vector2(0, 636)
+custom_minimum_size = Vector2(0, 420.14545)
 layout_mode = 2
 texture = ExtResource("10_als4x")
 expand_mode = 3
@@ -270,13 +328,13 @@ stretch_mode = 5
 [node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Highlighted" unique_id=1119232462 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
 [node name="Completed" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1709913068]
 texture_filter = 2
-custom_minimum_size = Vector2(0, 636)
+custom_minimum_size = Vector2(0, 420.14545)
 layout_mode = 2
 texture = ExtResource("11_4xejo")
 expand_mode = 3
@@ -285,13 +343,13 @@ stretch_mode = 5
 [node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Completed" unique_id=483165877 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
 [node name="Review" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=413683512]
 texture_filter = 2
-custom_minimum_size = Vector2(0, 636)
+custom_minimum_size = Vector2(0, 420.14545)
 layout_mode = 2
 texture = ExtResource("12_pysfq")
 expand_mode = 3
@@ -300,7 +358,22 @@ stretch_mode = 5
 [node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Review" unique_id=817598382 node_paths=PackedStringArray("target", "reference")]
 script = ExtResource("3_hfhn8")
 target = NodePath("..")
-reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/Expert3DView")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Fullscreen" type="TextureRect" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1900136815]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 420.14545)
+layout_mode = 2
+texture = ExtResource("13_pysfq")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="GalleryAreaContainer/GalleryContainer/VoiceCommandsGalleryArea/VoiceCommandsGalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Fullscreen" unique_id=1527972867 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_hfhn8")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../Expert3DViewContainer/Expert3DViewFrame/MarginContainer/Expert3DView")
 limit_set_flags = 2
 metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
@@ -332,14 +405,78 @@ mouse_filter = 2
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme_type_variation = &"TextSmall"
-text = "Experts can use Speech Recognition to highlight buttons and objects on the Novice's screen.
+text = "Expert's Voice Commands make Buttons on the Novice's screen Blink
 (Design by Elijah Emickelson)"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Spacing2" type="Control" parent="." unique_id=916412602]
-custom_minimum_size = Vector2(0, 20)
+[node name="VoiceCommandsDescription" type="Label" parent="." unique_id=724687922]
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
+theme_type_variation = &"TextNormal"
+text = "With this interface,
+an expert directs a novice like in a phone call.
+
+
+The app automatically transcribes these directions,
+and searches for relevant key phrases.
+In the example above, \"Add Collision\" was detected.
+
+
+Once the keyphrase is encountered, the app highlights
+the transcript on expert's phone,
+and the respective input sequence on the novice's Blender instance.
+
+
+Finally, once the novice finishes the instruction,
+the expert is clearly notified of the fact,
+so that they can both move on to the next step.
+
+
+To refine our design, we additionally added:
+
+Logs on how fast the novice did the instruction
+so that their performance can be assessed
+
+The ability to zoom into the novice's screen
+so the expert can view the workspace more clearly"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacing4" type="Control" parent="." unique_id=1165242305]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=1161451197]
+layout_mode = 2
+
+[node name="Spacing5" type="Control" parent="." unique_id=730630342]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="IndependentCameraTitle" type="RichTextLabel" parent="." unique_id=688366271]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=22]Independent Camera[/font_size][/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="IndependentCameraJustification" type="Label" parent="." unique_id=498315476]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_type_variation = &"TextNormal"
+text = "Another thing we must consider for 3D scenes is that
+the novice's camera rarely provides a clear view of their working scene.
+
+Thus, our design must crucially allow for the expert to navigate the 3D workspace,
+independently of how the novice's camera is positioned.
+
+For this purpose, we opted for an interface similar to that of Blender."
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Expert3DViewContainer" type="HBoxContainer" parent="." unique_id=768026271]
 layout_mode = 2
@@ -352,7 +489,7 @@ size_flags_stretch_ratio = 0.05
 mouse_filter = 2
 
 [node name="Expert3DViewFrame" type="PanelContainer" parent="Expert3DViewContainer" unique_id=1558297476]
-custom_maximum_size = Vector2(720, -1)
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -360,7 +497,11 @@ size_flags_stretch_ratio = 0.9
 mouse_filter = 2
 theme_type_variation = &"DecorationPanel"
 
-[node name="Expert3DView" type="TextureRect" parent="Expert3DViewContainer/Expert3DViewFrame" unique_id=212482900]
+[node name="MarginContainer" type="MarginContainer" parent="Expert3DViewContainer/Expert3DViewFrame" unique_id=733353561]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Expert3DView" type="TextureRect" parent="Expert3DViewContainer/Expert3DViewFrame/MarginContainer" unique_id=212482900]
 texture_filter = 2
 layout_mode = 2
 mouse_filter = 2
@@ -378,20 +519,46 @@ mouse_filter = 2
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme_type_variation = &"TextSmall"
-text = "Experts can use AR Camera to view the Novice's workspace and annotate objects by
-moving their phone, or by swiping on the screen.
+text = "Experts can independently Move the Camera and Annotate Objects
 (Design by Tuan Anh Nguyen)"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="IndependentCameraDescription" type="Label" parent="." unique_id=1607197448]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_type_variation = &"TextNormal"
+text = "Similar to existing Mobile CAD softwares,
+the navigation controls can accept touch gestures.
+
+
+Considering people's tendency to move around to get better views,
+
+we additionally designed the app to
+detect physical motions of the expert's phone
+and reflect that motion in the 3D view,
+
+so that the expert can examine the scene as naturally as if it were a real object."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacing6" type="Control" parent="." unique_id=1318369718]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="." unique_id=169339413]
+layout_mode = 2
+
+[node name="Spacing7" type="Control" parent="." unique_id=941238238]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="LinkToDesign" type="RichTextLabel" parent="." unique_id=1553525546]
 layout_mode = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
-text = "
-
-Link to Full Design:
-[url]https://www.figma.com/design/yKkijyM717mSJmxqV1yUqT/CPSC581-Demo---Shared[/url]
+text = "Link to Full Design:
+[color=#5ce65c][url=\"https://www.figma.com/design/yKkijyM717mSJmxqV1yUqT\"]https://www.figma.com/design/yKkijyM717mSJmxqV1yUqT[/url][/color]
 
 "
 fit_content = true
