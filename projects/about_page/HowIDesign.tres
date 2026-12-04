@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ProjectItemInfo" format=3 uid="uid://ul2b4fkd1vlb"]
+
+[ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="1_gk1gq"]
+[ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="2_1pmum"]
+
+[resource]
+script = ExtResource("2_1pmum")
+item_displayed_name = "How I Design"
+icon_path = &"res://themes/art/character/animated/MyoTalk.tres"
+tooltip = "My design philosophy, and processes.
+
+My shortcomings, and lessons learned."
+comment = "I hope this reads as a sign
+for [i]you[/i] to be confident in your design, too!
+
+Afterall,
+even someone like me managed to do all of this~"
+content_scene_path = &"res://projects/about_page/HowIDesign/HowIDesign.tscn"
+tooltip_texture = ExtResource("1_gk1gq")
+comment_texture = ExtResource("1_gk1gq")
+metadata/_custom_type_script = "uid://c8c6e2jow3tnw"
