@@ -47,11 +47,11 @@ func get_icon_color() -> Color:
     if disabled:
         return get_theme_color(&"icon_disabled_color")
     elif is_hovered():
-        if pressed:
+        if button_pressed:
             return get_theme_color(&"icon_hover_pressed_color")
         else:
             return get_theme_color(&"icon_hover_color")
-    elif pressed:
+    elif button_pressed:
         return get_theme_color(&"icon_pressed_color")
     elif has_focus():
         return get_theme_color(&"icon_focus_color")
