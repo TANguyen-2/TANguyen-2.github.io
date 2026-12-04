@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dww17ilp3gt75"]
 
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_acvvm"]
+[ext_resource type="Texture2D" uid="uid://kf2unkykn845" path="res://projects/programs/PressTheAnimal/AnimalPictures/penguin.png" id="4_55lt7"]
+[ext_resource type="Texture2D" uid="uid://dj12q8uii6wjd" path="res://projects/programs/PressTheAnimal/AnimalPictures/raccoon.png" id="4_acvvm"]
 [ext_resource type="Texture2D" uid="uid://j7ndvbiqfy0m" path="res://projects/programs/PressTheAnimal/Titlescreen.png" id="4_epbqt"]
+[ext_resource type="Texture2D" uid="uid://lodmg8tu4o6k" path="res://projects/programs/PressTheAnimal/AnimalPictures/dog.png" id="4_p8l0r"]
 [ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="5_33kor"]
 
 [node name="ContentContainer" type="VBoxContainer" unique_id=1085138230]
@@ -15,7 +18,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_acvvm")
 theme_override_constants/separation = 10
-metadata/_edit_horizontal_guides_ = [145.0, 110.0]
+metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
 
 [node name="Title" type="Label" parent="." unique_id=2049346465]
 layout_mode = 2
@@ -43,7 +46,7 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="Blurb" type="Label" parent="." unique_id=1168806302]
-custom_minimum_size = Vector2(10, 0)
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_type_variation = &"TextSmall"
 text = "A simple game of Simon-Says.
@@ -51,33 +54,141 @@ Limited to have exactly 3 Buttons."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Description" type="Label" parent="." unique_id=1364690189]
-custom_minimum_size = Vector2(10, 0)
+[node name="Spacing1" type="Control" parent="." unique_id=965769927]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-theme_type_variation = &"TextNormal"
-text = "
-Rules:
-Click on the Specified Animal before the Timer runs out for each round.
-Clicking on the Wrong Animal can result in a Penalty to the remaining time.
 
+[node name="Rules" type="RichTextLabel" parent="." unique_id=1793251013]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=22]Rules:[/font_size][/b]
+Tap the Specified Animal before the Timer runs out.
 
+Tapping the Wrong Animal can give you a Time Penalty.
+
+Earn points by tapping the Correct Animals quickly.
+
+Earn enough points, and you might get some special GIFs~
+
+But be careful!
 Each Animal has a Unique Behaviour:
-PENGUIN
-Falls asleep if not interacted with.
-The screen darkens when it sleeps.
-Clicking on it while it is asleep will not result in a penalty.
-
-RACCOON
-Swaps place with another animal on rounds when it must be clicked.
-
-DOG
-May sneeze when clicked on.
-Each sneeze hides other animals in fur.
 "
+fit_content = true
 horizontal_alignment = 1
-autowrap_mode = 2
+
+[node name="Spacing2" type="Control" parent="." unique_id=2094721418]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="RaccoonInfoContainer" type="HFlowContainer" parent="." unique_id=276598844]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="RaccoonInfoContainer" unique_id=491272899]
+custom_minimum_size = Vector2(117.333, 176)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_acvvm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="RaccoonInfoContainer" unique_id=1713564392]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]THE RACCOON:[/font_size][/b]
+A mischievous mammal with no patience.
+
+The Raccoon will swap place with another Animal
+if it is not tapped on quickly enough in its turn.
+
+During the swap,
+both Animals are rendered uninteractible."
+fit_content = true
+
+[node name="Spacing3" type="Control" parent="." unique_id=23023443]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="PenguinInfoContainer" type="HFlowContainer" parent="." unique_id=2104326736]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="PenguinInfoContainer" unique_id=1271499587]
+custom_minimum_size = Vector2(117.333, 176)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_55lt7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="PenguinInfoContainer" unique_id=1533463951]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]THE PENGUIN:[/font_size][/b]
+A sleepless flightless bird.
+
+The Penguin will fall asleep if it is not
+tapped on for a long enough period of time.
+
+When asleep, it will turn of the lights,
+making instructions and timer unreadable.
+
+It can be awoken with a tap, without Penalty."
+fit_content = true
+
+[node name="Spacing4" type="Control" parent="." unique_id=1540003879]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="DogInfoContainer" type="HFlowContainer" parent="." unique_id=1400550671]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="DogInfoContainer" unique_id=819345209]
+custom_minimum_size = Vector2(117.333, 176)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_p8l0r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="DogInfoContainer" unique_id=1377713444]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=20]THE DOG:[/font_size][/b]
+A hairy creature with an even runnier nose.
+
+Whenever you touch him,
+he might let out a huge sneeze,
+and cover every other animal in fur.
+
+This fur pile can be removed with a tap,
+though it may result in a Penalty
+if there is an incorrect Animal underneath."
+fit_content = true
+
+[node name="Spacing5" type="Control" parent="." unique_id=697197408]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="LinkToGame" type="RichTextLabel" parent="." unique_id=1943158038]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
@@ -91,3 +202,124 @@ scroll_active = false
 horizontal_alignment = 1
 drag_and_drop_selection_enabled = false
 script = ExtResource("5_33kor")
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=2088848154]
+layout_mode = 2
+
+[node name="Spacing6" type="Control" parent="." unique_id=1685826929]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="DesignersComment" type="RichTextLabel" parent="." unique_id=976839394]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b][font_size=22]Designer's Comments:[/font_size][/b]
+With the constraint of only 3 buttons,
+we needed each Animal to be as unique as possible,
+so that each challenges a different playstyle
+in a distinct (and possibly ironic) way.
+
+
+With the theme of the game being button-pressing,
+we wanted every interaction to encourage
+the player to tap quicker and more frequently.
+
+------------------------------------------------------
+
+And so, the first design was the Raccoon.
+
+It has the simple mechanic of swapping places
+if it is not tapped on in time.
+
+Initially, I had planned for it to be a bit reactive,
+swapping spots after being hovered over for a second.
+
+Sadly, this was incompatible for touchscreen devices.
+
+Thus, the Raccoon's behaviour was triggered
+after a certain amount of time has passed
+after a player is instructed to tap on it instead.
+
+
+This sends a similar message
+that the player must be quick,
+
+without needing to rely on any features
+exclusive to any platform.
+
+------------------------------------------------------
+
+Second was the Penguin,
+requiring the player to make an extra tap.
+(every once in a while, anyways)
+
+Though it is often frowned upon
+for developers to roll with their first idea,
+
+this mechanism was a perfect fit
+for encouraging a more active playstyle.
+
+
+The difficulties in designing the Penguin
+was in terms of its arts.
+
+(More on that in the 3D Models category.)
+
+------------------------------------------------------
+
+Finally was the Dog.
+
+Between the Raccoon and the Penguin,
+We had no idea what challenges the Dog should pose.
+
+Our first prototype was that
+it would cover others in fur piles every few seconds.
+
+This, however, made its trigger mechanism too similar to that of the penguin.
+
+Thus, I opted to make the sneeze activate on tapping.
+
+That way, the animals form a trio of punishments:
+
+- The Raccoon for a low speed of slow inreaction.
+
+- The Penguin for a lack of interactions.
+
+- The Dog for an excess of interactions.
+
+
+Another issue with the initial design was that
+the fur pile could be destroyed without penalty,
+even if the animal beneath it was incorrect.
+
+This effectively makes the Dog a more passive Penguin
+in terms of the challenge it poses to its playstyle.
+
+And so, though an annoying behaviour,
+we re-added the penalty to destroying the fur pile.
+
+
+The result is an Animal that
+punishes you for an excess of interactions,
+and exaggerates that behaviour to a further extreme:
+
+If you trigger its special interaction,
+you had better tap on more Animals at a faster speed,
+so that the penalty won't be enough for a gameover!
+
+------------------------------------------------------
+
+
+With all of these designs combined,
+the 3 Animals provide challenges for
+as many playstyles as possible,
+so that everyone can enjoy their shenanigans :D
+
+[font_size=12]Even Mobile-only Gamers,
+because this was designed with touchscreen compatibility ;)[/font_size]
+
+"
+fit_content = true
+horizontal_alignment = 1
