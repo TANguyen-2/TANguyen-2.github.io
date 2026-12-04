@@ -143,6 +143,16 @@ text = "[b][font_size=22]Design Process:[/font_size][/b]"
 fit_content = true
 horizontal_alignment = 1
 
+[node name="BlockoutSubTitle" type="RichTextLabel" parent="." unique_id=1141757047]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=20]BLOCKING OUT:[/font_size][/b]"
+fit_content = true
+horizontal_alignment = 1
+
 [node name="BlockoutGalleryAreaContainer" type="HBoxContainer" parent="." unique_id=815223158]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -348,9 +358,8 @@ mouse_filter = 2
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 mouse_filter = 2
-bbcode_enabled = true
-text = "[b][font_size=20]BLOCKING OUT:[/font_size][/b]
-The first stage of the design was translating various 2D references into a rough 3D silhouette.
+text = "The first stage of the design was
+translating various 2D references into a rough 3D silhouette.
 
 
 This involved a mix of:
@@ -365,6 +374,16 @@ horizontal_alignment = 1
 [node name="Spacing4" type="Control" parent="." unique_id=1709575904]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[node name="FirstDraftSubTitle" type="RichTextLabel" parent="." unique_id=105801068]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b][font_size=20]FIRST DRAFT:[/font_size][/b]"
+fit_content = true
+horizontal_alignment = 1
 
 [node name="DraftGalleryAreaContainer" type="HBoxContainer" parent="." unique_id=1319755401]
 layout_mode = 2
@@ -601,9 +620,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 mouse_filter = 2
-bbcode_enabled = true
-text = "[b][font_size=20]FIRST DRAFT:[/font_size][/b]
-To ensure that I am on the right track,
+text = "To ensure that I am on the right track,
 I prioritised the most prominent features
 while ignoring small details such as teeth, eyelashes, eyeballs, etc.
 

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_7rsd5")
-item_displayed_name = "Press the Aniaml"
+item_displayed_name = "Press the Animal"
 icon_path = &"res://projects/3d_models/PressTheAnimal/Icon.png"
 tooltip = "Models I made to represent the developers of
 the Programming project with the same name.

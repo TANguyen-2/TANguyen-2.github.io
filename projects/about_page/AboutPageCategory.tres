@@ -3,27 +3,23 @@
 [ext_resource type="Texture2D" uid="uid://dv1ory4cycn3j" path="res://themes/art/character/animated/MyoNeutral.tres" id="1_qenqt"]
 [ext_resource type="Script" uid="uid://c8c6e2jow3tnw" path="res://scripts/content_panel/ProjectItemInfo.gd" id="1_y7fgo"]
 [ext_resource type="Resource" uid="uid://bj8nyqgq1id82" path="res://projects/about_page/Credits.tres" id="2_bftvg"]
-[ext_resource type="Resource" uid="uid://ul2b4fkd1vlb" path="res://projects/about_page/AboutMe.tres" id="3_qenqt"]
 [ext_resource type="Script" uid="uid://cne3j2n4nqw54" path="res://scripts/content_panel/ProjectCategoryInfo.gd" id="4_ke014"]
+[ext_resource type="Resource" uid="uid://ul2b4fkd1vlb" path="res://projects/about_page/HowIDesign.tres" id="4_qenqt"]
 [ext_resource type="Texture2D" uid="uid://bsddqlw5fhdd4" path="res://themes/art/character/animated/MyoHappy.tres" id="6_qenqt"]
 
 [resource]
 script = ExtResource("4_ke014")
-projects = Array[ExtResource("1_y7fgo")]([ExtResource("2_bftvg"), ExtResource("3_qenqt")])
+projects = Array[ExtResource("1_y7fgo")]([ExtResource("2_bftvg"), ExtResource("4_qenqt")])
 tooltip = "Credits for resources used.
 (Always credit your sources!)
 
-...
-And other unimportant personal topics."
+
+And how I do things.
+(Always keep notes of your work!)"
 comment = "[u]You are currently viewing:[/u]
 - Credits for resources used.
-- Why I made this website.
-- Uh... etc.
-
-I really have no idea.
-
-To be entirely honest,
-I just needed somewhere to put the credits :p"
+- How I do my work.
+- Other personal statements (coming soon)"
 tooltip_texture = ExtResource("6_qenqt")
 comment_texture = ExtResource("1_qenqt")
 metadata/_custom_type_script = "uid://cne3j2n4nqw54"
