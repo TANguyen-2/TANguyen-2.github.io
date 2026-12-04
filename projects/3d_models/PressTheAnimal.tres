@@ -24,7 +24,7 @@ Still, I love how they turned out very much!
 The Raccoon represents me.
 The Penguin represents [color=#5ce65c][url=\"https://github.com/emickelson1/\"]Elijah Emickelson[/url][/color].
 And the Dog represents [color=#5ce65c][url=\"https://github.com/Stupifying\"]Rico Manalastas[/url][/color]."
-content_scene_path = &"res://scenes/main_panel/templates/EmptyProjectContentPage.tscn"
+content_scene_path = &"res://projects/3d_models/PressTheAnimal/PressTheAnimal.tscn"
 tooltip_texture = ExtResource("3_3w1un")
 comment_texture = ExtResource("1_xx1ux")
 metadata/_custom_type_script = "uid://c8c6e2jow3tnw"
