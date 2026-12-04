@@ -897,10 +897,11 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_type_variation = &"DecorationPanel"
 
-[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
+[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_scroll", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
 script = ExtResource("19_i5t1e")
 content_panel = NodePath("../../ContentPanel/ContentControlArea")
 project_content_panel = NodePath("..")
+project_content_scroll = NodePath("../ProjectContentContainer/ProjectContentScroller")
 project_content_panel_close_button = NodePath("../ProjectContentContainer/CloseButton")
 project_content_container = NodePath("../ProjectContentContainer/ProjectContentScroller/ProjectContentContainer")
 transition_duration = 0.25
