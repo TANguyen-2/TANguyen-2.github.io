@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_0i2f5")
 item_displayed_name = "Credits"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+icon_path = &"res://themes/art/GodotIcon.png"
 tooltip = "All the resources involved in making this page."
 comment = "Font (Cascadia Mono) by:
 [color=#5ce65c][url=https://fonts.google.com/specimen/Cascadia+Mono/license]Microsoft Corporation[/url][/color]

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_bdah7")
 item_displayed_name = "Talk-E"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+icon_path = &"res://projects/programs/TalkE/Icon.png"
 tooltip = "A Physical Speech Moderation device.
 
 It listens for profanities/political topics

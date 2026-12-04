@@ -8,7 +8,7 @@
 script = ExtResource("1_0d7tv")
 item_displayed_name = "Fanart:
 Zephyr"
-icon_path = &"res://themes/sprites/GodotIcon.png"
+icon_path = &"res://projects/3d_models/FanartZephyr/Icon.png"
 tooltip = "An (Incomplete) Rigged 3D Model of Zephyr.
 
 Based on the 2D character created by [color=#5ce65c][url=\"https://www.tiktok.com/@fereth_\"]fereth_art[/url][/color].
