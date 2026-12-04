@@ -22,7 +22,7 @@ metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
 
 [node name="Title" type="Label" parent="." unique_id=2049346465]
 layout_mode = 2
-theme_type_variation = &"TextHeaderSmall"
+theme_type_variation = &"TextHeaderMedium"
 text = "Press the Animal"
 horizontal_alignment = 1
 
@@ -111,6 +111,7 @@ if it is not tapped on quickly enough in its turn.
 During the swap,
 both Animals are rendered uninteractible."
 fit_content = true
+vertical_alignment = 1
 
 [node name="Spacing3" type="Control" parent="." unique_id=23023443]
 custom_minimum_size = Vector2(0, 10)
@@ -147,6 +148,7 @@ making instructions and timer unreadable.
 
 It can be awoken with a tap, without Penalty."
 fit_content = true
+vertical_alignment = 1
 
 [node name="Spacing4" type="Control" parent="." unique_id=1540003879]
 custom_minimum_size = Vector2(0, 10)
@@ -182,6 +184,7 @@ This fur pile can be removed with a tap,
 though it may result in a Penalty
 if there is an incorrect Animal underneath."
 fit_content = true
+vertical_alignment = 1
 
 [node name="Spacing5" type="Control" parent="." unique_id=697197408]
 custom_minimum_size = Vector2(0, 10)
