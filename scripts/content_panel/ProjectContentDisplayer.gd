@@ -5,7 +5,6 @@ class_name ProjectContentDisplayer
 @export var content_panel: Control
 
 @export var project_content_panel: Control
-@export var project_content_scroll: ScrollContainer
 @export var project_content_panel_close_button: Button:
     set(value):
         if project_content_panel_close_button != value:
@@ -78,7 +77,6 @@ func _process(_delta: float) -> void:
 
 func on_display_animation_started() -> void:
     project_content_panel_close_button.disabled = true
-    project_content_panel.show()
     project_content_panel.offset_transform_scale = Vector2.ZERO
     content_panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
     content_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
@@ -86,22 +84,20 @@ func on_display_animation_started() -> void:
 
 func on_display_animation_finished() -> void:
     project_content_panel_close_button.disabled = false
-    content_panel.hide()
+    project_content_panel.offset_transform_scale = Vector2(1, 1)
+    project_content_panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+    project_content_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
     pass
 
 func on_hide_animation_started() -> void:
+    project_content_panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+    project_content_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
     project_content_panel_close_button.disabled = true
-    content_panel.show()
     pass
 
 func on_hide_animation_finished() -> void:
     project_content_panel_close_button.disabled = true
-    project_content_panel.hide()
-    project_content_panel.offset_transform_scale = Vector2(1, 1)
-    if project_content_scroll:
-        project_content_scroll.scroll_horizontal = 0
-        project_content_scroll.scroll_vertical = 0
-        pass
+    project_content_panel.offset_transform_scale = Vector2.ZERO
     current_project_info = null
     if current_content:
         current_content.queue_free()

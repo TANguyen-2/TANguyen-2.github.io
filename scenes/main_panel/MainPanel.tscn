@@ -892,16 +892,17 @@ point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
 point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
 
 [node name="ProjectContentPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer" unique_id=964453799]
-visible = false
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
 theme_type_variation = &"DecorationPanel"
 
-[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_scroll", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
+[node name="ProjectContentDisplayer" type="Node" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel" unique_id=1465636332 node_paths=PackedStringArray("content_panel", "project_content_panel", "project_content_panel_close_button", "project_content_container") groups=["ProjectItemListeners"]]
 script = ExtResource("19_i5t1e")
 content_panel = NodePath("../../ContentPanel/ContentControlArea")
 project_content_panel = NodePath("..")
-project_content_scroll = NodePath("../ProjectContentContainer/ProjectContentScroller")
 project_content_panel_close_button = NodePath("../ProjectContentContainer/CloseButton")
 project_content_container = NodePath("../ProjectContentContainer/ProjectContentScroller/ProjectContentContainer")
 transition_duration = 0.25
@@ -912,6 +913,7 @@ mouse_filter = 0
 mouse_force_pass_scroll_events = false
 
 [node name="ProjectContentScroller" type="ScrollContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ProjectContentPanel/ProjectContentContainer" unique_id=1609145233]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
