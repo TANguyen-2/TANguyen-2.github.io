@@ -37,6 +37,7 @@ horizontal_alignment = 1
 
 [node name="TitlescreenContainer" type="HBoxContainer" parent="." unique_id=529692968]
 layout_mode = 2
+mouse_filter = 2
 alignment = 1
 
 [node name="TitlescreenFrame" type="PanelContainer" parent="TitlescreenContainer" unique_id=2013224416]
@@ -50,6 +51,7 @@ theme_type_variation = &"DecorationPanel"
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="TitlescreenContainer/TitlescreenFrame" unique_id=1976416498]
 custom_minimum_size = Vector2(0, 440)
 layout_mode = 2
+mouse_filter = 2
 ratio = 1.5
 stretch_mode = 0
 
@@ -62,6 +64,7 @@ metadata/_custom_type_script = "uid://5yv0v21se6wf"
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="TitlescreenContainer/TitlescreenFrame/AspectRatioContainer" unique_id=1076989206]
 layout_mode = 2
+mouse_filter = 2
 stream = ExtResource("3_bas0o")
 autoplay = true
 expand = true
@@ -124,6 +127,7 @@ theme_type_variation = &"DecorationPanel_HBox"
 
 [node name="MarginContainer" type="MarginContainer" parent="Spacing3/PictureContainerSizeRef" unique_id=993201614]
 layout_mode = 2
+mouse_filter = 2
 theme_type_variation = &"ContentClipContainer"
 
 [node name="PictureSizeRef" type="TextureRect" parent="Spacing3/PictureContainerSizeRef/MarginContainer" unique_id=1037657898]
