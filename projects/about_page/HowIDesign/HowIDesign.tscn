@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://cvnjj2po0agdx"]
 
 [ext_resource type="Theme" uid="uid://bupq53g1myco8" path="res://themes/MainTheme.tres" id="1_hfnmh"]
-[ext_resource type="Texture2D" uid="uid://duljxcqdbla7e" path="res://projects/3d_models/PressTheAnimal/Icon.png" id="2_4lpq2"]
-[ext_resource type="VideoStream" uid="uid://bflcamck0puia" path="res://projects/3d_models/PressTheAnimal/Animations/RaccoonMove.ogv" id="3_cuwod"]
-[ext_resource type="VideoStream" uid="uid://dpxp222dkj04s" path="res://projects/3d_models/PressTheAnimal/Animations/PenguinSleep.ogv" id="4_yqaf8"]
-[ext_resource type="VideoStream" uid="uid://d4mkqag6j61e2" path="res://projects/3d_models/PressTheAnimal/Animations/DogSneezeWithWiggle.ogv" id="5_3hvw0"]
-[ext_resource type="Script" uid="uid://cu4vqlv5by7ye" path="res://scripts/gui/input_processing/OpenMetaLink.gd" id="6_nj2f6"]
+[ext_resource type="Texture2D" uid="uid://bsrdyhumelbr4" path="res://projects/about_page/HowIDesign/Images/CompatibilityDesktop.png" id="2_1myvx"]
+[ext_resource type="Texture2D" uid="uid://d1u8hsfk184kt" path="res://projects/about_page/HowIDesign/Images/CompatibilityMobile.jpg" id="3_1o3ma"]
+[ext_resource type="Script" uid="uid://5yv0v21se6wf" path="res://scripts/gui/container_sizing/DynamicCustomSizeLimiter.gd" id="3_yqaf8"]
+[ext_resource type="Script" uid="uid://dgduxvncq4n1e" path="res://scripts/gui/PolylineTextureButton.gd" id="4_3hvw0"]
+[ext_resource type="Script" uid="uid://b1yi07ff0nct3" path="res://scripts/gui/paged_container/PagedContainerScroller.gd" id="5_nj2f6"]
+[ext_resource type="Script" uid="uid://c7khl8a114qjd" path="res://scripts/gui/paged_container/PagedContainer.gd" id="6_4wgto"]
+[ext_resource type="Resource" uid="uid://c4xu64ocur3m0" path="res://scenes/main_panel/templates/DummyContainerChildPool.tres" id="7_57lci"]
+[ext_resource type="VideoStream" uid="uid://6rpg3agjibr6" path="res://projects/about_page/HowIDesign/Images/PortfolioZoomDemo.ogv" id="9_nj2f6"]
+[ext_resource type="Texture2D" uid="uid://cedecjq4gv1vb" path="res://projects/about_page/HowIDesign/Images/Sketches.png" id="10_3hvw0"]
+[ext_resource type="Texture2D" uid="uid://dto3s826l4yli" path="res://projects/about_page/HowIDesign/Images/Wireframe.png" id="11_nj2f6"]
 
 [node name="ContentContainer" type="VBoxContainer" unique_id=1085138230]
 texture_filter = 1
@@ -23,35 +28,8 @@ metadata/_edit_horizontal_guides_ = [145.0, 110.0, 691.0]
 [node name="Title" type="Label" parent="." unique_id=2049346465]
 layout_mode = 2
 theme_type_variation = &"TextHeaderMedium"
-text = "Press the Animal"
+text = "How I Design"
 horizontal_alignment = 1
-
-[node name="TitlescreenContainer" type="HBoxContainer" parent="." unique_id=529692968]
-layout_mode = 2
-alignment = 1
-
-[node name="TitlescreenFrame" type="PanelContainer" parent="TitlescreenContainer" unique_id=2013224416]
-custom_maximum_size = Vector2(256, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-theme_type_variation = &"DecorationPanel"
-
-[node name="Titlescreen" type="TextureRect" parent="TitlescreenContainer/TitlescreenFrame" unique_id=1361671565]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("2_4lpq2")
-expand_mode = 5
-stretch_mode = 5
-
-[node name="Blurb" type="Label" parent="." unique_id=1168806302]
-custom_minimum_size = Vector2(500, 0)
-layout_mode = 2
-theme_type_variation = &"TextSmall"
-text = "3 Animal Models & their Design Process"
-horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="Spacing1" type="Control" parent="." unique_id=965769927]
 custom_minimum_size = Vector2(0, 10)
@@ -62,12 +40,45 @@ custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"RichTextNormal"
-bbcode_enabled = true
-text = "This page documents the design of the 3 Animals from
-the Press The Animal programming project.
+text = "In short, this entire portfolio page
+is a microcosm of my design style.
 
-Due to a shortage of time,
-the content here is currently a placeholder."
+In this post, I will provide a walkthrough of the design processes
+for this page (and relevant projects) to more explicitly explain myself."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TitlescreenContainer" type="HBoxContainer" parent="." unique_id=529692968]
+layout_mode = 2
+alignment = 1
+
+[node name="TitlescreenFrame" type="PanelContainer" parent="TitlescreenContainer" unique_id=2013224416]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="Description" type="RichTextLabel" parent="TitlescreenContainer/TitlescreenFrame" unique_id=2000550023]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Note:[/b]
+
+For this post, these boxes contain
+relevant examples for my explanations.
+
+These can be anything
+from images and videos
+to texts and snarky comments.
+
+You need not read them all.
+
+If you have full trust in my words,
+you can just treat these like decorations."
 fit_content = true
 horizontal_alignment = 1
 
@@ -75,245 +86,1403 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="RaccoonInfoContainer" type="HFlowContainer" parent="." unique_id=276598844]
+[node name="HSeparator1" type="HSeparator" parent="." unique_id=2088848154]
 layout_mode = 2
-theme_override_constants/h_separation = 10
-alignment = 1
-
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="RaccoonInfoContainer" unique_id=1019261523]
-custom_minimum_size = Vector2(117.333, 176)
-layout_mode = 2
-stream = ExtResource("3_cuwod")
-autoplay = true
-expand = true
-loop = true
-
-[node name="Description" type="RichTextLabel" parent="RaccoonInfoContainer" unique_id=1713564392]
-custom_minimum_size = Vector2(500, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_filter = 2
-bbcode_enabled = true
-text = "[b][font_size=20]THE RACCOON:[/font_size][/b]
-A mischievous mammal with no patience.
-
-The Raccoon will swap place with another Animal
-if it is not tapped on quickly enough in its turn.
-
-During the swap,
-both Animals are rendered uninteractible."
-fit_content = true
-vertical_alignment = 1
 
 [node name="Spacing3" type="Control" parent="." unique_id=23023443]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="PenguinInfoContainer" type="HFlowContainer" parent="." unique_id=2104326736]
+[node name="TextureContainerSizeRef" type="PanelContainer" parent="Spacing3" unique_id=1740652843]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel_HBox"
+
+[node name="MarginContainer" type="MarginContainer" parent="Spacing3/TextureContainerSizeRef" unique_id=639475100]
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/h_separation = 10
+mouse_filter = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="TextureSizeRef" type="TextureRect" parent="Spacing3/TextureContainerSizeRef/MarginContainer" unique_id=1665422631]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_1myvx")
+expand_mode = 5
+
+[node name="Phase0" type="VBoxContainer" parent="." unique_id=1252202458]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase0" unique_id=1709775824]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 0: THE PHILOSOPHIES[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase0" unique_id=1374693897]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "While you can argue that [color=8aa8e6]Design Philosophies[/color]
+are not absolutely necessary to start designing,
+
+A clearly defined set of [color=8aa8e6]Design Philosophies[/color]
+can help you determine
+which elements of design should be prioritised,
+and which values you wish to convey,
+
+Thus allowing your design to feel uniquely you.
+
+
+Thus, for this portfolio,
+I created a list of 5 philosophies to follow:
+
+
+[color=8aa8e6]1. Performance Compatibility[/color]
+My work must run on both desktop and mobile.
+
+This was what led me to forgo
+some convenient features of the game engine
+and make this portfolio a web-based \"game\"."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="BlockoutGalleryAreaContainer" type="HBoxContainer" parent="Phase0" unique_id=1055491309]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacing1" type="Control" parent="Phase0/BlockoutGalleryAreaContainer" unique_id=494422305]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="GalleryContainer" type="MarginContainer" parent="Phase0/BlockoutGalleryAreaContainer" unique_id=1101619169]
+custom_minimum_size = Vector2(0, 500)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer" unique_id=1592569740 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../GalleryArea/GalleryContainer")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="GalleryMaxRefContainer" type="HBoxContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer" unique_id=1842198314]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="PenguinInfoContainer" unique_id=1299361569]
-custom_minimum_size = Vector2(117.333, 176)
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1818211204]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
-stream = ExtResource("4_yqaf8")
-autoplay = true
-expand = true
-loop = true
-
-[node name="Description" type="RichTextLabel" parent="PenguinInfoContainer" unique_id=1533463951]
-custom_minimum_size = Vector2(500, 0)
-layout_mode = 2
-size_flags_horizontal = 0
+size_flags_stretch_ratio = 0.05
 mouse_filter = 2
-bbcode_enabled = true
-text = "[b][font_size=20]THE PENGUIN:[/font_size][/b]
-A sleepless flightless bird.
+ratio = 0.5
 
-The Penguin will fall asleep if he is not
-tapped on for a long enough period of time.
-
-When asleep, he will turn of the lights,
-making instructions and timer unreadable.
-
-He can be awoken with a tap, without Penalty."
-fit_content = true
-vertical_alignment = 1
-
-[node name="Spacing4" type="Control" parent="." unique_id=1540003879]
-custom_minimum_size = Vector2(0, 10)
+[node name="PicturesPanelMaxRef" type="Control" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1497059633]
+custom_maximum_size = Vector2(960, -1)
 layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="DogInfoContainer" type="HFlowContainer" parent="." unique_id=1400550671]
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryMaxRefContainer" unique_id=1022291154]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
-theme_override_constants/h_separation = 10
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+ratio = 0.5
+
+[node name="GalleryArea" type="Control" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer" unique_id=2036423299]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GalleryContainer" type="HBoxContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea" unique_id=177094850]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -145.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="DogInfoContainer" unique_id=1947394235]
-custom_minimum_size = Vector2(117.333, 176)
+[node name="PrevPictureSetButtonContainer" type="AspectRatioContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer" unique_id=1811302658]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
 layout_mode = 2
-stream = ExtResource("5_3hvw0")
-autoplay = true
-expand = true
-loop = true
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
 
-[node name="Description" type="RichTextLabel" parent="DogInfoContainer" unique_id=1377713444]
-custom_minimum_size = Vector2(500, 0)
+[node name="PrevPictureSetButton" type="Button" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PrevPictureSetButtonContainer" unique_id=952063430]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+offset_transform_enabled = true
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_3hvw0")
+point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
+point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
+
+[node name="PicturesPanel" type="PanelContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer" unique_id=1211907649]
+custom_maximum_size = Vector2(896, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DecorationPanel_HBox"
+
+[node name="DynamicCustomSizeLimiterX" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel" unique_id=604865213 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../../../../GalleryMaxRefContainer/PicturesPanelMaxRef")
+limit_set_flags = 4
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel" unique_id=618308831 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../../../../../../../Spacing3/TextureContainerSizeRef")
+limit_set_flags = 8
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="ContentClipContainer" type="MarginContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel" unique_id=1352898006]
+clip_contents = true
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="PagedContainerScroller" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=825995268 node_paths=PackedStringArray("paged_container", "prev_page_button", "next_page_button", "scroll_start_detection_area")]
+script = ExtResource("5_nj2f6")
+paged_container = NodePath("../PagedContainer")
+prev_page_button = NodePath("../../../PrevPictureSetButtonContainer/PrevPictureSetButton")
+next_page_button = NodePath("../../../NextPictureSetButtonContainer/NextPictureSetButton")
+scroll_start_detection_area = NodePath("../..")
+
+[node name="CategoriesPageContainerRef" type="HBoxContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=703837435]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CategoriesPageRef" type="FlowContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=436897723]
+custom_minimum_size = Vector2(676.46155, 456)
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+alignment = 1
+
+[node name="PagedContainer" type="Container" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer" unique_id=2003961867 node_paths=PackedStringArray("page_container_ref", "page_ref")]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+script = ExtResource("6_4wgto")
+page_container_ref = NodePath("../CategoriesPageContainerRef")
+page_ref = NodePath("../CategoriesPageRef")
+dummy_pool = ExtResource("7_57lci")
+metadata/_custom_type_script = "uid://c7khl8a114qjd"
+
+[node name="Desktop" type="TextureRect" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1363322166]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 456)
+layout_mode = 2
+texture = ExtResource("2_1myvx")
+expand_mode = 2
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Desktop" unique_id=1913299471 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../../Spacing3/TextureContainerSizeRef/MarginContainer/TextureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="Mobile" type="TextureRect" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer" unique_id=1913167611]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 456)
+layout_mode = 2
+texture = ExtResource("3_1o3ma")
+expand_mode = 3
+
+[node name="DynamicCustomSizeLimiterY" type="Node" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/PicturesPanel/ContentClipContainer/PagedContainer/Mobile" unique_id=1550754320 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../../../../../../../../../../Spacing3/TextureContainerSizeRef/MarginContainer/TextureSizeRef")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="NextPictureSetButtonContainer" type="AspectRatioContainer" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer" unique_id=1530159349]
+custom_minimum_size = Vector2(32, 64)
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+size_flags_stretch_ratio = 0.05
+ratio = 0.5
+
+[node name="NextPictureSetButton" type="Button" parent="Phase0/BlockoutGalleryAreaContainer/GalleryContainer/GalleryArea/GalleryContainer/NextPictureSetButtonContainer" unique_id=2052664137]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+theme_type_variation = &"IconButton"
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_3hvw0")
+point_anchors = PackedVector2Array(0, 0, 1, 0.5, 0, 1)
+point_offsets = PackedVector2Array(10, 10, -10, 0, 10, -10)
+
+[node name="Spacing2" type="Control" parent="Phase0/BlockoutGalleryAreaContainer" unique_id=10895614]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
 mouse_filter = 2
-bbcode_enabled = true
-text = "[b][font_size=20]THE DOG:[/font_size][/b]
-A hairy creature with an even runnier nose.
 
-Whenever you touch him,
-he might let out a huge sneeze,
-and cover every other animal in fur.
-
-This fur pile can be removed with a tap,
-though it may result in a Penalty
-if there is an incorrect Animal underneath."
-fit_content = true
-vertical_alignment = 1
-
-[node name="Spacing5" type="Control" parent="." unique_id=697197408]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
-[node name="LinkToGame" type="RichTextLabel" parent="." unique_id=1943158038]
+[node name="Description2" type="RichTextLabel" parent="Phase0" unique_id=888138543]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+mouse_filter = 2
 theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
 text = "
-Game Available At
-[color=#5ce65c][url]https://headfirstmissilecollider.itch.io/presstheanimal[/url][/color]
 
-"
+[color=8aa8e6]2. Accessibility[/color]
+If the design presents an unavoidable problem,
+it must provide an easy answer to affected users.
+
+For instance,
+if my portfolio has images that are too small,
+it must offer the users a way to zoom in on details."
 fit_content = true
-scroll_active = false
 horizontal_alignment = 1
-drag_and_drop_selection_enabled = false
-script = ExtResource("6_nj2f6")
 
-[node name="HSeparator" type="HSeparator" parent="." unique_id=2088848154]
+[node name="ZoomDemoContainer" type="HBoxContainer" parent="Phase0" unique_id=388912815]
 layout_mode = 2
+alignment = 1
 
-[node name="Spacing6" type="Control" parent="." unique_id=1685826929]
-custom_minimum_size = Vector2(0, 10)
+[node name="ZoomDemoFrame" type="PanelContainer" parent="Phase0/ZoomDemoContainer" unique_id=1364583418]
+custom_maximum_size = Vector2(720, -1)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
 
-[node name="DesignersComment" type="RichTextLabel" parent="." unique_id=976839394]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Phase0/ZoomDemoContainer/ZoomDemoFrame" unique_id=222728278]
+custom_minimum_size = Vector2(0, 534.3697)
+layout_mode = 2
+ratio = 1.2351
+stretch_mode = 0
+
+[node name="DynamicCustomSizeLimiter" type="Node" parent="Phase0/ZoomDemoContainer/ZoomDemoFrame/AspectRatioContainer" unique_id=987591889 node_paths=PackedStringArray("target", "reference")]
+script = ExtResource("3_yqaf8")
+target = NodePath("..")
+reference = NodePath("../VideoStreamPlayer")
+limit_set_flags = 2
+metadata/_custom_type_script = "uid://5yv0v21se6wf"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Phase0/ZoomDemoContainer/ZoomDemoFrame/AspectRatioContainer" unique_id=376475049]
+layout_mode = 2
+stream = ExtResource("9_nj2f6")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Description3" type="RichTextLabel" parent="Phase0" unique_id=519240974]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
 bbcode_enabled = true
-text = "[b][font_size=22]Designer's Comments:[/font_size][/b]
-With the constraint of only 3 buttons,
-we needed each Animal to be as unique as possible,
-so that each challenges a different playstyle
-in a distinct (and possibly ironic) way.
+text = "
+
+[color=8aa8e6]3. Highlight All Sources[/color]
+If a 3rd party resource has helped me greatly,
+I must present it in a way that lets the users appreciate its design.
+
+A citation is the bare minimum.
+
+An isolated mini-demo of how the resource was used is the ideal standard.
+
+Afterall, it is important to uplift the designers who have helped you."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Note3Container" type="HBoxContainer" parent="Phase0" unique_id=895242157]
+layout_mode = 2
+alignment = 1
+
+[node name="Note3Frame" type="PanelContainer" parent="Phase0/Note3Container" unique_id=331236397]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="Note3" type="RichTextLabel" parent="Phase0/Note3Container/Note3Frame" unique_id=1921652181]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Note:[/b]
+
+For an example of this principle,
+See the Credits post, and the Boot Splash."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description4" type="RichTextLabel" parent="Phase0" unique_id=31803513]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "
+
+[color=8aa8e6]4. Be Sincere[/color]
+The design must contain something
+that I would like to make and use.
+
+For a design to be enjoyable to other people,
+it must first be enjoyable to the author.
+
+This is why my portfolio contains fluff such as
+animated-sprites, screen-post-processing-effects, cursor-animations, etc."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Note4Container" type="HBoxContainer" parent="Phase0" unique_id=2102744598]
+layout_mode = 2
+alignment = 1
+
+[node name="Note4Frame" type="PanelContainer" parent="Phase0/Note4Container" unique_id=1965885635]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="Note4" type="RichTextLabel" parent="Phase0/Note4Container/Note4Frame" unique_id=418754964]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Note:[/b]
+
+Well, you are already looking at it, no?"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description5" type="RichTextLabel" parent="Phase0" unique_id=819297728]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "
+
+[color=8aa8e6]5. Keep it Cheap[/color]
+If a common element of the design
+[font_size=12](e.g.: button style)[/font_size]
+cannot be made in less than an hour, scrap it.
+
+Even if a project does not cost you money,
+it will still take time and effort.
+
+If you put too much effort into too many elements,
+you will either run out of time, or get burnt out."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Note5Container" type="HBoxContainer" parent="Phase0" unique_id=1316334448]
+layout_mode = 2
+alignment = 1
+
+[node name="Note5Frame" type="PanelContainer" parent="Phase0/Note5Container" unique_id=561195826]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="Note5" type="RichTextLabel" parent="Phase0/Note5Container/Note5Frame" unique_id=1541497472]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Note:[/b]
+
+Notice how each post
+follows a simple and generic template?"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing4" type="Control" parent="." unique_id=1458235458]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=1476492702]
+layout_mode = 2
+
+[node name="Spacing5" type="Control" parent="." unique_id=1007205394]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase1" type="VBoxContainer" parent="." unique_id=550423617]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase1" unique_id=1175167792]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 1: THE WISHLIST[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase1" unique_id=542012135]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "I believe at the core of every design
+is a list of things you wish for it to do.
+
+In the case of this portfolio,
+I wish to establish and document my methods as a [color=8aa8e6]game developer[/color].
+
+Additionally, it needs to showcase my growth as a [color=8aa8e6]designer[/color].
+
+These wishes eventually evolved into this layout,
+mimicking that of dialogue boxes and level menus,
+where each “item” is a small pamphlet of my projects."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing6" type="Control" parent="." unique_id=329644311]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="." unique_id=622951163]
+layout_mode = 2
+
+[node name="Spacing7" type="Control" parent="." unique_id=673956823]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase2" type="VBoxContainer" parent="." unique_id=1584346142]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase2" unique_id=1840182150]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 2: THE SKETCH[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase2" unique_id=422490869]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "This is, in my opinion,
+the most important phase of building any design,
+
+yet also the one I have historically glossed over.
 
 
-With the theme of the game being button-pressing,
-we wanted every interaction to encourage
-the player to tap quicker and more frequently.
+This portfolio is one of my best examples of how [color=8aa8e6]Divergent Sketches[/color]
+can help you greatly with being confident that you have a good design."
+fit_content = true
+horizontal_alignment = 1
 
-------------------------------------------------------
+[node name="SketchesContainer" type="HBoxContainer" parent="Phase2" unique_id=830558697]
+layout_mode = 2
+alignment = 1
 
-And so, the first design was the Raccoon.
+[node name="Spacing1" type="Control" parent="Phase2/SketchesContainer" unique_id=251483990]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
 
-It has the simple mechanic of swapping places
-if it is not tapped on in time.
+[node name="SketchesFrame" type="PanelContainer" parent="Phase2/SketchesContainer" unique_id=1864390191]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
 
-Initially, I had planned for it to be a bit reactive,
-swapping spots after being hovered over for a second.
+[node name="MarginContainer" type="MarginContainer" parent="Phase2/SketchesContainer/SketchesFrame" unique_id=953048670]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
 
-Sadly, this was incompatible for touchscreen devices.
+[node name="Sketches" type="TextureRect" parent="Phase2/SketchesContainer/SketchesFrame/MarginContainer" unique_id=1866520357]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_3hvw0")
+expand_mode = 5
+stretch_mode = 5
 
-Thus, the Raccoon's behaviour was triggered
-after a certain amount of time has passed
-after a player is instructed to tap on it instead.
+[node name="Spacing2" type="Control" parent="Phase2/SketchesContainer" unique_id=713659602]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
 
-
-This sends a similar message
-that the player must be quick,
-
-without needing to rely on any features
-exclusive to any platform.
-
-------------------------------------------------------
-
-Second was the Penguin,
-requiring the player to make an extra tap.
-(every once in a while, anyways)
-
-Though it is often frowned upon
-for developers to roll with their first idea,
-
-this mechanism was a perfect fit
-for encouraging a more active playstyle.
-
-
-The difficulties in designing the Penguin
-was in terms of its arts.
-
-(More on that in the 3D Models category.)
-
-------------------------------------------------------
-
-Finally was the Dog.
-
-Between the Raccoon and the Penguin,
-We had no idea what challenges the Dog should pose.
-
-Our first prototype was that
-it would cover others in fur piles every few seconds.
-
-This, however, made its trigger mechanism too similar to that of the penguin.
-
-Thus, I opted to make the sneeze activate on tapping.
-
-That way, the animals form a trio of punishments:
-
-- The Raccoon for a low speed of slow inreaction.
-
-- The Penguin for a lack of interactions.
-
-- The Dog for an excess of interactions.
+[node name="Description2" type="RichTextLabel" parent="Phase2" unique_id=544581595]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "With [color=8aa8e6]Sketching[/color], I can
+quickly assess different possible layout designs,
+and pick the best one from there,
+without building (and scrapping) a subpar design.
 
 
-Another issue with the initial design was that
-the fur pile could be destroyed without penalty,
-even if the animal beneath it was incorrect.
+Once a sketch has been chosen to expand upon,
+it may be useful to refine and digitize it using
+[color=8aa8e6]Wire-framing[/color]."
+fit_content = true
+horizontal_alignment = 1
 
-This effectively makes the Dog a more passive Penguin
-in terms of the challenge it poses to its playstyle.
+[node name="WireframeContainer" type="HBoxContainer" parent="Phase2" unique_id=62488858]
+layout_mode = 2
+alignment = 1
 
-And so, though an annoying behaviour,
-we re-added the penalty to destroying the fur pile.
+[node name="Spacing1" type="Control" parent="Phase2/WireframeContainer" unique_id=1828335602]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="WireframeFrame" type="PanelContainer" parent="Phase2/WireframeContainer" unique_id=1988234894]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase2/WireframeContainer/WireframeFrame" unique_id=1992371667]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Wireframe" type="TextureRect" parent="Phase2/WireframeContainer/WireframeFrame/MarginContainer" unique_id=1895189587]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_nj2f6")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Spacing2" type="Control" parent="Phase2/WireframeContainer" unique_id=1273671907]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Description3" type="RichTextLabel" parent="Phase2" unique_id=2012614448]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextSmall"
+bbcode_enabled = true
+text = "Notice how [color=8aa8e6]Wire-framing[/color] uses simple generic sprites.
+The point is not to make it look good, but to tell where everything is."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing8" type="Control" parent="." unique_id=1067627228]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator4" type="HSeparator" parent="." unique_id=2022270569]
+layout_mode = 2
+
+[node name="Spacing9" type="Control" parent="." unique_id=923559717]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase3" type="VBoxContainer" parent="." unique_id=310956437]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase3" unique_id=1123048008]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 3: THE DESIGN[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase3" unique_id=1514647437]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "Refining a sketch into a design is where
+most of my projects end up never finished.
+
+In this phase, it is often very tempting
+to start implementing your sketched ideas.
+
+However, every time I attempt to jump straight there
+alawys ends with a project too unwieldy to compelte.
 
 
-The result is an Animal that
-punishes you for an excess of interactions,
-and exaggerates that behaviour to a further extreme:
+Instead, it is recommended to use
+[color=8aa8e6]Object-Oriented Design[/color]
 
-If you trigger its special interaction,
-you had better tap on more Animals at a faster speed,
-so that the penalty won't be enough for a gameover!
+Further decompose the behaviours in your sketch
+until they can be represented as standalone elements you can easily make."
+fit_content = true
+horizontal_alignment = 1
 
-------------------------------------------------------
+[node name="SketchesContainer" type="HBoxContainer" parent="Phase3" unique_id=966222457]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase3/SketchesContainer" unique_id=1533063115]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="SketchesFrame" type="PanelContainer" parent="Phase3/SketchesContainer" unique_id=362717387]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase3/SketchesContainer/SketchesFrame" unique_id=1561785935]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Breakdown" type="RichTextLabel" parent="Phase3/SketchesContainer/SketchesFrame/MarginContainer" unique_id=1661084256]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "Display Items like a Level Menu
+____|____
+|        |
+Item Organizer        Menu Scroller
+ _____|____________________ 
+ |                         | 
+Organize Items into Pages    Organize Pages"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase3/SketchesContainer" unique_id=1261690923]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing1" type="Control" parent="Phase3" unique_id=1105268104]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="NotesContainer1" type="HBoxContainer" parent="Phase3" unique_id=807729291]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase3/NotesContainer1" unique_id=799910086]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="NotesFrame" type="PanelContainer" parent="Phase3/NotesContainer1" unique_id=2011500329]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase3/NotesContainer1/NotesFrame" unique_id=1982517997]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Notes" type="RichTextLabel" parent="Phase3/NotesContainer1/NotesFrame/MarginContainer" unique_id=988830014]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Note:[/b]
+In this decomposition process,
+it is still likely to go overboard.
+
+For instance, I tend to spend too much time
+making a design that only looks good on paper,
+only to see it fall apart in implementation.
+
+It is recommended
+that you do not create any element that is
+used by more than 1% by everything in the sketch when performing decomposition."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase3/NotesContainer1" unique_id=1341180612]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing10" type="Control" parent="." unique_id=1653011602]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator5" type="HSeparator" parent="." unique_id=498317643]
+layout_mode = 2
+
+[node name="Spacing11" type="Control" parent="." unique_id=1179599889]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase4" type="VBoxContainer" parent="." unique_id=864861946]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase4" unique_id=1756673838]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 4: THE CONSTRUCTION[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase4" unique_id=295922154]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "A word of advice for this phase is to accept that
+
+[b]1. You will create ineffecient prototypes.[/b]
+
+[b]2. You will break them before they are improved.[/b]
 
 
-With all of these designs combined,
-the 3 Animals provide challenges for
-as many playstyles as possible,
-so that everyone can enjoy their shenanigans :D
+This is natural, and can be considered progress.
+[font_size=12](as strange as that sound)[/font_size]
 
-[font_size=12]Even Mobile-only Gamers,
-because this was designed with touchscreen compatibility ;)[/font_size]
+Sometimes, [color=8aa8e6]Quick and Dirty Prototypes[/color] that works
+are the easiest way to demonstrate
+how an element should work."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="QnDPrototypeContainer" type="HBoxContainer" parent="Phase4" unique_id=637128095]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase4/QnDPrototypeContainer" unique_id=408073605]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="QnDPrototypeFrame" type="PanelContainer" parent="Phase4/QnDPrototypeContainer" unique_id=1777175873]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase4/QnDPrototypeContainer/QnDPrototypeFrame" unique_id=579263767]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="QnDPrototype" type="RichTextLabel" parent="Phase4/QnDPrototypeContainer/QnDPrototypeFrame/MarginContainer" unique_id=1558353384]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Example:[/b]
+My first item menu could only display 1 type of items,
+and required a lot of background work to add/remove items.
+
+However, it allowed me to run early tests on my design of the element, and from there discover new areas of consideration.
+
+E.g.: How can I modify the item-spacing?"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase4/QnDPrototypeContainer" unique_id=358463211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing1" type="Control" parent="Phase4" unique_id=1449210279]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Description2" type="RichTextLabel" parent="Phase4" unique_id=112164481]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "At the same time,
+because these Prototypes are [color=8aa8e6]Quick and Dirty[/color],
+
+they often need to be scrapped and completely rebuilt in a different way."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="NotesContainer1" type="HBoxContainer" parent="Phase4" unique_id=512754045]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase4/NotesContainer1" unique_id=1486696904]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="NotesFrame" type="PanelContainer" parent="Phase4/NotesContainer1" unique_id=40540119]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase4/NotesContainer1/NotesFrame" unique_id=489454089]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Notes" type="RichTextLabel" parent="Phase4/NotesContainer1/NotesFrame/MarginContainer" unique_id=1943352024]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Example:[/b]
+My first item menu had
+
+300 lines of code 
++
+0 comments."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase4/NotesContainer1" unique_id=1248583218]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing2" type="Control" parent="Phase4" unique_id=1372682064]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Description3" type="RichTextLabel" parent="Phase4" unique_id=1148158292]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "And so, we must be ready to risk breaking the existing designs to achieve much-needed improvements.
+
+
+In these cases, [color=8aa8e6]Version Control Systems[/color] provide a vital safety net to ease our worries of messing up.
+
+
+Though I was lucky in this particular project to always succeed when rebuilding existing elements,
+
+Knowing that I can always
+[u]rollback to a working version if everything breaks[/u]
+
+Is a good reassurance to keep me ready to make these fixes in the first place."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing12" type="Control" parent="." unique_id=165602650]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator6" type="HSeparator" parent="." unique_id=427904067]
+layout_mode = 2
+
+[node name="Spacing13" type="Control" parent="." unique_id=521583877]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase5" type="VBoxContainer" parent="." unique_id=661432367]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase5" unique_id=802904092]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 5: THE FEEDBACK[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase5" unique_id=2132740466]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "Another benefit of [color=8aa8e6]Quick and Dirty Prototypes[/color] is that
+you can reach a testable version much quicker.
+
+
+As most designs are for more than just their authors,
+it is vital during the design process
+to obtain [color=8aa8e6]User Feedback[/color] from your target users.
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="FeedbackContainer" type="HBoxContainer" parent="Phase5" unique_id=1202873686]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase5/FeedbackContainer" unique_id=1328938843]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="FeedbackFrame" type="PanelContainer" parent="Phase5/FeedbackContainer" unique_id=995556558]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase5/FeedbackContainer/FeedbackFrame" unique_id=759346685]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Feedback" type="RichTextLabel" parent="Phase5/FeedbackContainer/FeedbackFrame/MarginContainer" unique_id=581416041]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Example:[/b]
+I initially removed the default progress bar,
+as its design was consistent with the GUI,
+and my website was loading fairly quick.
+
+However,
+the page takes 3 minutes to load for my friend
+and gave the impression that it was broken
+with the unresponsive static bootsplash.
+
+This showed me the need for a new progress bar
+that both shows the portfolio’s load progress,
+and matches design theme."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase5/FeedbackContainer" unique_id=1770538024]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing14" type="Control" parent="." unique_id=1661779988]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator7" type="HSeparator" parent="." unique_id=1495263276]
+layout_mode = 2
+
+[node name="Spacing15" type="Control" parent="." unique_id=152788744]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase6" type="VBoxContainer" parent="." unique_id=1931470912]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase6" unique_id=1436261462]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 6: THE COMPROMISE[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Phase6" unique_id=1948669997]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "In an ideal situation,
+one should plan exactly what they can do.
+
+However, it is common for most “passion projects”
+to be designed much larger than feasible.
+
+Thus, [color=8aa8e6]Downscaling[/color] can be a very useful tool for independent developers."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Downscaling1Container" type="HBoxContainer" parent="Phase6" unique_id=1627936120]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase6/Downscaling1Container" unique_id=646289199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="DownscalingFrame" type="PanelContainer" parent="Phase6/Downscaling1Container" unique_id=659555315]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase6/Downscaling1Container/DownscalingFrame" unique_id=1492374967]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Downscaling" type="RichTextLabel" parent="Phase6/Downscaling1Container/DownscalingFrame/MarginContainer" unique_id=506841045]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Example:[/b]
+
+The initial design specified features such as:
+
+Dynamic Content Loading
+
+Background Music
+
+Button Hover/Click Animations
+
+Window Zooming/Panning
+
+Cursor Animation
+
+Post-Processing Effects
+
+Dialogue Options
+
+List of All of My Projects"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase6/Downscaling1Container" unique_id=974064152]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing1" type="Control" parent="Phase6" unique_id=426753347]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Description2" type="RichTextLabel" parent="Phase6" unique_id=397071337]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "Implementing all of these are unfeasible,
+and so the scope must be reduced.
+
+While the specifics vary,
+my rule of thumb is to categorise each item as:
+
+[color=8aa8e6]MUST[/color]
+Elements that are crucial to the product's usability
+
+[color=8aa8e6]SHOULD[/color]
+Elements that make the product nice to use
+
+[color=8aa8e6]COULD[/color]
+Elements that make the product nice to use,
+but not expected nor noticed by most users
+
+[color=8aa8e6]IGNORE[/color]
+Elements that offer no notable benefits to the users
+
+
+From there, every element in the to-do list is
+[color=8aa8e6]Kept[/color], [color=8aa8e6]Simplified[/color], or [color=8aa8e6]Dropped[/color]
+
+Based on a mixed rating between
+how easy they are to implement and
+how desirable they are for users."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="DownscalingContainer2" type="HBoxContainer" parent="Phase6" unique_id=653730940]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase6/DownscalingContainer2" unique_id=523993114]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="DownscalingFrame" type="PanelContainer" parent="Phase6/DownscalingContainer2" unique_id=996814731]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase6/DownscalingContainer2/DownscalingFrame" unique_id=1917664462]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Downscaling" type="RichTextLabel" parent="Phase6/DownscalingContainer2/DownscalingFrame/MarginContainer" unique_id=1422361102]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[b]Example:[/b]
+
+Window zooming/panning is a [color=8aa8e6]Must[/color],
+but is simplified to not show scrollbars,
+and to require holding Shift,
+or touching with 2 or more fingers to pan.
+
+Button Hover/Click Animations are a [color=8aa8e6]Must[/color],
+but are simplified to the bare minimum
+such as simple colour changes.
+
+Dialogues are a [color=8aa8e6]Must[/color],
+but are limited to annotations for buttons.
+
+Cursor Animations are a [color=8aa8e6]Could[/color],
+but were kept as is, due to its simple implementation.
+
+On the other hand,
+Dynamic Content Loading, is a [color=8aa8e6]Could[/color],
+but was dropped due to its complexity."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase6/DownscalingContainer2" unique_id=1302923548]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing16" type="Control" parent="." unique_id=186818877]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator8" type="HSeparator" parent="." unique_id=2114757474]
+layout_mode = 2
+
+[node name="Spacing17" type="Control" parent="." unique_id=1242342769]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Phase7" type="VBoxContainer" parent="." unique_id=1711870292]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Phase7" unique_id=564044999]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]PHASE 7: THE RESULT[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ResultContainer" type="HBoxContainer" parent="Phase7" unique_id=1768676041]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacing1" type="Control" parent="Phase7/ResultContainer" unique_id=1135369505]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="ResultFrame" type="PanelContainer" parent="Phase7/ResultContainer" unique_id=1729142469]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_type_variation = &"DecorationPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Phase7/ResultContainer/ResultFrame" unique_id=1358160351]
+layout_mode = 2
+theme_type_variation = &"ContentClipContainer"
+
+[node name="Result" type="RichTextLabel" parent="Phase7/ResultContainer/ResultFrame/MarginContainer" unique_id=1437524896]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "The result is this page as you see it."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Spacing2" type="Control" parent="Phase7/ResultContainer" unique_id=332934069]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+mouse_filter = 2
+
+[node name="Spacing18" type="Control" parent="." unique_id=1542588520]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator9" type="HSeparator" parent="." unique_id=1399931177]
+layout_mode = 2
+
+[node name="Spacing19" type="Control" parent="." unique_id=476170702]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Appendix" type="VBoxContainer" parent="." unique_id=35708588]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SubTitle" type="RichTextLabel" parent="Appendix" unique_id=1460209819]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextHeaderSmall"
+bbcode_enabled = true
+text = "[b]APPENDIX[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Description1" type="RichTextLabel" parent="Appendix" unique_id=547368730]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RichTextNormal"
+bbcode_enabled = true
+text = "[font_size=20]Design Techniques Used:[/font_size]
+
+[b]SKETCH[/b]
+[color=8aa8e6]Diverging Sketches[/color]
+[color=8aa8e6]Wire-Framing[/color]
+
+[b]DESIGN[/b]
+[color=8aa8e6]Object-Oriented Design[/color]
+
+[b]CONSTRUCTION[/b]
+[color=8aa8e6]Quick and Dirty Prototypes[/color]
+[color=8aa8e6]Version Control Systems[/color]
+
+[b]FEEDBACK[/b]
+[color=8aa8e6]User Feedback[/color]
+
+[b]COMPROMISE[/b]
+[color=8aa8e6]Must/Should/Could/Never rating[/color]
+[color=8aa8e6]Downscaling[/color]
+
+
+
+[font_size=20]Design Philosophies Involved:[/font_size]
+
+[color=8aa8e6]Performance Compatibility[/color]
+
+[color=8aa8e6]Accessibility[/color]
+
+[color=8aa8e6]Highlight All Sources[/color]
+
+[color=8aa8e6]Be Sincere[/color]
+
+[color=8aa8e6]Keep it Cheap[/color]
 
 "
 fit_content = true

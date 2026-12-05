@@ -577,7 +577,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="CategoriesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer" unique_id=789454066]
-custom_maximum_size = Vector2(936, 108)
+custom_maximum_size = Vector2(356, 108)
 layout_mode = 2
 theme_type_variation = &"DecorationPanel_HBox"
 
@@ -607,7 +607,7 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="CategoriesPageRef" type="FlowContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/CategorySetPanel/CategorySetContainer/CategoriesPanel/ContentClipContainer" unique_id=119731158]
-custom_minimum_size = Vector2(626, 64)
+custom_minimum_size = Vector2(312, 64)
 propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/h_separation = 10
@@ -719,7 +719,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="ProjectListPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/ProjectsPanel/ProjectsContainer" unique_id=721217656]
-custom_maximum_size = Vector2(900, 424)
+custom_maximum_size = Vector2(356, 624)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -823,7 +823,7 @@ point_anchors = PackedVector2Array(1, 0, 0, 0.5, 1, 1)
 point_offsets = PackedVector2Array(-10, 10, 10, 0, -10, -10)
 
 [node name="PagesPanel" type="PanelContainer" parent="GzmoSbjctsPanel/GizmoSubjectsContainer/SubjectsContainer/ContentPanel/ContentControlArea/ContentContainer/PageSetPanel/PageSetContainer" unique_id=368167479]
-custom_maximum_size = Vector2(909, 108)
+custom_maximum_size = Vector2(356, 108)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"DecorationPanel_HBox"
